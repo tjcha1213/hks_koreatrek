@@ -50,8 +50,8 @@ export default function Home() {
           <div className="hero-art">
             <div className="hero-logo-frame">
               <Image
-                src="/images/brand/korea-trek-gat.png"
-                alt="Korean gat hat over a red, blue, and golden-yellow circle"
+                src="/images/brand/korea-trek-mountains.png"
+                alt="Navy Korean mountain peaks above blue waves, with a moon and orange sun"
                 fill
                 sizes="(max-width: 600px) 80vw, 440px"
                 quality={90}

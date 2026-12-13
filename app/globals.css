@@ -196,10 +196,11 @@ h1 em {
 }
 .hero-logo-frame {
   position: absolute;
-  inset: 38px 36px 100px;
+  inset: 38px 0 90px;
 }
 .hero-logo {
-  object-fit: contain;
+  object-fit: cover;
+  mix-blend-mode: multiply;
 }
 .art-korean {
   position: absolute;

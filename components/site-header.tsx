@@ -17,7 +17,7 @@ export function SiteHeader() {
       <Link className="brand" href="/" onClick={close}>
         <Image
           className="brand-logo"
-          src="/images/brand/korea-trek-gat.png"
+          src="/images/brand/korea-trek-gat-v2.png"
           alt=""
           width={72}
           height={72}
