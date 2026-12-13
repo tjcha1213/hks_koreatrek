@@ -23,24 +23,26 @@ export default function PhotoCredits() {
             deck. Profile photographs are credited to their publishers below.
           </p>
           <ul>
-            {Object.entries(photos).map(([key, p]) => (
-              <li key={key}>
-                <strong>{p.alt}</strong>
-                <span>
-                  {p.credit} · {p.license}
-                </span>
-                {p.source && (
-                  <a href={p.source} target="_blank" rel="noreferrer">
-                    View source ↗
-                  </a>
-                )}
-                {"licenseUrl" in p && p.licenseUrl && (
-                  <a href={p.licenseUrl} target="_blank" rel="noreferrer">
-                    License ↗
-                  </a>
-                )}
-              </li>
-            ))}
+            {Object.entries(photos)
+              .filter(([key]) => !["ban", "lee"].includes(key))
+              .map(([key, p]) => (
+                <li key={key}>
+                  <strong>{p.alt}</strong>
+                  <span>
+                    {p.credit} · {p.license}
+                  </span>
+                  {p.source && (
+                    <a href={p.source} target="_blank" rel="noreferrer">
+                      View source ↗
+                    </a>
+                  )}
+                  {"licenseUrl" in p && p.licenseUrl && (
+                    <a href={p.licenseUrl} target="_blank" rel="noreferrer">
+                      License ↗
+                    </a>
+                  )}
+                </li>
+              ))}
           </ul>
         </section>
       </main>

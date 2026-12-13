@@ -104,44 +104,6 @@ export default function PeoplePage() {
           ))}
         </div>
       </section>
-      <section className="section guide-section">
-        <span className="eyebrow">FEATURED IN THE INFO SESSION</span>
-        <h2>Additional prospective conversations.</h2>
-        <p className="guide-intro">
-          These names appeared in the info-session deck but do not have a dated
-          appointment in the current January plan.
-        </p>
-        <div className="guide-card-grid people-card-grid">
-          <article className="guide-card">
-            <CardPhoto photo="lee" portrait />
-            <span className="guide-status">DATE NOT CONFIRMED</span>
-            <h3>Lee Myung-bak</h3>
-            <p>
-              Former president of the Republic of Korea, featured in the deck’s
-              politics section. A meeting is not scheduled in the current
-              January itinerary.
-            </p>
-          </article>
-          <article className="guide-card">
-            <CardPhoto photo="ban" portrait />
-            <span className="guide-status">DATE NOT CONFIRMED</span>
-            <h3>Ban Ki-moon</h3>
-            <p>
-              Former Secretary-General of the United Nations, featured in the
-              info-session deck. A meeting is not scheduled in the current
-              January itinerary.
-            </p>
-            <a
-              className="guide-text-link"
-              href="https://www.un.org/sg/en/former-sg/ban-ki-moon"
-              target="_blank"
-              rel="noreferrer"
-            >
-              UN biography <ArrowUpRight size={14} />
-            </a>
-          </article>
-        </div>
-      </section>
       <section className="section contacts">
         <div className="section-heading">
           <div>

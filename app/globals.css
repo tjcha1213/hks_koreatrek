@@ -18,7 +18,7 @@ body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
-  font-family: "DM Sans", Arial, sans-serif;
+  font-family: "Korea Myeongjo", "DM Sans", Arial, sans-serif;
   font-size: 14px;
 }
 a {
@@ -41,7 +41,7 @@ textarea {
 }
 h1,
 h2 {
-  font-family: "Libre Caslon Display", Georgia, serif;
+  font-family: "Korea Myeongjo", "Libre Caslon Display", Georgia, serif;
   font-weight: 400;
 }
 h2 {
@@ -88,7 +88,9 @@ footer {
   margin-top: 6px;
 }
 .brand-mark {
-  font: 30px Georgia;
+  font:
+    30px "Korea Myeongjo",
+    Georgia;
   background: var(--red);
   color: white;
   padding: 6px 10px;
@@ -288,7 +290,7 @@ h1 em {
   margin-bottom: 8px;
 }
 .art-caption b {
-  font-family: Georgia, serif;
+  font-family: "Korea Myeongjo", Georgia, serif;
   font-weight: 400;
   font-size: 19px;
 }
@@ -744,7 +746,7 @@ td small {
 .city-korean {
   font-size: 28px;
   color: var(--red);
-  font-family: Georgia, serif;
+  font-family: "Korea Myeongjo", Georgia, serif;
 }
 .city-grid .card p {
   min-height: 110px;
@@ -1183,7 +1185,8 @@ td small {
 .map-popup strong {
   display: block;
   font:
-    600 14px "DM Sans",
+    600 14px "Korea Myeongjo",
+    "DM Sans",
     Arial,
     sans-serif;
   color: var(--ink);
@@ -1376,7 +1379,8 @@ td small {
   text-align: left;
   color: #8c4b24;
   font:
-    12px "DM Sans",
+    12px "Korea Myeongjo",
+    "DM Sans",
     sans-serif;
   cursor: pointer;
 }
@@ -2809,4 +2813,222 @@ html {
   margin: 0;
   padding: 8px 10px;
   background: #faf9f5ed;
+}
+
+/* Limit this font to Korean/CJK glyphs, including mixed-language form labels. */
+@font-face {
+  font-family: "Korea Myeongjo";
+  src: url("/fonts/NanumMyeongjo-Regular.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400 500;
+  font-display: swap;
+  unicode-range:
+    U+1100-11FF, U+2E80-2FFF, U+3000-303F, U+3130-318F, U+3200-33FF,
+    U+3400-4DBF, U+4E00-9FFF, U+A960-A97F, U+AC00-D7AF, U+D7B0-D7FF, U+F900-FAFF;
+}
+@font-face {
+  font-family: "Korea Myeongjo";
+  src: url("/fonts/NanumMyeongjo-Bold.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 600 900;
+  font-display: swap;
+  unicode-range:
+    U+1100-11FF, U+2E80-2FFF, U+3000-303F, U+3130-318F, U+3200-33FF,
+    U+3400-4DBF, U+4E00-9FFF, U+A960-A97F, U+AC00-D7AF, U+D7B0-D7FF, U+F900-FAFF;
+}
+[lang="ko"],
+.city-korean,
+.art-korean,
+.food-korean,
+.guide-korean,
+.explore-link-korean {
+  font-family: "Korea Myeongjo", Georgia, serif;
+}
+.leaflet-container,
+.leaflet-popup-content {
+  font-family: "Korea Myeongjo", "DM Sans", Arial, sans-serif;
+}
+body {
+  padding-bottom: 110px;
+}
+.navigation-dial {
+  position: fixed;
+  bottom: max(22px, env(safe-area-inset-bottom));
+  right: 22px;
+  z-index: 1050;
+}
+.dial-toggle {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 290px;
+  padding: 9px 20px 9px 9px;
+  border: 1px solid #c9cfbf;
+  border-radius: 48px;
+  background: #fffef9;
+  color: var(--ink);
+  box-shadow: 0 5px 24px #172e2826;
+  cursor: pointer;
+  text-align: left;
+}
+.dial-ring {
+  display: grid;
+  place-items: center;
+  flex: 0 0 54px;
+  width: 54px;
+  height: 54px;
+  padding: 3px;
+  border-radius: 50%;
+  background: conic-gradient(var(--red) var(--dial-progress), #e4e7dc 0);
+}
+.dial-ring > span {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  background: var(--paper);
+  border-radius: 50%;
+}
+.dial-location {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+.dial-location small {
+  font-size: 9px;
+  letter-spacing: 1.4px;
+  color: var(--muted);
+}
+.dial-location strong {
+  font-size: 14px;
+}
+.dial-location > span {
+  max-width: 190px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--muted);
+  font-size: 11px;
+}
+.dial-panel {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 12px);
+  width: 350px;
+  max-width: calc(100vw - 32px);
+  max-height: calc(100dvh - 200px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: #fffef9;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 22px;
+  box-shadow: 0 12px 50px #172e282b;
+}
+.dial-panel-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+}
+.dial-panel-heading strong {
+  display: block;
+  font-size: 22px;
+  margin-top: 8px;
+}
+.dial-panel-heading button {
+  display: grid;
+  place-items: center;
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  cursor: pointer;
+}
+.dial-pages {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding-block: 16px;
+}
+.dial-pages a {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 46px;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  font-size: 12px;
+}
+.dial-pages a[aria-current] {
+  background: var(--green);
+  color: white;
+  border-color: var(--green);
+}
+.dial-stops {
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+}
+.dial-stops > .eyebrow {
+  display: block;
+  margin-bottom: 8px;
+}
+.dial-stops a {
+  display: block;
+  padding: 12px;
+  min-height: 44px;
+  font-size: 13px;
+  border-left: 3px solid transparent;
+}
+.dial-stops a[aria-current] {
+  background: #f5eae6;
+  color: #8e302d;
+  border-left-color: var(--red);
+  font-weight: 600;
+}
+.dial-shortcuts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  border-top: 1px solid var(--line);
+  margin-top: 12px;
+  padding-top: 8px;
+}
+.dial-shortcuts a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 12px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (max-width: 700px) {
+  .navigation-dial {
+    right: 12px;
+    bottom: max(12px, env(safe-area-inset-bottom));
+  }
+  .dial-toggle {
+    gap: 8px;
+    padding-right: 16px;
+    max-width: 255px;
+  }
+  .dial-ring {
+    width: 46px;
+    height: 46px;
+    flex-basis: 46px;
+  }
+  .dial-location > span {
+    max-width: 165px;
+  }
+  .dial-panel {
+    width: 340px;
+    padding: 18px;
+    max-height: calc(100dvh - 180px);
+  }
 }

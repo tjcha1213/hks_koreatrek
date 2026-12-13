@@ -1,0 +1,179 @@
+"use client";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { Compass, X, ArrowUpRight, LockKeyhole } from "lucide-react";
+import { exploreSections } from "@/content/explore";
+const pages = [
+  { href: "/", short: "Trek home" },
+  ...exploreSections,
+  { href: "/organizers", short: "Organizer portal" },
+];
+type Stop = { id: string; label: string };
+export function NavigationDial() {
+  const pathname = usePathname();
+  const [open, setOpen] = useState(false),
+    [progress, setProgress] = useState(0),
+    [stops, setStops] = useState<Stop[]>([]),
+    [active, setActive] = useState("");
+  const root = useRef<HTMLDivElement>(null),
+    toggle = useRef<HTMLButtonElement>(null);
+  const page = pages.find((p) => p.href === pathname)?.short ?? "Photo credits";
+  useEffect(() => {
+    setOpen(false);
+    const sections = Array.from(
+      document.querySelectorAll<HTMLElement>("main section"),
+    ).filter((s) =>
+      s.querySelector(":scope > h2, :scope > .section-heading h2"),
+    );
+    const entries = sections.map((section, i) => {
+      const label =
+        section.querySelector("h2")?.textContent?.replace(/\.$/, "") ??
+        "Section";
+      if (!section.id) section.id = `page-section-${i + 1}`;
+      return { id: section.id, label };
+    });
+    setStops(entries);
+    let frame = 0;
+    function update() {
+      frame = 0;
+      const height = document.documentElement.scrollHeight - window.innerHeight;
+      setProgress(
+        height > 0
+          ? Math.min(100, Math.max(0, (window.scrollY / height) * 100))
+          : 0,
+      );
+      let id = "";
+      for (const section of sections) {
+        if (section.getBoundingClientRect().top <= 170) id = section.id;
+      }
+      setActive(id);
+    }
+    function schedule() {
+      if (!frame) frame = requestAnimationFrame(update);
+    }
+    update();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    const resize = new ResizeObserver(schedule);
+    if (document.querySelector("main"))
+      resize.observe(document.querySelector("main")!);
+    return () => {
+      cancelAnimationFrame(frame);
+      resize.disconnect();
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+    };
+  }, [pathname]);
+  useEffect(() => {
+    if (!open) return;
+    root.current
+      ?.querySelector<HTMLAnchorElement>(
+        ".dial-pages a[aria-current], .dial-pages a",
+      )
+      ?.focus();
+    function click(e: PointerEvent) {
+      if (!root.current?.contains(e.target as Node)) setOpen(false);
+    }
+    function key(e: KeyboardEvent) {
+      if (e.key === "Escape") {
+        setOpen(false);
+        toggle.current?.focus();
+      }
+    }
+    document.addEventListener("pointerdown", click);
+    document.addEventListener("keydown", key);
+    return () => {
+      document.removeEventListener("pointerdown", click);
+      document.removeEventListener("keydown", key);
+    };
+  }, [open]);
+  const section = stops.find((s) => s.id === active)?.label;
+  return (
+    <div className="navigation-dial" ref={root}>
+      {open && (
+        <nav
+          id="dial-navigation"
+          className="dial-panel"
+          aria-label="Trek navigation dial"
+        >
+          <div className="dial-panel-heading">
+            <div>
+              <span className="eyebrow">YOU ARE HERE</span>
+              <strong>{page}</strong>
+            </div>
+            <button
+              aria-label="Close navigation dial"
+              onClick={() => {
+                setOpen(false);
+                toggle.current?.focus();
+              }}
+            >
+              <X size={20} />
+            </button>
+          </div>
+          <div className="dial-pages">
+            {pages.map((p) => (
+              <Link
+                key={p.href}
+                href={p.href}
+                aria-current={pathname === p.href ? "page" : undefined}
+                onClick={() => setOpen(false)}
+              >
+                {p.short}
+                {p.href === "/organizers" ? (
+                  <LockKeyhole size={14} />
+                ) : (
+                  <ArrowUpRight size={14} />
+                )}
+              </Link>
+            ))}
+          </div>
+          {stops.length > 0 && (
+            <div className="dial-stops">
+              <span className="eyebrow">ON THIS PAGE</span>
+              {stops.map((s) => (
+                <a
+                  key={s.id}
+                  href={`#${s.id}`}
+                  aria-current={active === s.id ? "location" : undefined}
+                  onClick={() => setOpen(false)}
+                >
+                  {s.label}
+                </a>
+              ))}
+            </div>
+          )}
+          <div className="dial-shortcuts">
+            <Link href="/#map" onClick={() => setOpen(false)}>
+              Interactive map
+            </Link>
+            <Link href="/#itinerary" onClick={() => setOpen(false)}>
+              Daily itinerary
+            </Link>
+          </div>
+        </nav>
+      )}
+      <button
+        ref={toggle}
+        className="dial-toggle"
+        aria-expanded={open}
+        aria-controls="dial-navigation"
+        aria-label={`${open ? "Close" : "Open"} navigation dial. Current page: ${page}${section ? ". Section: " + section : ""}`}
+        onClick={() => setOpen((v) => !v)}
+      >
+        <span
+          className="dial-ring"
+          style={{ "--dial-progress": `${progress}%` } as CSSProperties}
+        >
+          <span>{open ? <X size={23} /> : <Compass size={26} />}</span>
+        </span>
+        <span className="dial-location">
+          <small>{open ? "NAVIGATE" : "YOU ARE HERE"}</small>
+          <strong>{page}</strong>
+          {section && <span>{section}</span>}
+        </span>
+      </button>
+    </div>
+  );
+}

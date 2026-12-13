@@ -19,7 +19,12 @@ export function CardPhoto({
           src={image.src}
           alt={image.alt}
           fill
-          sizes="(max-width: 700px) 90vw, (max-width: 1100px) 45vw, 580px"
+          quality={90}
+          sizes={
+            portrait
+              ? "(max-width: 700px) 180vw, (max-width: 1100px) 90vw, 1000px"
+              : "(max-width: 700px) 90vw, (max-width: 1100px) 45vw, 580px"
+          }
           style={{
             objectFit: "cover",
             objectPosition: "center",
