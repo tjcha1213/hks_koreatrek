@@ -15,6 +15,8 @@ const files = [
   "lib/payment-dashboard.ts",
   "app/organizers/actions.ts",
   "lib/payment-schema.ts",
+  "lib/logistics.ts",
+  "app/organizers/logistics-actions.ts",
 ];
 const source = new Set(
   JSON.parse(fs.readFileSync("content/locales/source.json", "utf8")),

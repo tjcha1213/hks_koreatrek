@@ -1,0 +1,321 @@
+"use client";
+import { useActionState, useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
+import { useT } from "./language-provider";
+import { itinerary } from "@/content/trek";
+import { locations } from "@/content/locations";
+import {
+  currentLogistics,
+  type LogisticsInput,
+  type LogisticsUpdate,
+} from "@/lib/logistics";
+import { saveLogisticsAction } from "@/app/organizers/logistics-actions";
+
+export function LogisticsDashboard({
+  updates,
+}: {
+  updates: LogisticsUpdate[];
+}) {
+  const t = useT(),
+    router = useRouter();
+  const [scope, setScope] = useState(""),
+    [day, setDay] = useState(""),
+    [status, setStatus] = useState("");
+  const [adding, setAdding] = useState(false);
+  const [editing, setEditing] = useState<LogisticsUpdate | null>(null);
+  const items = currentLogistics(updates);
+  const visible = items
+    .filter(
+      (p) =>
+        (!scope || p.scope === scope) &&
+        (!day || p.date === day) &&
+        (!status || p.status === status),
+    )
+    .sort((a, b) => a.date.localeCompare(b.date));
+  return (
+    <section className="logistics-dashboard">
+      <div className="logistics-toolbar">
+        <div>
+          <h3>{t("Logistics checklist & log")}</h3>
+          <p>
+            {t(
+              "Track preparations, assign owners, and keep event, location, and daily notes together.",
+            )}
+          </p>
+        </div>
+        <div className="ledger-actions">
+          <button className="button" onClick={() => setAdding(!adding)}>
+            {t(adding ? "Cancel" : "Add logistics item")}
+          </button>
+          <button className="button secondary" onClick={() => router.refresh()}>
+            {t("Refresh")}
+          </button>
+        </div>
+      </div>
+      <p className="subtle">
+        {t("Open items")}: {items.filter((p) => p.status !== "Done").length} ·{" "}
+        {t("Done")}: {items.filter((p) => p.status === "Done").length}
+      </p>
+      {adding && <LogisticsForm onSaved={() => setAdding(false)} />}
+      <div className="logistics-filters">
+        <label>
+          {t("Group")}
+          <select value={scope} onChange={(e) => setScope(e.target.value)}>
+            <option value="">{t("All groups")}</option>
+            {["Day", "Event", "Location"].map((v) => (
+              <option key={v} value={v}>
+                {t(v)}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label>
+          {t("Day")}
+          <select value={day} onChange={(e) => setDay(e.target.value)}>
+            <option value="">{t("All days")}</option>
+            {[
+              ...new Set([
+                ...itinerary.map((d) => d.date),
+                ...items.map((p) => p.date),
+              ]),
+            ]
+              .sort()
+              .map((date) => (
+                <option key={date} value={date}>
+                  {date}
+                </option>
+              ))}
+          </select>
+        </label>
+        <label>
+          {t("Status")}
+          <select value={status} onChange={(e) => setStatus(e.target.value)}>
+            <option value="">{t("All statuses")}</option>
+            {["To do", "In progress", "Done"].map((v) => (
+              <option key={v} value={v}>
+                {t(v)}
+              </option>
+            ))}
+          </select>
+        </label>
+      </div>
+      {!visible.length && (
+        <p className="dashboard-empty">
+          {t(
+            items.length
+              ? "No logistics items match these filters."
+              : "No logistics items yet. Add a task or note to start the team log.",
+          )}
+        </p>
+      )}
+      <div className="logistics-items">
+        {visible.map((p) => (
+          <article key={p.id} className="logistics-item">
+            <div className="logistics-toolbar">
+              <div>
+                <span className="eyebrow">
+                  {t(p.scope)} · {p.date}
+                </span>
+                <h3>{p.title}</h3>
+                {p.target && <p>{p.target}</p>}
+              </div>
+              <span
+                className={`status ${p.status === "Done" ? "verified" : "requested"}`}
+              >
+                {t(p.status)}
+              </span>
+            </div>
+            <p>
+              {t("Owner")}: {p.owner || t("Unassigned")}
+            </p>
+            <div className="ledger-actions">
+              <QuickStatus payment={p} />
+              <button
+                className="button secondary"
+                onClick={() => setEditing(editing?.id === p.id ? null : p)}
+              >
+                {t(editing?.id === p.id ? "Cancel" : "Add log / update")}
+              </button>
+            </div>
+            {editing?.id === p.id && (
+              <LogisticsForm
+                key={editing.updateId}
+                item={editing}
+                onSaved={() => setEditing(null)}
+              />
+            )}
+            <details className="logistics-history" open>
+              <summary>{t("Activity log")}</summary>
+              {updates
+                .filter((u) => u.id === p.id)
+                .slice()
+                .reverse()
+                .map((u) => (
+                  <div key={u.updateId} className="logistics-entry">
+                    <p className="subtle">
+                      <time dateTime={u.at}>
+                        {u.at.slice(0, 16).replace("T", " ")} UTC
+                      </time>{" "}
+                      · {u.by} · {t(u.status)}
+                    </p>
+                    {u.note && <p className="logistics-note">{u.note}</p>}
+                  </div>
+                ))}
+            </details>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
+function QuickStatus({ payment: p }: { payment: LogisticsUpdate }) {
+  const t = useT();
+  const [state, action, pending] = useActionState(saveLogisticsAction, {});
+  const [updateId, setUpdateId] = useState("");
+  useEffect(() => setUpdateId(crypto.randomUUID()), [p.updateId]);
+  return (
+    <form action={action}>
+      {Object.entries({
+        ...p,
+        version: p.updateId,
+        updateId,
+        status: p.status === "Done" ? "To do" : "Done",
+        note: "",
+      }).map(([name, value]) => (
+        <input key={name} type="hidden" name={name} value={value} />
+      ))}
+      <button className="button secondary" disabled={pending || !updateId}>
+        {t(pending ? "Saving…" : p.status === "Done" ? "Reopen" : "Mark done")}
+      </button>
+      {state.error && (
+        <p role="alert" className="error">
+          {t(state.error)}
+        </p>
+      )}
+    </form>
+  );
+}
+function LogisticsForm({
+  item,
+  onSaved,
+}: {
+  item?: LogisticsUpdate;
+  onSaved: () => void;
+}) {
+  const t = useT();
+  const [state, action, pending] = useActionState(saveLogisticsAction, {});
+  const [ids, setIds] = useState({ id: item?.id || "", updateId: "" });
+  const [draft, setDraft] = useState<LogisticsInput>({
+    scope: item?.scope || "Day",
+    date: item?.date || itinerary[0].date,
+    target: item?.target || "",
+    title: item?.title || "",
+    owner: item?.owner || "",
+    status: item?.status || "To do",
+    note: "",
+  });
+  useEffect(
+    () =>
+      setIds({
+        id: item?.id || crypto.randomUUID(),
+        updateId: crypto.randomUUID(),
+      }),
+    [item],
+  );
+  useEffect(() => {
+    if (state.success) onSaved();
+  }, [state, onSaved]);
+  function field(name: keyof LogisticsInput) {
+    return {
+      name,
+      value: draft[name],
+      onChange: (
+        e: React.ChangeEvent<
+          HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement
+        >,
+      ) => setDraft((d) => ({ ...d, [name]: e.target.value })),
+    };
+  }
+  return (
+    <form action={action} className="payment-form logistics-form">
+      <h3>{t(item ? "Update logistics item" : "New logistics item")}</h3>
+      <input type="hidden" name="id" value={ids.id} />
+      <input type="hidden" name="updateId" value={ids.updateId} />
+      <input type="hidden" name="version" value={item?.updateId || ""} />
+      <div className="logistics-filters">
+        <label>
+          {t("Group")}
+          <select {...field("scope")}>
+            {["Day", "Event", "Location"].map((v) => (
+              <option key={v} value={v}>
+                {t(v)}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label>
+          {t("Day")}
+          <input {...field("date")} type="date" required />
+        </label>
+        <label>
+          {t("Status")}
+          <select {...field("status")}>
+            {["To do", "In progress", "Done"].map((v) => (
+              <option key={v} value={v}>
+                {t(v)}
+              </option>
+            ))}
+          </select>
+        </label>
+      </div>
+      {draft.scope !== "Day" ? (
+        <label>
+          {t(draft.scope === "Event" ? "Event" : "Location")}
+          <input
+            {...field("target")}
+            required
+            maxLength={200}
+            list={`logistics-targets-${ids.id}`}
+          />
+          <datalist id={`logistics-targets-${ids.id}`}>
+            {(draft.scope === "Location"
+              ? locations.map((l) => l.name)
+              : itinerary
+                  .filter((d) => d.date === draft.date)
+                  .map((d) => d.title)
+            ).map((name) => (
+              <option value={name} key={name} />
+            ))}
+          </datalist>
+        </label>
+      ) : (
+        <input type="hidden" name="target" value="" />
+      )}
+      <label>
+        {t("Task / subject")}
+        <input {...field("title")} required maxLength={300} />
+      </label>
+      <label>
+        {t("Owner")}
+        <input {...field("owner")} maxLength={100} />
+      </label>
+      <label>
+        {t("Log note")}
+        <textarea
+          {...field("note")}
+          rows={4}
+          maxLength={4000}
+          placeholder={t(
+            "Record confirmations, meeting instructions, outstanding issues, or updates for the team.",
+          )}
+        />
+      </label>
+      <button className="button" disabled={pending || !ids.updateId}>
+        {t(pending ? "Saving…" : "Save logistics")}
+      </button>
+      <p role="status" className={state.error ? "error" : "success"}>
+        {t(state.error || state.success)}
+      </p>
+    </form>
+  );
+}

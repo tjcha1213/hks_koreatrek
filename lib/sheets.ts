@@ -16,7 +16,7 @@ export function sheetsConfigured() {
 }
 const tabName = () => process.env.GOOGLE_SHEET_TAB || "Payment Request";
 const quotedTab = () => `'${tabName().replaceAll("'", "''")}'`;
-async function request<T>(
+export async function sheetRequest<T>(
   path: string,
   method: "GET" | "POST" = "GET",
   data?: unknown,
@@ -45,7 +45,7 @@ async function store() {
       async read() {
         return (
           (
-            await request<{ values?: Cell[][] }>(
+            await sheetRequest<{ values?: Cell[][] }>(
               `/values/${encodeURIComponent(quotedTab() + "!A:Y")}?valueRenderOption=UNFORMATTED_VALUE&dateTimeRenderOption=SERIAL_NUMBER`,
             )
           ).values || []
@@ -58,7 +58,7 @@ async function store() {
             // Read formulas too so an apparently blank formula cell is not reused.
             const rows =
               (
-                await request<{ values?: Cell[][] }>(
+                await sheetRequest<{ values?: Cell[][] }>(
                   `/values/${encodeURIComponent(quotedTab() + "!A:Y")}?valueRenderOption=FORMULA`,
                 )
               ).values || [];
@@ -75,7 +75,7 @@ async function store() {
               return;
             }
             const rowNumber = firstAvailablePaymentRow(rows);
-            await request("/values:batchUpdate", "POST", {
+            await sheetRequest("/values:batchUpdate", "POST", {
               valueInputOption: "RAW",
               data: paymentRowWrites(rowNumber, row).map((u) => ({
                 ...u,
@@ -86,7 +86,7 @@ async function store() {
         );
       },
       async write(updates: CellWrite[]) {
-        await request("/values:batchUpdate", "POST", {
+        await sheetRequest("/values:batchUpdate", "POST", {
           valueInputOption: "RAW",
           data: updates.map((u) => ({
             ...u,

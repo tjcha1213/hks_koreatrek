@@ -1,3 +1,5 @@
+import { LogisticsDashboard } from "@/components/logistics-dashboard";
+import { getLogisticsLog } from "@/lib/logistics-store";
 import { getTranslator } from "@/lib/i18n-server";
 import Link from "next/link";
 import { LockKeyhole } from "lucide-react";
@@ -71,11 +73,7 @@ export default async function Organizers({
                   {t("KOREA TREK 2027 · ORGANIZER WORKSPACE")}
                 </span>
                 <h2>
-                  {t(
-                    view === "logistics"
-                      ? "Logistics review"
-                      : "Payment dashboard",
-                  )}
+                  {t(view === "logistics" ? "Logistics" : "Payment dashboard")}
                 </h2>
                 <span className="subtle">
                   {t("Signed in as ")}
@@ -97,7 +95,7 @@ export default async function Organizers({
                 href="/organizers?view=logistics"
                 aria-current={view === "logistics" ? "page" : undefined}
               >
-                {t("Logistics review")}
+                {t("Logistics")}
               </Link>
             </nav>
             {view === "logistics" ? <LogisticsReview /> : <Dashboard />}
@@ -163,54 +161,68 @@ async function Dashboard() {
 }
 async function LogisticsReview() {
   const t = await getTranslator();
+  let updates: Awaited<ReturnType<typeof getLogisticsLog>> = [];
+  let unavailable = false;
+  try {
+    updates = await getLogisticsLog();
+  } catch {
+    unavailable = true;
+  }
   return (
     <>
-      <p>
-        {t(
-          "Review items from Korea_Trek_Logistics.xlsx and the info-session deck. The participant hub presents the January 3–11, 2027 journey. Keep the operational records below aligned with the instructions shared directly with participants.",
-        )}
-      </p>
-      <div className="ops-list">
-        {[
-          [
-            "Current plan",
-            "Use the “plan” tab for the January Seoul / Paju / Busan / Gyeongju itinerary. “eng.plan”, “plan_cleaned”, and “plan_cleaned_eng” describe the older March / Jeju route and are not used on the participant hub.",
-          ],
-          [
-            "Arrival and hotel nights",
-            "The deck starts January 3, while the main plan includes January 2 pre-arrival arrangements. Confirm first-night coverage and arrival instructions. January 11 has no detailed group program.",
-          ],
-          [
-            "Busan hotel",
-            "The “plan” and “hotels” tabs name different Busan properties. Confirm the booking before publishing a hotel name or distributing arrival instructions.",
-          ],
-          [
-            "Intercity transport",
-            "The FAQ promises round-trip train tickets within the $1,800 fee; the main plan uses bus transfers. Confirm the mode and explain any change to participants.",
-          ],
-          [
-            "Visits and meals",
-            "Confirm institutional visits, speakers, meeting times, and meal coverage. The budget itself flags meal counts and some transport coverage as unresolved.",
-          ],
-          [
-            "Registration dates",
-            "The deck’s application timeline includes an inconsistent weekday label and no deadline time zone. Use direct organizer communication for current availability and payment deadlines.",
-          ],
-          [
-            "Private records",
-            "Participant personal information, room assignments, account details, and the original source workbooks are not included in the public site or repository. Keep operational files in restricted storage.",
-          ],
-          [
-            "Payment reconciliation",
-            "The payment template is for outgoing requests and reimbursements. Review transfer evidence before verifying. Its sample rate and budget formulas are not live trek settings.",
-          ],
-        ].map(([title, body]) => (
-          <article key={title}>
-            <h3>{t(title)}</h3>
-            <p>{t(body)}</p>
-          </article>
-        ))}
-      </div>
+      {unavailable ? (
+        <p className="alert" role="alert">
+          {t(
+            "The logistics log could not be loaded. Refresh or check the Google Sheets connection.",
+          )}
+        </p>
+      ) : (
+        <LogisticsDashboard updates={updates} />
+      )}
+      <details className="dashboard-template">
+        <summary>{t("Operational reference")}</summary>
+        <div className="ops-list">
+          {[
+            [
+              "Current plan",
+              "Use the “plan” tab for the January Seoul / Paju / Busan / Gyeongju itinerary. “eng.plan”, “plan_cleaned”, and “plan_cleaned_eng” describe the older March / Jeju route and are not used on the participant hub.",
+            ],
+            [
+              "Arrival and hotel nights",
+              "The deck starts January 3, while the main plan includes January 2 pre-arrival arrangements. Confirm first-night coverage and arrival instructions. January 11 has no detailed group program.",
+            ],
+            [
+              "Busan hotel",
+              "The “plan” and “hotels” tabs name different Busan properties. Confirm the booking before publishing a hotel name or distributing arrival instructions.",
+            ],
+            [
+              "Intercity transport",
+              "The FAQ promises round-trip train tickets within the $1,800 fee; the main plan uses bus transfers. Confirm the mode and explain any change to participants.",
+            ],
+            [
+              "Visits and meals",
+              "Confirm institutional visits, speakers, meeting times, and meal coverage. The budget itself flags meal counts and some transport coverage as unresolved.",
+            ],
+            [
+              "Registration dates",
+              "The deck’s application timeline includes an inconsistent weekday label and no deadline time zone. Use direct organizer communication for current availability and payment deadlines.",
+            ],
+            [
+              "Private records",
+              "Participant personal information, room assignments, account details, and the original source workbooks are not included in the public site or repository. Keep operational files in restricted storage.",
+            ],
+            [
+              "Payment reconciliation",
+              "The payment template is for outgoing requests and reimbursements. Review transfer evidence before verifying. Its sample rate and budget formulas are not live trek settings.",
+            ],
+          ].map(([title, body]) => (
+            <article key={title}>
+              <h3>{t(title)}</h3>
+              <p>{t(body)}</p>
+            </article>
+          ))}
+        </div>
+      </details>
     </>
   );
 }
