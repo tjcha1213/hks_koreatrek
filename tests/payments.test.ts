@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   paymentSchema,
+  paymentVersion,
   paymentToRow,
   rowToPayment,
   TEMPLATE_HEADERS,
@@ -266,4 +267,72 @@ test("currency totals distinguish requested, completed, and verified amounts", (
     completed: { usd: 50, krw: 200000 },
     verified: { usd: 50, krw: 0 },
   });
+});
+
+test("editing a verified payment preserves identity and summaries but requires verification again", async () => {
+  const p = makePayment({
+    status: "Verified",
+    completedOn: "2027-01-04",
+    completedBy: "payer@example.com",
+    verifiedBy: "reviewer@example.com",
+    verifiedAt: "2027-01-05T00:00:00Z",
+  });
+  const row = paymentToRow(p);
+  row[12] = "=SUM(F2:F99)";
+  const m = memory([readyHeader(), row]);
+  await m.store.edit(
+    p.id,
+    paymentVersion(p),
+    paymentSchema.parse({
+      ...valid,
+      amountUSD: "200",
+      accountNumber: "000123",
+    }),
+    p.completedOn,
+  );
+  const updated = (await m.store.inspect()).payments[0];
+  assert.equal(updated.id, p.id);
+  assert.equal(updated.createdAt, p.createdAt);
+  assert.equal(updated.amountUSD, 200);
+  assert.equal(updated.accountNumber, "000123");
+  assert.equal(updated.status, "Completed");
+  assert.equal(updated.verifiedBy, "");
+  assert.equal(updated.verifiedAt, "");
+  assert.equal(m.rows[1][12], "=SUM(F2:F99)");
+  await assert.rejects(
+    m.store.edit(p.id, paymentVersion(p), paymentSchema.parse(valid), ""),
+    /changed/,
+  );
+  await assert.rejects(m.store.remove(p.id, paymentVersion(p)), /changed/);
+});
+test("delete resolves the current row by ID and preserves summaries and adjacent payments", async () => {
+  const p = makePayment(),
+    other = makePayment();
+  const row = paymentToRow(p);
+  row[12] = "=SUM(F2:F99)";
+  const m = memory([readyHeader(), paymentToRow(other), row]);
+  await m.store.remove(p.id, paymentVersion(p));
+  assert.deepEqual(
+    (await m.store.inspect()).payments.map((p) => p.id),
+    [other.id],
+  );
+  assert.equal(m.rows[2][12], "=SUM(F2:F99)");
+  assert.equal(m.rows[2][17], "");
+  await m.store.remove(p.id, paymentVersion(p));
+});
+test("invalid edits cannot write and clearing completion returns a payment to requested", async () => {
+  const p = makePayment({ status: "Completed", completedOn: "2027-01-04" });
+  const m = memory([readyHeader(), paymentToRow(p)]);
+  await assert.rejects(
+    m.store.edit(
+      p.id,
+      paymentVersion(p),
+      paymentSchema.parse(valid),
+      "2027-02-30",
+    ),
+    /Invalid/,
+  );
+  assert.equal(m.writes.length, 0);
+  await m.store.edit(p.id, paymentVersion(p), paymentSchema.parse(valid), "");
+  assert.equal((await m.store.inspect()).payments[0].status, "Requested");
 });

@@ -4,6 +4,8 @@ import { signIn, signOut } from "@/auth";
 import { paymentSchema, validDate } from "@/lib/payment-schema";
 import {
   appendPayment,
+  editPayment,
+  deletePayment,
   completePayment,
   initializePaymentLog,
   verifyPayment,
@@ -87,4 +89,47 @@ export async function verify(
   }
   revalidatePath("/organizers");
   return { success: "Payment verified." };
+}
+
+export async function edit(
+  _state: ActionState,
+  form: FormData,
+): Promise<ActionState> {
+  try {
+    await requireOrganizer();
+    const parsed = paymentSchema.safeParse(Object.fromEntries(form));
+    if (!parsed.success) return { error: parsed.error.issues[0].message };
+    await editPayment(
+      String(form.get("requestId") || ""),
+      String(form.get("version") || ""),
+      parsed.data,
+      String(form.get("completedOn") || ""),
+    );
+  } catch {
+    return {
+      error:
+        "Could not save changes. Refresh and check the sheet before retrying; this payment may have changed.",
+    };
+  }
+  revalidatePath("/organizers");
+  return { success: "Payment updated in Google Sheets." };
+}
+export async function remove(
+  _state: ActionState,
+  form: FormData,
+): Promise<ActionState> {
+  try {
+    await requireOrganizer();
+    const id = String(form.get("id") || "");
+    if (!id || form.get("confirmed") !== "yes")
+      return { error: "Confirm deletion first." };
+    await deletePayment(id, String(form.get("version") || ""));
+  } catch {
+    return {
+      error:
+        "Could not delete payment. Refresh and check the sheet before retrying; this payment may have changed.",
+    };
+  }
+  revalidatePath("/organizers");
+  return { success: "Payment deleted from Google Sheets." };
 }

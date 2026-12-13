@@ -2,9 +2,14 @@
 import { useT } from "@/components/language-provider";
 import { Fragment, useState } from "react";
 import { ChevronDown, ChevronUp, FileText, Plus } from "lucide-react";
-import { CompleteButton, VerifyButton } from "./payment-form";
+import {
+  CompleteButton,
+  VerifyButton,
+  PaymentForm,
+  DeletePaymentForm,
+} from "./payment-form";
 import { isOverdue } from "@/lib/payment-dashboard";
-import type { Payment } from "@/lib/payment-schema";
+import { paymentVersion, type Payment } from "@/lib/payment-schema";
 export const formatMoney = (amount: number, currency: "USD" | "KRW") =>
   new Intl.NumberFormat("en-US", {
     style: "currency",
@@ -27,6 +32,10 @@ export function PaymentLedger({
   onClearFilters: () => void;
 }) {
   const t = useT();
+  const [editor, setEditor] = useState<{
+    payment: Payment;
+    mode: "edit" | "delete";
+  } | null>(null);
   const [expanded, setExpanded] = useState<string | null>(null);
   return (
     <div className="dashboard-table-wrap">
@@ -90,100 +99,150 @@ export function PaymentLedger({
                     </span>
                   </td>
                   <td>
-                    <button
-                      className="table-detail-button"
-                      aria-expanded={open}
-                      aria-controls={`request-${key}`}
-                      aria-label={`${t(open ? "Hide" : "View")} ${t("Details")}: ${p.purpose}`}
-                      onClick={() => setExpanded(open ? null : key)}
-                    >
-                      {t(open ? "Close" : "View")}
-                      {t(" ")}
-                      {open ? (
-                        <ChevronUp size={14} />
-                      ) : (
-                        <ChevronDown size={14} />
+                    <div className="ledger-actions">
+                      <button
+                        className="table-detail-button"
+                        aria-expanded={open}
+                        aria-controls={`request-${key}`}
+                        aria-label={`${t(open ? "Hide" : "View")} ${t("Details")}: ${p.purpose}`}
+                        onClick={() => setExpanded(open ? null : key)}
+                      >
+                        {t(open ? "Close" : "View")}
+                        {t(" ")}
+                        {open ? (
+                          <ChevronUp size={14} />
+                        ) : (
+                          <ChevronDown size={14} />
+                        )}
+                      </button>
+                      {ready && (
+                        <>
+                          <button
+                            className="table-detail-button"
+                            onClick={() => {
+                              setExpanded(key);
+                              setEditor({ payment: p, mode: "edit" });
+                            }}
+                          >
+                            {t("Edit")}
+                          </button>
+                          <button
+                            className="table-detail-button danger"
+                            onClick={() => {
+                              setExpanded(key);
+                              setEditor({ payment: p, mode: "delete" });
+                            }}
+                          >
+                            {t("Delete")}
+                          </button>
+                        </>
                       )}
-                    </button>
+                    </div>
                   </td>
                 </tr>
                 {open && (
                   <tr className="payment-detail-row" id={`request-${key}`}>
                     <td colSpan={7}>
-                      <div className="payment-detail-grid">
-                        <div>
-                          <h4>{t("Payment instructions")}</h4>
-                          <dl>
-                            <dt>{t("Bank / payment type")}</dt>
-                            <dd>{p.accountType}</dd>
-                            <dt>{t("Account / payment ID")}</dt>
-                            <dd>{p.accountNumber}</dd>
-                            <dt>{t("Depositor name")}</dt>
-                            <dd>{p.depositorName || t("Not requested")}</dd>
-                            <dt>{t("Notes")}</dt>
-                            <dd>{p.notes || t("None")}</dd>
-                            <dt>{t("Receipt / reference")}</dt>
-                            <dd>{p.reference || t("Not provided")}</dd>
-                          </dl>
-                        </div>
-                        <div>
-                          <h4>{t("Record history")}</h4>
-                          <dl>
-                            <dt>{t("Recorded by")}</dt>
-                            <dd>
-                              {p.recordedBy || t("Imported sheet record")}
-                            </dd>
-                            <dt>{t("Created")}</dt>
-                            <dd>{p.createdAt || t("Not recorded")}</dd>
-                            <dt>{t("Completed")}</dt>
-                            <dd>
-                              {p.completedOn || t("Not recorded")}
-                              {p.completedBy && ` · ${p.completedBy}`}
-                            </dd>
-                            <dt>{t("Verified")}</dt>
-                            <dd>
-                              {p.verifiedAt
-                                ? `${p.verifiedAt} · ${p.verifiedBy}`
-                                : t("Not yet verified")}
-                            </dd>
-                          </dl>
-                        </div>
-                        <div className="payment-next-action">
-                          <h4>{t("Next step")}</h4>
-                          {!ready ? (
-                            <p>
-                              {t(
-                                "Enable template tracking to update this request.",
-                              )}
-                            </p>
-                          ) : p.status === "Verified" ? (
-                            <p className="success">
-                              {t("This payment is verified.")}
-                            </p>
-                          ) : p.status === "Requested" || !p.completedOn ? (
+                      {editor?.payment.id === p.id ? (
+                        <div className="ledger-editor">
+                          {editor.mode === "edit" ? (
                             <>
-                              <p>
-                                {t(
-                                  "After paying the recipient, record the date and transfer reference.",
-                                )}
-                              </p>
-                              <CompleteButton
-                                id={p.id}
-                                reference={p.reference}
+                              <button
+                                type="button"
+                                className="button secondary"
+                                onClick={() => setEditor(null)}
+                              >
+                                {t("Cancel")}
+                              </button>
+                              <PaymentForm
+                                key={paymentVersion(editor.payment)}
+                                payment={editor.payment}
+                                onSaved={() => setEditor(null)}
                               />
                             </>
                           ) : (
-                            <>
-                              <p>
-                                {t(
-                                  "Check the transfer evidence, then verify this payment.",
-                                )}
-                              </p>
-                              <VerifyButton id={p.id} />
-                            </>
+                            <DeletePaymentForm
+                              payment={editor.payment}
+                              onCancel={() => setEditor(null)}
+                            />
                           )}
                         </div>
-                      </div>
+                      ) : (
+                        <div className="payment-detail-grid">
+                          <div>
+                            <h4>{t("Payment instructions")}</h4>
+                            <dl>
+                              <dt>{t("Bank / payment type")}</dt>
+                              <dd>{p.accountType}</dd>
+                              <dt>{t("Account / payment ID")}</dt>
+                              <dd>{p.accountNumber}</dd>
+                              <dt>{t("Depositor name")}</dt>
+                              <dd>{p.depositorName || t("Not requested")}</dd>
+                              <dt>{t("Notes")}</dt>
+                              <dd>{p.notes || t("None")}</dd>
+                              <dt>{t("Receipt / reference")}</dt>
+                              <dd>{p.reference || t("Not provided")}</dd>
+                            </dl>
+                          </div>
+                          <div>
+                            <h4>{t("Record history")}</h4>
+                            <dl>
+                              <dt>{t("Recorded by")}</dt>
+                              <dd>
+                                {p.recordedBy || t("Imported sheet record")}
+                              </dd>
+                              <dt>{t("Created")}</dt>
+                              <dd>{p.createdAt || t("Not recorded")}</dd>
+                              <dt>{t("Completed")}</dt>
+                              <dd>
+                                {p.completedOn || t("Not recorded")}
+                                {p.completedBy && ` · ${p.completedBy}`}
+                              </dd>
+                              <dt>{t("Verified")}</dt>
+                              <dd>
+                                {p.verifiedAt
+                                  ? `${p.verifiedAt} · ${p.verifiedBy}`
+                                  : t("Not yet verified")}
+                              </dd>
+                            </dl>
+                          </div>
+                          <div className="payment-next-action">
+                            <h4>{t("Next step")}</h4>
+                            {!ready ? (
+                              <p>
+                                {t(
+                                  "Enable template tracking to update this request.",
+                                )}
+                              </p>
+                            ) : p.status === "Verified" ? (
+                              <p className="success">
+                                {t("This payment is verified.")}
+                              </p>
+                            ) : p.status === "Requested" || !p.completedOn ? (
+                              <>
+                                <p>
+                                  {t(
+                                    "After paying the recipient, record the date and transfer reference.",
+                                  )}
+                                </p>
+                                <CompleteButton
+                                  id={p.id}
+                                  reference={p.reference}
+                                />
+                              </>
+                            ) : (
+                              <>
+                                <p>
+                                  {t(
+                                    "Check the transfer evidence, then verify this payment.",
+                                  )}
+                                </p>
+                                <VerifyButton id={p.id} />
+                              </>
+                            )}
+                          </div>
+                        </div>
+                      )}
                     </td>
                   </tr>
                 )}

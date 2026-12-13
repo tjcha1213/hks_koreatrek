@@ -1,8 +1,10 @@
+import { paymentRowWrites } from "./payment-placement";
 import {
   AUDIT_HEADERS,
   TEMPLATE_HEADERS,
   isRequestRow,
   paymentSchema,
+  paymentVersion,
   paymentToRow,
   rowToPayment,
   validDate,
@@ -109,6 +111,45 @@ export function createPaymentStore(
           verifiedAt: "",
         }),
       );
+    },
+    async edit(
+      id: string,
+      version: string,
+      input: PaymentInput,
+      completedOn: string,
+    ) {
+      const parsed = paymentSchema.parse(input);
+      if (completedOn && !validDate(completedOn))
+        throw new Error("Invalid completion date.");
+      const s = await requireReady();
+      const p = s.payments.find((p) => p.id === id);
+      if (!p || paymentVersion(p) !== version)
+        throw new Error("Payment changed. Refresh before editing.");
+      const updated: Payment = {
+        ...p,
+        ...parsed,
+        completedOn,
+        status: completedOn ? "Completed" : "Requested",
+        completedBy: completedOn
+          ? completedOn === p.completedOn
+            ? p.completedBy
+            : actor
+          : "",
+        verifiedBy: "",
+        verifiedAt: "",
+      };
+      await transport.write(
+        paymentRowWrites(p.rowNumber!, paymentToRow(updated)),
+      );
+    },
+    async remove(id: string, version: string) {
+      const s = await requireReady();
+      const p = s.payments.find((p) => p.id === id);
+      if (!p) return;
+      if (paymentVersion(p) !== version)
+        throw new Error("Payment changed. Refresh before deleting.");
+      // Clear only the payment cells; preserve summary formulas and other rows.
+      await transport.write(paymentRowWrites(p.rowNumber!, []));
     },
     async complete(id: string, date: string, reference: string) {
       if (!validDate(date))

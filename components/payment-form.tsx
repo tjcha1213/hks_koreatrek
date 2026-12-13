@@ -3,10 +3,13 @@ import { useT } from "@/components/language-provider";
 import { useActionState, useEffect, useState } from "react";
 import {
   addPayment,
+  edit,
+  remove,
   complete,
   initialize,
   verify,
 } from "@/app/organizers/actions";
+import { paymentVersion, type Payment } from "@/lib/payment-schema";
 const blank = {
   requester: "",
   recipient: "",
@@ -20,21 +23,41 @@ const blank = {
   notes: "",
   reference: "",
 };
-export function PaymentForm({ onSaved }: { onSaved?: () => void }) {
+export function PaymentForm({
+  onSaved,
+  payment,
+}: {
+  onSaved?: () => void;
+  payment?: Payment;
+}) {
   const t = useT();
-  const [state, action, pending] = useActionState(addPayment, {});
-  const [draft, setDraft] = useState(blank);
-  const [id, setId] = useState("");
+  const [state, action, pending] = useActionState(
+    payment ? edit : addPayment,
+    {},
+  );
+  const [draft, setDraft] = useState(() =>
+    payment
+      ? (Object.fromEntries(
+          Object.keys(blank).map((key) => [
+            key,
+            String(payment[key as keyof typeof blank] ?? ""),
+          ]),
+        ) as typeof blank)
+      : blank,
+  );
+  const [id, setId] = useState(payment?.id || "");
   useEffect(() => {
-    setId(crypto.randomUUID());
-  }, []);
+    if (!payment) setId(crypto.randomUUID());
+  }, [payment]);
   useEffect(() => {
     if (state.success) {
-      setDraft(blank);
-      setId(crypto.randomUUID());
+      if (!payment) {
+        setDraft(blank);
+        setId(crypto.randomUUID());
+      }
       onSaved?.();
     }
-  }, [state, onSaved]);
+  }, [state, onSaved, payment]);
   function field(name: keyof typeof blank) {
     return {
       name,
@@ -46,13 +69,31 @@ export function PaymentForm({ onSaved }: { onSaved?: () => void }) {
   }
   return (
     <form action={action} className="payment-form">
-      <h3>{t("New payment request")}</h3>
+      <h3>{t(payment ? "Edit payment" : "New payment request")}</h3>
       <p className="subtle">
         {t(
           "Expenses and reimbursements, following the Payment Request template.",
         )}
       </p>
       <input type="hidden" name="requestId" value={id} />
+      {payment && (
+        <>
+          <input type="hidden" name="version" value={paymentVersion(payment)} />
+          <p className="form-hint">
+            {t(
+              "Editing clears verification. Completed payments must be verified again.",
+            )}
+          </p>
+          <label>
+            {t("Completion date")}
+            <input
+              type="date"
+              name="completedOn"
+              defaultValue={payment.completedOn}
+            />
+          </label>
+        </>
+      )}
       <label>
         {t("Requester · 요청자")}
         <input {...field("requester")} required maxLength={100} />
@@ -137,7 +178,13 @@ export function PaymentForm({ onSaved }: { onSaved?: () => void }) {
         />
       </label>
       <button className="button" disabled={pending || !id}>
-        {t(pending ? "Saving…" : "Save payment request")}
+        {t(
+          pending
+            ? "Saving…"
+            : payment
+              ? "Save changes"
+              : "Save payment request",
+        )}
       </button>
       <p role="status" className={state.error ? "error" : "success"}>
         {t(state.error || state.success)}
@@ -216,6 +263,49 @@ export function VerifyButton({ id }: { id: string }) {
       <button disabled={pending} className="button secondary">
         {t(pending ? "Verifying…" : "Verify payment")}
       </button>
+      <p role="status" className={state.error ? "error" : "success"}>
+        {t(state.error || state.success)}
+      </p>
+    </form>
+  );
+}
+
+export function DeletePaymentForm({
+  payment,
+  onCancel,
+}: {
+  payment: Payment;
+  onCancel: () => void;
+}) {
+  const t = useT();
+  const [state, action, pending] = useActionState(remove, {});
+  return (
+    <form action={action} className="payment-actions">
+      <h3>{t("Delete payment?")}</h3>
+      <p>
+        <strong>{payment.purpose}</strong> · {payment.recipient}
+      </p>
+      <p>
+        {t(
+          "This removes the payment from the dashboard and Google Sheet. This cannot be undone in the portal.",
+        )}
+      </p>
+      <input type="hidden" name="id" value={payment.id} />
+      <input type="hidden" name="version" value={paymentVersion(payment)} />
+      <input type="hidden" name="confirmed" value="yes" />
+      <div className="ledger-actions">
+        <button className="button danger" disabled={pending}>
+          {t(pending ? "Deleting…" : "Delete payment")}
+        </button>
+        <button
+          type="button"
+          className="button secondary"
+          disabled={pending}
+          onClick={onCancel}
+        >
+          {t("Cancel")}
+        </button>
+      </div>
       <p role="status" className={state.error ? "error" : "success"}>
         {t(state.error || state.success)}
       </p>

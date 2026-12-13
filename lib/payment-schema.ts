@@ -204,3 +204,8 @@ export function summarizePayments(payments: Payment[]) {
     verified: sum(payments.filter((p) => p.status === "Verified")),
   };
 }
+
+export function paymentVersion(payment: Payment) {
+  const { rowNumber, ...record } = payment;
+  return JSON.stringify(record);
+}

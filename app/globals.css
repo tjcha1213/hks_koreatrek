@@ -2752,7 +2752,10 @@ body {
   height: 54px;
   padding: 3px;
   border-radius: 50%;
-  background: conic-gradient(var(--dial-highlight) var(--dial-progress), color-mix(in srgb, var(--dial-accent), white 30%) 0);
+  background: conic-gradient(
+    var(--dial-highlight) var(--dial-progress),
+    color-mix(in srgb, var(--dial-accent), white 30%) 0
+  );
 }
 .dial-ring > span {
   display: grid;
@@ -3318,4 +3321,30 @@ input[inputmode="decimal"] {
   color: var(--guide-color);
   text-decoration: underline;
   text-underline-offset: 6px;
+}
+
+.ledger-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.ledger-actions button {
+  min-height: 44px;
+}
+.ledger-actions .danger {
+  color: #93332f;
+  border-color: #93332f;
+}
+.ledger-actions .button.danger {
+  background: #93332f;
+  color: white;
+}
+.ledger-editor {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 16px 0;
+}
+.ledger-editor .payment-form {
+  width: 100%;
 }

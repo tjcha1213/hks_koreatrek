@@ -117,3 +117,23 @@ export async function completePayment(
 export async function verifyPayment(id: string) {
   return (await store()).verify(id);
 }
+
+export async function editPayment(
+  id: string,
+  version: string,
+  input: PaymentInput,
+  completedOn: string,
+) {
+  const paymentStore = await store();
+  return withPaymentWriteLock(
+    `${process.env.GOOGLE_SHEET_ID}:${tabName()}`,
+    () => paymentStore.edit(id, version, input, completedOn),
+  );
+}
+export async function deletePayment(id: string, version: string) {
+  const paymentStore = await store();
+  return withPaymentWriteLock(
+    `${process.env.GOOGLE_SHEET_ID}:${tabName()}`,
+    () => paymentStore.remove(id, version),
+  );
+}
