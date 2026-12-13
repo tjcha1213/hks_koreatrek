@@ -20,7 +20,6 @@ export function SiteFooter() {
           </Link>
         ))}
         <Link href="/#contacts">Contact the team</Link>
-        <Link href="/photo-credits">Photo credits</Link>
       </nav>
       <a href="#">Back to top ↑</a>
     </footer>

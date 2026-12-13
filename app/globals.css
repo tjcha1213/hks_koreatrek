@@ -2686,39 +2686,6 @@ html {
 .guide-compact-grid .card-photo-frame {
   aspect-ratio: 16 / 10;
 }
-.photo-credits h1 {
-  font-size: 52px;
-}
-.photo-credits > p {
-  max-width: 780px;
-}
-.photo-credits ul {
-  list-style: none;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
-  margin-top: 32px;
-}
-.photo-credits li {
-  padding: 20px;
-  border: 1px solid var(--line);
-  min-width: 0;
-  overflow-wrap: anywhere;
-}
-.photo-credits li span {
-  display: block;
-  margin-top: 8px;
-  color: var(--muted);
-  line-height: 1.6;
-}
-.photo-credits li a {
-  display: inline-flex;
-  min-height: 44px;
-  align-items: center;
-  margin-right: 16px;
-  text-decoration: underline;
-}
 @media (max-width: 900px) {
   .activity-item {
     grid-template-columns: 34px minmax(0, 1fr);
@@ -2740,12 +2707,6 @@ html {
   }
   .guide-card > .card-photo-portrait .card-photo-frame {
     aspect-ratio: 1;
-  }
-  .photo-credits ul {
-    grid-template-columns: 1fr;
-  }
-  .photo-credits {
-    padding: 36px 22px;
   }
 }
 @media (max-width: 480px) {

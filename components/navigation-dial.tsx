@@ -16,7 +16,7 @@ export function NavigationDial() {
     toggle = useRef<HTMLButtonElement>(null);
   const page = pathname.startsWith("/organizers")
     ? "Organizer portal"
-    : (pages.find((p) => p.href === pathname)?.short ?? "Photo credits");
+    : (pages.find((p) => p.href === pathname)?.short ?? "Korea Trek");
   useEffect(() => {
     setOpen(false);
     const sections = Array.from(
