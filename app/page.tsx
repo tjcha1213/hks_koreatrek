@@ -50,8 +50,8 @@ export default function Home() {
           <div className="hero-art">
             <div className="hero-logo-frame">
               <Image
-                src="/images/brand/korea-trek-mountains-v2.png"
-                alt="Forest-green Korean mountain peaks above blue waves, with a navy moon and golden-yellow sun"
+                src="/images/brand/korea-trek-mountains-v3.png"
+                alt="Forest-green Korean mountain peaks above blue waves, with a navy moon and red sun with a golden-yellow ring"
                 fill
                 sizes="(max-width: 600px) 80vw, 440px"
                 quality={90}
