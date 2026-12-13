@@ -3214,3 +3214,12 @@ section[tabindex="-1"]:focus {
 .dial-neutral .dial-panel {
   background: #ffffff;
 }
+.dial-neutral .dial-toggle {
+  background: #ffffff;
+  color: #171717;
+  border-color: #171717;
+}
+.dial-neutral .dial-location small,
+.dial-neutral .dial-location > span {
+  color: #171717;
+}
