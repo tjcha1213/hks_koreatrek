@@ -13,9 +13,9 @@ export default function PlacesPage() {
   return (
     <ExploreLayout section="places">
       <div className="guide-notice">
-        Public places from the draft itinerary. Exact meeting points, visit
-        access, and private accommodation details will come from the organizing
-        team.
+        Follow the journey from royal Seoul to the border landscapes of Paju,
+        then south to Busan’s waterfront and the historic temples of Gyeongju.
+        Open a map pin to explore each stop.
       </div>
       <TrekMap />
       <section id="destinations" className="section guide-section">
@@ -43,7 +43,7 @@ export default function PlacesPage() {
                       photo={locationPhotos[p.id]}
                       caption={
                         p.id === "samsung"
-                          ? "Samsung company image · museum visit planned"
+                          ? "Samsung · industry and innovation"
                           : p.id === "imjingak"
                             ? "Paju / DMZ area · reference location"
                             : undefined

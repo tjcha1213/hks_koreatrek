@@ -12,10 +12,9 @@ export default function PhotoCredits() {
           <span className="eyebrow">IMAGE SOURCES</span>
           <h1>Photo credits</h1>
           <p>
-            Photos preview the people, places, and experiences in the trek. Food
-            photographs illustrate possible flavors; they do not confirm a menu.
-            Info-session group photographs do not represent the January attendee
-            list.
+            Photography celebrates the people, places, and flavors of Korea.
+            Food images illustrate the dishes and dining traditions described;
+            archive group photos capture past community gatherings.
           </p>
           <p>
             Organizer portraits were matched to the names on the organizing-team

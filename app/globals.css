@@ -3037,3 +3037,36 @@ main[tabindex="-1"]:focus,
 section[tabindex="-1"]:focus {
   outline: none;
 }
+
+.guide-reading {
+  margin: 0 55px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+}
+.guide-reading summary {
+  min-height: 44px;
+  align-items: center;
+}
+.guide-reading ul {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 24px;
+}
+.guide-reading a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  line-height: 1.6;
+}
+@media (max-width: 700px) {
+  .guide-reading {
+    margin-inline: 22px;
+  }
+  .guide-reading ul {
+    grid-template-columns: 1fr;
+  }
+}

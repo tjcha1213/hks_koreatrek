@@ -153,8 +153,9 @@ function LogisticsReview() {
     <>
       <p>
         Review items from Korea_Trek_Logistics.xlsx and the info-session deck.
-        The participant hub uses the confirmed January 3–11, 2027 trip and
-        labels the daily program as a draft.
+        The participant hub presents the January 3–11, 2027 journey. Keep the
+        operational records below aligned with the instructions shared directly
+        with participants.
       </p>
       <div className="ops-list">
         {[

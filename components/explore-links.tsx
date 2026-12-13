@@ -31,7 +31,7 @@ export function ExploreLinks({ current }: { current?: ExploreSlug }) {
         </div>
         <p>
           Explore the conversations, stops, and experiences in the January
-          program.
+          journey.
         </p>
       </div>
       <div className="explore-link-grid">

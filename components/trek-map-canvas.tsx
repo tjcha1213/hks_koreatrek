@@ -89,7 +89,7 @@ export default function TrekMapCanvas({
       const title = document.createElement("strong");
       title.textContent = p.name;
       const meta = document.createElement("small");
-      meta.textContent = `${p.city} · ${locationDates(p)} · Planned`;
+      meta.textContent = `${p.city} · ${locationDates(p)}`;
       const link = document.createElement("a");
       link.href = mapsLink(p);
       link.target = "_blank";
@@ -136,7 +136,7 @@ export default function TrekMapCanvas({
         ref={container}
         className="trek-map-canvas"
         role="region"
-        aria-label="Interactive map of planned Korea Trek locations"
+        aria-label="Interactive map of Korea Trek destinations"
       />
       {tileError && (
         <div className="map-error" role="status">

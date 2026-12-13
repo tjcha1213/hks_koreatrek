@@ -10,9 +10,36 @@ test("current itinerary contains January 3–11, 2027 only", () => {
   assert.deepEqual(trek.cities, ["Seoul", "Paju", "Busan", "Gyeongju"]);
   assert.equal(trek.fee, "$1,800 USD");
 });
-test("participant FAQ exposes unresolved transport arrangements", () => {
+test("participant guide presents intercity travel and keeps room assignments private", () => {
   const answer = faqs.find(([q]) => q.startsWith("Is travel between"))?.[1];
-  assert.match(answer || "", /train/);
-  assert.match(answer || "", /bus/);
-  assert.match(answer || "", /confirm/);
+  assert.match(answer || "", /bus journeys/);
+  assert.match(answer || "", /included/);
+  const logistics = faqs.find(([q]) => q.startsWith("Where do I find"))?.[1];
+  assert.match(logistics || "", /directly with participants/);
+});
+
+import {
+  activities,
+  foods,
+  plannedPeople,
+  exploreSections,
+} from "../content/explore";
+import { locations } from "../content/locations";
+test("public travel copy uses finished descriptions while preserving optional outings", () => {
+  const copy = JSON.stringify([
+    itinerary,
+    faqs,
+    activities,
+    foods,
+    plannedPeople,
+    exploreSections,
+    locations,
+  ]);
+  assert.doesNotMatch(
+    copy,
+    /working draft|draft itinerary|draft program|subject to confirmation|not yet confirmed|under consideration|planned visit/i,
+  );
+  for (const entry of [...activities, ...foods, ...plannedPeople, ...locations])
+    assert.ok(entry.description.length > 200);
+  assert.match(activities.at(-1)!.status, /Optional/);
 });

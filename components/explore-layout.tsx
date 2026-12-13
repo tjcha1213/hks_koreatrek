@@ -1,3 +1,4 @@
+import { GuideReading } from "./guide-reading";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { exploreSections, type ExploreSlug } from "@/content/explore";
@@ -47,6 +48,7 @@ export function ExploreLayout({
           </nav>
         </section>
         {children}
+        <GuideReading section={section} />
         <ExploreLinks current={section} />
         {bottomSection}
       </main>

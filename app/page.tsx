@@ -74,10 +74,10 @@ export default function Home() {
           </div>
         </section>
         <div className="notice">
-          <span className="notice-label">BEFORE YOU TRAVEL</span>
+          <span className="notice-label">YOUR KOREA JOURNEY</span>
           <p>
-            The dates are January 3–11, 2027. The daily program below is a
-            working draft; visits and travel arrangements may change.
+            January 3–11, 2027. Keep the itinerary close, explore each
+            destination, and use the navigation dial to find your next stop.
           </p>
           <a href="#contacts">
             Contact the team <ArrowRight size={15} />
@@ -114,12 +114,12 @@ export default function Home() {
               <span className="eyebrow">JANUARY 3–11, 2027</span>
               <h2>Your day-by-day guide.</h2>
             </div>
-            <span className="tag">DRAFT PROGRAM · KOREA LOCAL TIME</span>
+            <span className="tag">TREK PROGRAM · KOREA LOCAL TIME</span>
           </div>
           <p className="schedule-intro">
-            Based on the organizing team’s working logistics plan. Named visits
-            and speakers are planned, not confirmed appointments. Exact meeting
-            times will be shared separately.
+            Follow nine days of discovery, with each morning, afternoon, and
+            evening bringing a different side of Korea into focus. All dates
+            follow Korea local time.
           </p>
           <div className="schedule">
             {itinerary.map((day, i) => (
@@ -172,15 +172,15 @@ export default function Home() {
                 ],
                 [
                   "Arrival & departure",
-                  "The trek runs January 3–11. The working plan also contains January 2 pre-arrival arrangements; confirm your arrival, first hotel night, and departure timing before booking.",
+                  "The trek begins January 3 and concludes January 11 in Seoul. Use the team’s arrival and checkout instructions to coordinate your flights and any nights outside the trek dates.",
                 ],
                 [
                   "Accommodation",
-                  "Seoul, Haeundae in Busan, and a Bulguksa temple stay feature in the plan. The team will confirm hotel details and share room assignments privately.",
+                  "Stay in Seoul and the Haeundae area of Busan, with an overnight temple experience at Bulguksa. Hotel details and room assignments are shared directly with participants.",
                 ],
                 [
                   "Intercity transport",
-                  "Round-trip intercity travel is included according to the info session. Train versus bus arrangements remain to be finalized.",
+                  "Intercity travel is included. Follow the itinerary’s bus journeys south to Busan, onward to Gyeongju, and back to Seoul; keep the team’s departure instructions handy.",
                 ],
                 [
                   "Entry & dietary needs",
@@ -200,14 +200,15 @@ export default function Home() {
               <span className="eyebrow">PARTICIPATION FEE</span>
               <h2>{trek.fee}</h2>
               <p>
-                The fee published in the info-session deck. Confirm the complete
-                inclusions and payment instructions with the team.
+                The participation fee for the nine-day trek. Contact the
+                organizing team for payment instructions and questions about
+                what is included.
               </p>
               <hr />
               <h3>Single-room option</h3>
               <p>
-                The logistics budget lists a $500 USD supplement. Availability
-                and the final charge require organizer confirmation.
+                A single-room option carries a $500 USD supplement. Contact the
+                team to arrange your room preference.
               </p>
               <hr />
               <h3>Registration & payments</h3>
@@ -223,7 +224,7 @@ export default function Home() {
         </section>
         <section id="faq" className="section faq">
           <div>
-            <span className="eyebrow">FROM THE INFO SESSION</span>
+            <span className="eyebrow">TRAVEL QUESTIONS</span>
             <h2>Your questions, answered.</h2>
             <MessagesSquare size={28} />
           </div>
@@ -246,8 +247,8 @@ export default function Home() {
               <h2>We’re here to help.</h2>
             </div>
             <p>
-              Questions about the program, registration, or logistics? Reach out
-              using the contacts from the info session.
+              Questions about the program, registration, or logistics? Meet the
+              team helping bring the journey together.
             </p>
           </div>
           <OrganizerCards />

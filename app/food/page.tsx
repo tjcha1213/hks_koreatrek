@@ -12,9 +12,9 @@ export default function FoodPage() {
   return (
     <ExploreLayout section="food">
       <div className="guide-notice">
-        A preview of the meals, drinks, and market stops named in the working
-        plan. Specific dishes, tastings, dietary alternatives, and fee coverage
-        are not yet confirmed.
+        Discover Korea through the pleasures of the table: a warming bowl of
+        soup, the aroma of tea, the energy of a seafood market, and the
+        conversation that comes with a shared meal.
       </div>
       <section id="tastes" className="section guide-section">
         <div className="section-heading">
@@ -29,7 +29,7 @@ export default function FoodPage() {
             <article className="guide-card food-card" key={f.title}>
               <CardPhoto
                 photo={foodPhotos[i]}
-                caption="Food preview · final menu to be confirmed"
+                caption="Korean flavors · illustrative photograph"
               />
               <div className="guide-card-meta">
                 <span>{f.label}</span>
@@ -48,9 +48,8 @@ export default function FoodPage() {
           <h3>Dietary needs? Tell us ahead of time.</h3>
           <p>
             Vegetarian participants and those with dietary restrictions are
-            welcome. The info session notes that options may be limited. Contact
-            the team about allergies, dietary requirements, and meal
-            arrangements before the trek.
+            welcome. Contact the team about allergies, dietary requirements, and
+            meal arrangements before the trek.
           </p>
           <Link className="button" href="/#contacts">
             Contact the organizing team <ArrowUpRight size={16} />

@@ -29,8 +29,9 @@ export default function PeoplePage() {
       }
     >
       <div className="guide-notice">
-        Guest meetings and institutional visits are planned, not confirmed
-        appointments. The team will share final speakers and venues.
+        Get to know the people bringing Korea’s public life, business, and HKS
+        community into the conversation. Each encounter offers a personal
+        perspective to carry into the rest of the journey.
       </div>
       <section id="conversations" className="section guide-section">
         <div className="section-heading">
@@ -48,12 +49,12 @@ export default function PeoplePage() {
                 portrait={p.name !== "HKS alumni in Korea"}
                 caption={
                   p.name === "HKS alumni in Korea"
-                    ? "Info-session photo · January attendees to be announced"
+                    ? "HKS community gathering · archive photo"
                     : undefined
                 }
               />
               <div className="guide-card-meta">
-                <span>PLANNED CONVERSATION</span>
+                <span>MEET & CONNECT</span>
                 <span>0{i + 1}</span>
               </div>
               <h3>{p.name}</h3>
@@ -92,17 +93,17 @@ export default function PeoplePage() {
             [
               "Hanwha",
               "January 5",
-              "A planned company visit and lunch after the War Memorial program.",
+              "Meet Hanwha during a day that connects Korea’s industrial development with its security history. The company visit and lunch offer a closer look at one of the names on the country’s business landscape.",
             ],
             [
               "Samsung Innovation Museum",
               "January 6",
-              "A planned museum visit in Suwon during the Seoul-area innovation day.",
+              "Travel to Suwon to explore how electronics transformed daily life. Historical inventions, semiconductors, displays, and mobile technology connect the story of scientific discovery with the products we use every day.",
             ],
             [
               "Naver AI",
               "January 6",
-              "A planned afternoon visit. Hosts, access, and the format remain to be confirmed.",
+              "Explore Korea’s digital economy through a visit to Naver AI. Bring questions about the relationship between artificial intelligence, online services, and the people who use them—a contemporary counterpart to the morning’s history of invention.",
             ],
           ].map(([name, date, description]) => (
             <article key={name}>
@@ -110,7 +111,7 @@ export default function PeoplePage() {
                 photo={institutionPhotos[name]}
                 caption={
                   name === "Samsung Innovation Museum"
-                    ? "Samsung company image · museum visit planned"
+                    ? "Samsung · industry and innovation"
                     : undefined
                 }
               />

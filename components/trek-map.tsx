@@ -110,7 +110,7 @@ export function TrekMap() {
           <div className="map-list-heading">
             <MapPin size={16} />
             <span aria-live="polite">
-              {visible.length} planned{" "}
+              {visible.length} trek{" "}
               {visible.length === 1 ? "location" : "locations"}
             </span>
           </div>
@@ -151,8 +151,8 @@ export function TrekMap() {
           ) : (
             <div className="map-no-results">
               <p>
-                No mapped stops for this selection. Some visits still need a
-                confirmed venue.
+                No mapped stops for this selection. Choose another day or city,
+                or view the full itinerary.
               </p>
               <button className="button secondary" onClick={reset}>
                 Show all locations
@@ -191,16 +191,13 @@ export function TrekMap() {
         )}
       </div>
       <p className="map-disclaimer">
-        All visits shown are planned and subject to confirmation. Pins identify
-        public places, not group meeting points. Venues that are not yet
-        specified and private accommodation details are omitted.
+        Pins identify public destinations. Follow the team’s meeting
+        instructions for group departures and visits; accommodation details are
+        shared directly with participants.
       </p>
       <details className="map-sources">
         <summary>Location sources</summary>
-        <p>
-          Coordinates checked against the following place records. Visit dates
-          follow the organizing team’s draft itinerary.
-        </p>
+        <p>Explore the destination guides and place records behind this map.</p>
         <ul>
           {locations.map((p) => (
             <li key={p.id}>

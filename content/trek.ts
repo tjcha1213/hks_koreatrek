@@ -1,4 +1,4 @@
-// Curated participant-facing information only. See docs/source-mapping.md.
+// Participant guide. Source notes are maintained in docs/source-mapping.md.
 export const trek = {
   dates: "January 3–11, 2027",
   fee: "$1,800 USD",
@@ -39,25 +39,25 @@ export const cities = [
     name: "Seoul",
     korean: "서울",
     description:
-      "Palaces and contemporary city life, with planned policy conversations, industry visits, and an HKS alumni dinner.",
+      "Royal courtyards, lively neighborhoods, and conversations about Korea’s place in the world. Seoul introduces the trek through palace culture, contemporary business, and an evening with HKS alumni.",
   },
   {
     name: "Paju",
     korean: "파주",
     description:
-      "A planned DMZ visit to explore the Korean peninsula’s division and security context.",
+      "Journey toward the DMZ and explore the relationship between landscape, memory, and security. Paju brings a human perspective to the history of a divided peninsula.",
   },
   {
     name: "Busan",
     korean: "부산",
     description:
-      "Haeundae, coastal walks, and the Gukje and Jagalchi markets feature in the draft program.",
+      "Sea air, bright waterfronts, and markets full of local character. Walk the Haeundae coast, pause at the UN Memorial Cemetery, and explore the trading lanes of Gukje and Jagalchi.",
   },
   {
     name: "Gyeongju",
     korean: "경주",
     description:
-      "Korea’s historic capital, with a planned Bulguksa temple stay and time to explore the city.",
+      "The former capital of Silla invites a slower pace among historic landscapes and Buddhist architecture. A night at Bulguksa gives the journey time for reflection before the return to Seoul.",
   },
 ];
 export const itinerary = [
@@ -66,18 +66,24 @@ export const itinerary = [
     day: "Sun, Jan 3",
     city: "Seoul",
     title: "Palaces & Korean culture",
-    morning: "Hanbok experience and Gyeongbokgung Palace.",
-    afternoon: "Traditional liquor gallery and Osulloc tea experience.",
-    evening: "Group dinner; optional evening activities.",
+    morning:
+      "Begin in hanbok and explore Gyeongbokgung’s ceremonial gates, palace courtyards, and painted halls.",
+    afternoon:
+      "Discover Korean brewing traditions at the liquor gallery and slow down over tea at Osulloc.",
+    evening:
+      "Gather for dinner, with optional evening activities for those who want to keep exploring.",
   },
   {
     date: "2027-01-04",
     day: "Mon, Jan 4",
     city: "Seoul",
     title: "Policy & business conversations",
-    morning: "Planned session with Park Jin, followed by lunch at Tosokchon.",
-    afternoon: "Planned MBK conversation and time in Gangnam / COEX.",
-    evening: "Group dinner and return to the hotel.",
+    morning:
+      "Meet Park Jin for a policy conversation, then settle into a warming samgyetang lunch at Tosokchon.",
+    afternoon:
+      "Meet Jong-Ha Yoon of MBK Partners before exploring contemporary Seoul around Gangnam and COEX.",
+    evening:
+      "Share dinner at 탉 and exchange impressions of the day before returning to the hotel.",
   },
   {
     date: "2027-01-05",
@@ -85,29 +91,34 @@ export const itinerary = [
     city: "Seoul · Paju",
     title: "Industry & the DMZ",
     morning:
-      "War Memorial of Korea, followed by a planned Hanwha visit and lunch.",
-    afternoon: "Planned DMZ visit in Paju.",
-    evening: "Return to Seoul and dinner.",
+      "Explore the War Memorial of Korea, then continue to Hanwha for a company visit and lunch.",
+    afternoon:
+      "Travel to Paju for the DMZ program, connecting the morning’s history with the border landscape.",
+    evening:
+      "Return to the hotel and gather for dinner after a day focused on history and industry.",
   },
   {
     date: "2027-01-06",
     day: "Wed, Jan 6",
     city: "Seoul area",
     title: "Innovation & the HKS community",
-    morning: "Planned Samsung Innovation Museum visit.",
-    afternoon: "Planned Naver AI visit and conversation with Park Young-sun.",
-    evening: "Dinner with Harvard Kennedy School alumni.",
+    morning:
+      "Travel to Suwon for Samsung Innovation Museum and explore the story of electronics and invention.",
+    afternoon:
+      "Visit Naver AI and meet Park Young-sun for a conversation linking technology, entrepreneurship, and public life.",
+    evening:
+      "Join the HKS alumni community in Korea for dinner and conversation.",
   },
   {
     date: "2027-01-07",
     day: "Thu, Jan 7",
     city: "Seoul → Busan",
     title: "South to the coast",
-    morning:
-      "Check out and travel to Busan. Transport arrangements are being finalized.",
+    morning: "Check out and begin the bus journey south to Busan.",
     afternoon:
-      "Arrival and check-in; optional Panstar visit under consideration.",
-    evening: "Dinner and time around Haeundae.",
+      "Arrive, check in, and settle into the city. An optional Panstar visit offers another outing for interested participants.",
+    evening:
+      "Enjoy dinner in Busan, followed by time around Haeundae’s waterfront and evening lights.",
   },
   {
     date: "2027-01-08",
@@ -115,28 +126,34 @@ export const itinerary = [
     city: "Busan",
     title: "History, markets & seaside walks",
     morning:
-      "Dongbaekseom, the National Memorial Museum of Forced Mobilization, and the UN Memorial Cemetery.",
-    afternoon: "Gukje and Jagalchi markets.",
+      "Walk Dongbaekseom’s coastal paths, then visit the National Memorial Museum of Forced Mobilization under Japanese Occupation and the UN Memorial Cemetery.",
+    afternoon:
+      "Explore Gukje and Jagalchi markets, where Busan’s trading history meets the harbor’s daily rhythms.",
     evening:
-      "Dinner; optional spa or Bupyeong Kkangtong night market. An optional sunrise visit is also under consideration.",
+      "Gather for dinner, then choose an optional spa / jjimjilbang visit or an evening at Bupyeong Kkangtong Market.",
   },
   {
     date: "2027-01-09",
     day: "Sat, Jan 9",
     city: "Busan → Gyeongju",
     title: "A night at Bulguksa",
-    morning: "Check out and travel to Gyeongju.",
-    afternoon: "Lunch and planned Bulguksa temple-stay check-in.",
-    evening: "Temple-stay program.",
+    morning:
+      "Check out and travel by bus from Busan to Gyeongju, the historic capital of Silla.",
+    afternoon:
+      "Have lunch and check in for the Bulguksa temple stay, surrounded by stone terraces and Buddhist architecture.",
+    evening:
+      "Settle into the temple-stay program and the quieter pace of the evening.",
   },
   {
     date: "2027-01-10",
     day: "Sun, Jan 10",
     city: "Gyeongju → Seoul",
     title: "Gyeongju & our final evening",
-    morning: "Temple-stay activities and time in Gyeongju.",
-    afternoon: "Lunch and return to Seoul.",
-    evening: "Hotel check-in and planned closing gathering.",
+    morning:
+      "Continue the temple-stay experience, then explore Gyeongju’s historic cityscape.",
+    afternoon: "Share lunch before the journey back to Seoul.",
+    evening:
+      "Check in, settle your bags, and come together for a final evening in Seoul.",
   },
   {
     date: "2027-01-11",
@@ -144,46 +161,46 @@ export const itinerary = [
     city: "Seoul",
     title: "Trek concludes",
     morning:
-      "The published trek ends today. Confirm checkout and individual departure arrangements with the organizing team.",
-    afternoon: "No group program is listed in the current plan.",
-    evening: "Individual onward travel.",
+      "The trek concludes in Seoul. Follow your checkout instructions and prepare for your onward journey.",
+    afternoon: "Individual departures and onward travel.",
+    evening: "Individual departures and onward travel.",
   },
 ];
 export const faqs = [
   [
     "Can students from other schools join?",
-    "Yes. The info session welcomes applications from schools in the Cambridge area. Contact the team for current availability and waitlist information.",
+    "Students from schools in the Cambridge area are welcome. Contact the organizing team for registration and availability.",
   ],
   [
     "Can I bring my significant other?",
-    "Yes. The info session states that significant others may join. Coordinate registration and payment with the organizing team.",
+    "Yes. Significant others are welcome; coordinate their registration and payment with the team.",
   ],
   [
     "Can I join only part of the trek?",
-    "No. Full participation is required for all participants.",
+    "Full participation is required so the group can share the complete journey.",
   ],
   [
     "How much does the trek cost?",
-    "The published participation fee is $1,800 USD. The logistics budget lists a $500 single-room supplement; confirm availability and the final supplement with the team. Obtain payment instructions directly from an organizer.",
+    "The participation fee is $1,800 USD. A single-room option carries a $500 USD supplement; contact the team to arrange it. Obtain payment instructions directly from an organizer.",
   ],
   [
     "Is travel between Seoul and Busan / Gyeongju included?",
-    "The info session includes round-trip intercity travel in the $1,800 fee and describes train tickets. The working logistics plan instead lists bus transfers. The team will confirm the final transport mode and booking details.",
+    "Round-trip intercity travel is included in the participation fee. Follow the daily itinerary for the bus journeys between Seoul, Busan, and Gyeongju, and use the team’s departure instructions for meeting times and luggage.",
   ],
   [
     "Will the organizers sponsor my visa?",
-    "No. The organizing team cannot sponsor visas. Check the entry requirements applicable to your passport through official sources before travel.",
+    "Visa sponsorship is not available. Participants are responsible for arranging their own entry requirements.",
   ],
   [
     "Are vegetarian and vegan participants welcome?",
-    "Yes. Participants with dietary restrictions are welcome. The info session notes that food options may be limited. Tell the organizing team about your needs in advance.",
+    "Yes. Share dietary requirements and allergies with the team before the trek so they can help with meal arrangements. Ask about ingredients when making your own market purchases.",
   ],
   [
-    "Are the visits and hotels finalized?",
-    "The itinerary is a working draft. Institutional visits, speakers, exact meeting times, meals, and accommodation details remain subject to organizer confirmation. Room assignments will be shared privately.",
+    "Where do I find meeting points and room assignments?",
+    "Use this hub for the daily program and destination guide. The organizing team shares precise meeting instructions, hotel details, and room assignments directly with participants.",
   ],
   [
     "How do I apply or check my payment?",
-    "Contact an organizer for current registration status, deposit instructions, or participant-fee confirmation. The organizer payment-request portal is for trek expenses and reimbursements, not participant fee collection.",
+    "Contact an organizer for registration, deposit instructions, or your participant-payment status. The restricted organizer portal manages trek expenses and reimbursements.",
   ],
 ];

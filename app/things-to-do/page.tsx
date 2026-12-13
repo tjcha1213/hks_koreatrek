@@ -13,9 +13,9 @@ export default function ActivitiesPage() {
   return (
     <ExploreLayout section="things-to-do">
       <div className="guide-notice">
-        Activities follow the working January itinerary. Optional activities are
-        clearly marked; bookings and detailed arrangements remain subject to
-        confirmation.
+        Experience Korea at different speeds: the bustle of a market, a
+        conversation about industry, a walk beside the sea, and the stillness of
+        a temple evening. Here is what to look for along the way.
       </div>
       <section id="activities" className="section guide-section">
         <span className="eyebrow">THE EXPERIENCE, DAY BY DAY</span>
@@ -31,7 +31,7 @@ export default function ActivitiesPage() {
                     i === 2
                       ? "Samsung company image"
                       : i === 6
-                        ? "Market scene from the info session"
+                        ? "Korean market life"
                         : undefined
                   }
                 />
