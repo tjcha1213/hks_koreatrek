@@ -1093,5 +1093,16 @@
   "target": "Ziel",
   "title": "Titel",
   "updateId": "Update-ID",
-  "verified": "verifiziert"
+  "verified": "verifiziert",
+  "Saved notes and status updates, newest first.": "Gespeicherte Notizen und Statusaktualisierungen, neueste zuerst.",
+  "No saved logs to show for these filters.": "Für diese Filter können keine gespeicherten Protokolle angezeigt werden.",
+  "Status updated.": "Status aktualisiert.",
+  "Logistics checklist": "Logistik-Checkliste",
+  "Logistics logs": "Logistikprotokolle",
+  "focus": "Fokus",
+  "logistics-log-card": "Logistik-Log-Karte",
+  "logistics-log-feed": "Logistik-Log-Feed",
+  "logistics-log-list": "Logistikprotokollliste",
+  "logistics-logs-title": "Logistikprotokolltitel",
+  "noopener noreferrer": "noopener noreferrer"
 }

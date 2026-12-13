@@ -3416,3 +3416,33 @@ input[inputmode="decimal"] {
     font-size: 16px;
   }
 }
+
+.logistics-log-feed {
+  margin: 24px 0 32px;
+}
+.logistics-log-list {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+.logistics-log-card {
+  padding: 20px;
+  background: white;
+  border: 1px solid var(--line);
+  border-inline-start: 4px solid var(--green, #416239);
+  overflow-wrap: anywhere;
+}
+.logistics-log-card h4 {
+  font-size: 17px;
+  margin: 8px 0;
+}
+.logistics-log-card .logistics-note {
+  font-size: 15px;
+  line-height: 1.6;
+}
+@media (max-width: 700px) {
+  .logistics-log-card {
+    padding: 16px;
+  }
+}

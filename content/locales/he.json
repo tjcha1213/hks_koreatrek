@@ -1093,5 +1093,16 @@
   "target": "יעד",
   "title": "כותרת",
   "updateId": "updateId",
-  "verified": "מאומת"
+  "verified": "מאומת",
+  "No saved logs to show for these filters.": "אין יומנים שמורים להצגה עבור מסננים אלה.",
+  "Logistics checklist": "רשימת תיוג לוגיסטית",
+  "Logistics logs": "יומני לוגיסטיקה",
+  "Saved notes and status updates, newest first.": "הערות שמורות ועדכוני סטטוס, החדשים הראשונים.",
+  "Status updated.": "סטטוס עודכן.",
+  "focus": "פוקוס",
+  "logistics-log-card": "כרטיס לוגיסטי",
+  "logistics-log-feed": "logistics-log-feed",
+  "logistics-log-list": "logistics-log-list",
+  "logistics-logs-title": "logistics-logs-title",
+  "noopener noreferrer": "noopener noreferrer"
 }

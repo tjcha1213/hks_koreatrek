@@ -1093,5 +1093,16 @@
   "logistics-toolbar": "物流工具栏",
   "note": "注意事项",
   "owner": "主人",
-  "payment-form logistics-form": "付款单物流单"
+  "payment-form logistics-form": "付款单物流单",
+  "Logistics checklist": "物流清单",
+  "Logistics logs": "物流日志",
+  "No saved logs to show for these filters.": "没有可显示这些过滤器的已保存日志。",
+  "Saved notes and status updates, newest first.": "已保存的注释和状态更新，最新的在前。",
+  "Status updated.": "状态已更新。",
+  "focus": "焦点",
+  "logistics-log-card": "物流日志卡",
+  "logistics-log-feed": "物流日志反馈",
+  "logistics-log-list": "物流日志列表",
+  "logistics-logs-title": "物流日志标题",
+  "noopener noreferrer": "没有开启者没有推荐者"
 }

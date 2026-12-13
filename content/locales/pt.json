@@ -1093,5 +1093,16 @@
   "target": "alvo",
   "title": "título",
   "updateId": "ID de atualização",
-  "verified": "verificado"
+  "verified": "verificado",
+  "No saved logs to show for these filters.": "Nenhum registro salvo para mostrar para esses filtros.",
+  "Status updated.": "Status atualizado.",
+  "Logistics checklist": "Lista de verificação de logística",
+  "Logistics logs": "Registros logísticos",
+  "Saved notes and status updates, newest first.": "Notas salvas e atualizações de status, as mais recentes primeiro.",
+  "focus": "foco",
+  "logistics-log-card": "cartão de registro logístico",
+  "logistics-log-feed": "logística-log-feed",
+  "logistics-log-list": "lista de registros logísticos",
+  "logistics-logs-title": "logs-logísticos-título",
+  "noopener noreferrer": "noopener noreferrer"
 }

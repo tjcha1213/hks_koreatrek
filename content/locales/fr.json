@@ -1093,5 +1093,16 @@
   "updateId": "ID de mise à jour",
   "verified": "vérifié",
   "scope": "portée",
-  "title": "titre"
+  "title": "titre",
+  "Logistics checklist": "Liste de contrôle logistique",
+  "Logistics logs": "Journaux logistiques",
+  "No saved logs to show for these filters.": "Aucun journal enregistré à afficher pour ces filtres.",
+  "Saved notes and status updates, newest first.": "Notes enregistrées et mises à jour de statut, les plus récentes en premier.",
+  "focus": "mise au point",
+  "logistics-log-card": "carte de journal logistique",
+  "logistics-log-feed": "flux de journaux logistiques",
+  "logistics-log-list": "liste des journaux logistiques",
+  "logistics-logs-title": "titre des journaux de logistique",
+  "noopener noreferrer": "noopener noreferrer",
+  "Status updated.": "Statut mis à jour."
 }

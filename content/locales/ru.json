@@ -1093,5 +1093,16 @@
   "logistics-toolbar": "Панель инструментов логистики",
   "note": "примечание",
   "owner": "владелец",
-  "payment-form logistics-form": "Форма оплаты-форма логистики"
+  "payment-form logistics-form": "Форма оплаты-форма логистики",
+  "No saved logs to show for these filters.": "Для этих фильтров нет сохраненных журналов.",
+  "Logistics checklist": "Контрольный список логистики",
+  "Logistics logs": "Журналы логистики",
+  "Saved notes and status updates, newest first.": "Сохраненные заметки и обновления статуса, сначала самые новые.",
+  "Status updated.": "Статус обновлен.",
+  "focus": "фокус",
+  "logistics-log-card": "Карта журнала логистики",
+  "logistics-log-feed": "подача журнала логистики",
+  "logistics-log-list": "список журналов логистики",
+  "logistics-logs-title": "название журнала логистики",
+  "noopener noreferrer": "noopener noreferrer"
 }

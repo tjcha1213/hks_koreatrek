@@ -32,6 +32,26 @@ export function LogisticsDashboard({
         (!status || p.status === status),
     )
     .sort((a, b) => a.date.localeCompare(b.date));
+  const visibleIds = new Set(visible.map((item) => item.id));
+  const visibleLogs = updates
+    .filter((update) => visibleIds.has(update.id))
+    .slice()
+    .reverse();
+  useEffect(() => {
+    const refresh = () => {
+      if (document.visibilityState === "visible") router.refresh();
+    };
+    window.addEventListener("focus", refresh);
+    return () => window.removeEventListener("focus", refresh);
+  }, [router]);
+  function saved() {
+    setAdding(false);
+    setEditing(null);
+    setScope("");
+    setDay("");
+    setStatus("");
+    router.refresh();
+  }
   return (
     <section className="logistics-dashboard">
       <div className="logistics-toolbar">
@@ -56,7 +76,7 @@ export function LogisticsDashboard({
         {t("Open items")}: {items.filter((p) => p.status !== "Done").length} ·{" "}
         {t("Done")}: {items.filter((p) => p.status === "Done").length}
       </p>
-      {adding && <LogisticsForm onSaved={() => setAdding(false)} />}
+      {adding && <LogisticsForm onSaved={saved} />}
       <div className="logistics-filters">
         <label>
           {t("Group")}
@@ -99,6 +119,52 @@ export function LogisticsDashboard({
           </select>
         </label>
       </div>
+      <section
+        className="logistics-log-feed"
+        aria-labelledby="logistics-logs-title"
+      >
+        <h3 id="logistics-logs-title">
+          {t("Logistics logs")}{" "}
+          <span className="subtle">({visibleLogs.length})</span>
+        </h3>
+        <p className="subtle">
+          {t("Saved notes and status updates, newest first.")}
+        </p>
+        {!visibleLogs.length ? (
+          <p>{t("No saved logs to show for these filters.")}</p>
+        ) : (
+          <ol className="logistics-log-list">
+            {visibleLogs.map((log) => (
+              <li key={log.updateId} className="logistics-log-card">
+                <div className="logistics-toolbar">
+                  <div>
+                    <span className="eyebrow">
+                      {t(log.scope)} · {log.date}
+                    </span>
+                    <h4>{log.title}</h4>
+                    {log.target && <p>{log.target}</p>}
+                  </div>
+                  <span
+                    className={`status ${log.status === "Done" ? "verified" : "requested"}`}
+                  >
+                    {t(log.status)}
+                  </span>
+                </div>
+                <p className="logistics-note">
+                  {log.note || t("Status updated.")}
+                </p>
+                <p className="subtle">
+                  {log.by} ·{" "}
+                  <time dateTime={log.at}>
+                    {log.at.slice(0, 16).replace("T", " ")} UTC
+                  </time>
+                </p>
+              </li>
+            ))}
+          </ol>
+        )}
+      </section>
+      <h3>{t("Logistics checklist")}</h3>
       {!visible.length && (
         <p className="dashboard-empty">
           {t(
@@ -141,10 +207,10 @@ export function LogisticsDashboard({
               <LogisticsForm
                 key={editing.updateId}
                 item={editing}
-                onSaved={() => setEditing(null)}
+                onSaved={saved}
               />
             )}
-            <details className="logistics-history" open>
+            <details className="logistics-history">
               <summary>{t("Activity log")}</summary>
               {updates
                 .filter((u) => u.id === p.id)

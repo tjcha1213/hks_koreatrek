@@ -1093,5 +1093,16 @@
   "logistics-toolbar": "물류-툴바",
   "note": "참고",
   "owner": "주인",
-  "payment-form logistics-form": "결제양식 물류양식"
+  "payment-form logistics-form": "결제양식 물류양식",
+  "No saved logs to show for these filters.": "이 필터에 대해 표시할 저장된 로그가 없습니다.",
+  "Logistics checklist": "물류 체크리스트",
+  "Logistics logs": "물류일지",
+  "Saved notes and status updates, newest first.": "저장된 메모 및 상태 업데이트가 최신순입니다.",
+  "Status updated.": "상태가 업데이트되었습니다.",
+  "focus": "포커스",
+  "logistics-log-card": "물류로그카드",
+  "logistics-log-feed": "물류-로그-피드",
+  "logistics-log-list": "물류-로그-목록",
+  "logistics-logs-title": "물류-로그-제목",
+  "noopener noreferrer": "noopener noreferrer"
 }

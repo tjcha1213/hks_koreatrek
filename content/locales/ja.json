@@ -1093,5 +1093,16 @@
   "target": "ターゲット",
   "title": "タイトル",
   "updateId": "更新ID",
-  "verified": "確認済み"
+  "verified": "確認済み",
+  "No saved logs to show for these filters.": "これらのフィルターについて表示する保存されたログはありません。",
+  "Saved notes and status updates, newest first.": "メモとステータス更新を最新のものから順に保存しました。",
+  "Logistics checklist": "物流チェックリスト",
+  "Logistics logs": "物流ログ",
+  "Status updated.": "ステータスが更新されました。",
+  "focus": "フォーカス",
+  "logistics-log-card": "物流ログカード",
+  "logistics-log-feed": "物流ログフィード",
+  "logistics-log-list": "物流ログリスト",
+  "logistics-logs-title": "物流ログ-タイトル",
+  "noopener noreferrer": "ノーオープナー ノーリファラー"
 }
