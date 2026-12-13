@@ -1,3 +1,4 @@
+import { NavigationController } from "@/components/navigation-controller";
 import { NavigationDial } from "@/components/navigation-dial";
 import type { Metadata } from "next";
 import "leaflet/dist/leaflet.css";
@@ -16,6 +17,7 @@ export default function RootLayout({
     <html lang="en">
       <body>
         {children}
+        <NavigationController />
         <NavigationDial />
       </body>
     </html>

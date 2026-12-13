@@ -15,7 +15,7 @@ export default function PeoplePage() {
         Guest meetings and institutional visits are planned, not confirmed
         appointments. The team will share final speakers and venues.
       </div>
-      <section className="section guide-section">
+      <section id="conversations" className="section guide-section">
         <div className="section-heading">
           <div>
             <span className="eyebrow">POLICY, BUSINESS & COMMUNITY</span>
@@ -67,7 +67,7 @@ export default function PeoplePage() {
           ))}
         </div>
       </section>
-      <section className="section guide-band">
+      <section id="institutions" className="section guide-band">
         <span className="eyebrow">INSTITUTIONAL VISITS</span>
         <h2>Meet teams shaping industry.</h2>
         <div className="guide-compact-grid">
@@ -104,7 +104,7 @@ export default function PeoplePage() {
           ))}
         </div>
       </section>
-      <section className="section contacts">
+      <section id="organizing-team" className="section contacts">
         <div className="section-heading">
           <div>
             <span className="eyebrow">YOUR FIRST POINT OF CONTACT</span>

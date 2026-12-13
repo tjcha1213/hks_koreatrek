@@ -17,7 +17,7 @@ export default function ActivitiesPage() {
         clearly marked; bookings and detailed arrangements remain subject to
         confirmation.
       </div>
-      <section className="section guide-section">
+      <section id="activities" className="section guide-section">
         <span className="eyebrow">THE EXPERIENCE, DAY BY DAY</span>
         <h2>Take part in the journey.</h2>
         <div className="activity-list">

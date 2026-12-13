@@ -18,7 +18,7 @@ export default function PlacesPage() {
         team.
       </div>
       <TrekMap />
-      <section className="section guide-section">
+      <section id="destinations" className="section guide-section">
         <div className="section-heading">
           <div>
             <span className="eyebrow">A CLOSER LOOK AT EACH STOP</span>

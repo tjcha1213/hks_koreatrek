@@ -16,7 +16,7 @@ export default function FoodPage() {
         plan. Specific dishes, tastings, dietary alternatives, and fee coverage
         are not yet confirmed.
       </div>
-      <section className="section guide-section">
+      <section id="tastes" className="section guide-section">
         <div className="section-heading">
           <div>
             <span className="eyebrow">AROUND THE TABLE</span>

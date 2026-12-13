@@ -2103,7 +2103,7 @@ td small {
   background: var(--paper);
 }
 html {
-  scroll-padding-top: 120px;
+  scroll-padding-top: 106px;
 }
 .site-header .site-navigation {
   gap: 21px;
@@ -2401,7 +2401,7 @@ html {
     padding-inline: 24px;
   }
   html {
-    scroll-padding-top: 94px;
+    scroll-padding-top: 80px;
   }
   .mobile-menu-toggle {
     display: inline-flex;
@@ -3031,4 +3031,9 @@ body {
     padding: 18px;
     max-height: calc(100dvh - 180px);
   }
+}
+
+main[tabindex="-1"]:focus,
+section[tabindex="-1"]:focus {
+  outline: none;
 }

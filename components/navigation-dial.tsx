@@ -45,7 +45,13 @@ export function NavigationDial() {
       );
       let id = "";
       for (const section of sections) {
-        if (section.getBoundingClientRect().top <= 170) id = section.id;
+        if (
+          section.getBoundingClientRect().top <=
+          (document.querySelector(".site-header")?.getBoundingClientRect()
+            .height ?? 106) +
+            2
+        )
+          id = section.id;
       }
       setActive(id);
     }
@@ -55,6 +61,7 @@ export function NavigationDial() {
     update();
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", schedule);
+    window.addEventListener("trek:navigated", schedule);
     const resize = new ResizeObserver(schedule);
     if (document.querySelector("main"))
       resize.observe(document.querySelector("main")!);
@@ -63,6 +70,7 @@ export function NavigationDial() {
       resize.disconnect();
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
+      window.removeEventListener("trek:navigated", schedule);
     };
   }, [pathname]);
   useEffect(() => {
@@ -71,14 +79,14 @@ export function NavigationDial() {
       ?.querySelector<HTMLAnchorElement>(
         ".dial-pages a[aria-current], .dial-pages a",
       )
-      ?.focus();
+      ?.focus({ preventScroll: true });
     function click(e: PointerEvent) {
       if (!root.current?.contains(e.target as Node)) setOpen(false);
     }
     function key(e: KeyboardEvent) {
       if (e.key === "Escape") {
         setOpen(false);
-        toggle.current?.focus();
+        toggle.current?.focus({ preventScroll: true });
       }
     }
     document.addEventListener("pointerdown", click);
@@ -106,7 +114,7 @@ export function NavigationDial() {
               aria-label="Close navigation dial"
               onClick={() => {
                 setOpen(false);
-                toggle.current?.focus();
+                toggle.current?.focus({ preventScroll: true });
               }}
             >
               <X size={20} />
@@ -132,6 +140,9 @@ export function NavigationDial() {
           {stops.length > 0 && (
             <div className="dial-stops">
               <span className="eyebrow">ON THIS PAGE</span>
+              <Link href={pathname} onClick={() => setOpen(false)}>
+                ↑ Start of this page
+              </Link>
               {stops.map((s) => (
                 <a
                   key={s.id}
@@ -169,7 +180,7 @@ export function NavigationDial() {
           <span>{open ? <X size={23} /> : <Compass size={26} />}</span>
         </span>
         <span className="dial-location">
-          <small>{open ? "NAVIGATE" : "YOU ARE HERE"}</small>
+          <small>{open ? "CLOSE NAVIGATION" : "NAVIGATE ↗"}</small>
           <strong>{page}</strong>
           {section && <span>{section}</span>}
         </span>
