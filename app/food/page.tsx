@@ -27,10 +27,7 @@ export default function FoodPage() {
         <div className="guide-card-grid">
           {foods.map((f, i) => (
             <article className="guide-card food-card" key={f.title}>
-              <CardPhoto
-                photo={foodPhotos[i]}
-                caption="Korean flavors · illustrative photograph"
-              />
+              <CardPhoto photo={foodPhotos[i]} />
               <div className="guide-card-meta">
                 <span>{f.label}</span>
               </div>

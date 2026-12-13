@@ -2641,12 +2641,6 @@ html {
   aspect-ratio: 1;
   background: #ebece7;
 }
-.card-photo figcaption {
-  margin-top: 8px;
-  font-size: 11px;
-  line-height: 1.5;
-  color: #626a63;
-}
 .explore-link .card-photo {
   margin: -26px -26px 22px;
 }
@@ -2724,20 +2718,12 @@ html {
   border-radius: 3px;
 }
 
-/* Keep each row's photo and text boundaries aligned, including captions. */
+/* Keep each row's photo and text boundaries aligned. */
 .people-card-grid .card-photo-frame {
   aspect-ratio: 1;
 }
 .people-card-grid .card-photo {
   min-height: 0;
-}
-.people-card-grid .card-photo figcaption {
-  margin: 0;
-  padding: 8px 10px;
-  position: absolute;
-  bottom: 0;
-  inset-inline: 0;
-  background: #faf9f5ed;
 }
 .people-card-grid .card-photo {
   position: relative;
@@ -2758,24 +2744,8 @@ html {
 .guide-card-grid:not(.people-card-grid) .card-photo {
   position: relative;
 }
-.guide-card-grid:not(.people-card-grid) .card-photo figcaption {
-  position: absolute;
-  inset-inline: 0;
-  bottom: 0;
-  margin: 0;
-  padding: 8px 10px;
-  background: #faf9f5ed;
-}
 .guide-compact-grid .card-photo {
   position: relative;
-}
-.guide-compact-grid .card-photo figcaption {
-  position: absolute;
-  bottom: 0;
-  inset-inline: 0;
-  margin: 0;
-  padding: 8px 10px;
-  background: #faf9f5ed;
 }
 
 /* Limit this font to Korean/CJK glyphs, including mixed-language form labels. */

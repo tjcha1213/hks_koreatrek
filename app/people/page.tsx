@@ -47,11 +47,6 @@ export default function PeoplePage() {
               <CardPhoto
                 photo={peoplePhotos[p.name]}
                 portrait={p.name !== "HKS alumni in Korea"}
-                caption={
-                  p.name === "HKS alumni in Korea"
-                    ? "HKS community gathering · archive photo"
-                    : undefined
-                }
               />
               <div className="guide-card-meta">
                 <span>MEET & CONNECT</span>

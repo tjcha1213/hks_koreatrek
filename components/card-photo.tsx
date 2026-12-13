@@ -5,11 +5,9 @@ export type PhotoKey = keyof typeof photos;
 export function CardPhoto({
   photo,
   portrait = false,
-  caption,
 }: {
   photo: PhotoKey;
   portrait?: boolean;
-  caption?: string;
 }) {
   const image = photos[photo];
   return (
@@ -32,7 +30,6 @@ export function CardPhoto({
           }}
         />
       </div>
-      {caption && <figcaption>{caption}</figcaption>}
     </figure>
   );
 }

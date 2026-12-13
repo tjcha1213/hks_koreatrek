@@ -39,14 +39,7 @@ export default function PlacesPage() {
                 .filter((p) => p.city === city)
                 .map((p) => (
                   <article className="guide-card" key={p.id}>
-                    <CardPhoto
-                      photo={locationPhotos[p.id]}
-                      caption={
-                        p.id === "imjingak"
-                          ? "Paju / DMZ area · reference location"
-                          : undefined
-                      }
-                    />
+                    <CardPhoto photo={locationPhotos[p.id]} />
                     <div className="guide-card-meta">
                       <span>{p.category}</span>
                       <span>{locationDates(p)}</span>
