@@ -3285,3 +3285,19 @@ section[tabindex="-1"]:focus {
     height: 44px;
   }
 }
+
+.map-day-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+}
+.map-day-filter select {
+  min-height: 44px;
+  padding: 8px 10px;
+  border: 1px solid #bbc7ba;
+  border-radius: 6px;
+  background: white;
+  color: var(--ink);
+  font: inherit;
+}

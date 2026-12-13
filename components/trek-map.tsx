@@ -56,6 +56,15 @@ export function TrekMap() {
     [day],
   );
   const frame = route ? routeFrame(route.points, progress) : null;
+  function chooseDay(value: string) {
+    setPlaying(false);
+    setDay(value);
+    setSelectedId(null);
+    setProgress(0);
+    progressRef.current = 0;
+    setRouteFocusKey(0);
+    setResetKey((key) => key + 1);
+  }
   function chooseStop(index: number) {
     setPlaying(false);
     setSelectedId(null);
@@ -151,6 +160,20 @@ export function TrekMap() {
           <button onClick={reset}>
             <Maximize2 size={16} /> Back to all locations
           </button>
+          <label className="map-day-filter">
+            Day
+            <select
+              value={day}
+              onChange={(event) => chooseDay(event.target.value)}
+            >
+              <option value="All">All days</option>
+              {dailyRoutes.map((dayRoute) => (
+                <option key={dayRoute.date} value={dayRoute.date}>
+                  Jan {Number(dayRoute.date.slice(-2))}
+                </option>
+              ))}
+            </select>
+          </label>
         </div>
         {route && (
           <>
