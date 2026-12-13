@@ -67,6 +67,7 @@ export function SiteHeader() {
           <Link
             key={section.slug}
             href={section.href}
+            className={`theme-${section.slug}`}
             aria-current={pathname === section.href ? "page" : undefined}
             onClick={close}
           >

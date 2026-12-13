@@ -158,7 +158,7 @@ export const CITY_COLORS: Record<
   { color: string; tint: string }
 > = {
   "Seoul area": { color: "#b4233c", tint: "#fff0f2" },
-  Paju: { color: "#7441b7", tint: "#f4edff" },
+  Paju: { color: "#416239", tint: "#eff3e7" },
   Busan: { color: "#1663c7", tint: "#edf4ff" },
   Gyeongju: { color: "#b15c00", tint: "#fff3e2" },
 };

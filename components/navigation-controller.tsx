@@ -42,7 +42,7 @@ export function NavigationController() {
       if (
         !element ||
         !element.closest(
-          ".site-header, .guide-subnav, .navigation-dial, .organizer-access",
+          ".site-header, .guide-back, .guide-subnav, .navigation-dial, .organizer-access, .site-footer .brand",
         ) ||
         element.hasAttribute("download") ||
         (element.target && element.target !== "_self")

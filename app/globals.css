@@ -1079,7 +1079,7 @@ td small {
   background: #a13c38;
 }
 .city-paju {
-  background: #87672f;
+  background: #416239;
 }
 .city-busan {
   background: #276b82;
@@ -2050,7 +2050,7 @@ html {
   align-items: center;
 }
 .site-navigation > a[aria-current="page"] {
-  color: var(--red);
+  color: var(--guide-color, var(--red));
   font-weight: 700;
   text-decoration: underline;
   text-underline-offset: 6px;
@@ -3310,4 +3310,12 @@ input[inputmode="decimal"] {
   .site-header .site-navigation {
     max-height: calc(100dvh - 130px);
   }
+}
+
+.site-navigation > a[class*="theme-"]:hover,
+.site-navigation > a[class*="theme-"]:focus-visible,
+.site-navigation > a[class*="theme-"]:active {
+  color: var(--guide-color);
+  text-decoration: underline;
+  text-underline-offset: 6px;
 }
