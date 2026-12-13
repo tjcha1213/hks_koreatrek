@@ -1104,5 +1104,18 @@
   "logistics-log-feed": "物流日志反馈",
   "logistics-log-list": "物流日志列表",
   "logistics-logs-title": "物流日志标题",
-  "noopener noreferrer": "没有开启者没有推荐者"
+  "noopener noreferrer": "没有开启者没有推荐者",
+  "A{0}:K{1}": "A{0}:K{1}",
+  "E{0}:K{1}": "E{0}:K{1}",
+  "Could not delete this log. Refresh and check the latest entry before retrying.": "无法删除此日志。重试之前刷新并检查最新条目。",
+  "Could not edit this log. Refresh and check the latest entry before retrying.": "无法编辑此日志。重试之前刷新并检查最新条目。",
+  "Delete log": "删除日志",
+  "Delete this logistics log?": "删除这条物流日志？",
+  "Edit logistics log": "编辑物流日志",
+  "button secondary danger": "按钮二次危险",
+  "This removes this entry from the site and Google Sheet. The checklist will use the previous remaining log, or disappear if no logs remain. This cannot be undone in the portal.": "这将从网站和 Google 表格中删除此条目。该清单将使用之前剩余的日志，或者如果没有剩余日志则消失。此操作无法在门户中撤消。",
+  "Log changed. Refresh before editing or deleting.": "日志已更改。编辑或删除前刷新。",
+  "Log deleted from Google Sheets.": "日志已从 Google 表格中删除。",
+  "Log no longer exists.": "日志不再存在。",
+  "Log updated in Google Sheets.": "Google 表格中更新的日志。"
 }

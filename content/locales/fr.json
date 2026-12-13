@@ -1104,5 +1104,18 @@
   "logistics-log-list": "liste des journaux logistiques",
   "logistics-logs-title": "titre des journaux de logistique",
   "noopener noreferrer": "noopener noreferrer",
-  "Status updated.": "Statut mis à jour."
+  "Status updated.": "Statut mis à jour.",
+  "E{0}:K{1}": "E{0}:K{1}",
+  "Could not delete this log. Refresh and check the latest entry before retrying.": "Impossible de supprimer ce journal. Actualisez et vérifiez la dernière entrée avant de réessayer.",
+  "Could not edit this log. Refresh and check the latest entry before retrying.": "Impossible de modifier ce journal. Actualisez et vérifiez la dernière entrée avant de réessayer.",
+  "Delete log": "Supprimer le journal",
+  "Delete this logistics log?": "Supprimer ce journal logistique ?",
+  "Edit logistics log": "Modifier le journal logistique",
+  "A{0}:K{1}": "A{0}:K{1}",
+  "button secondary danger": "bouton danger secondaire",
+  "This removes this entry from the site and Google Sheet. The checklist will use the previous remaining log, or disappear if no logs remain. This cannot be undone in the portal.": "Cela supprime cette entrée du site et de Google Sheet. La liste de contrôle utilisera le journal restant précédent ou disparaîtra s'il ne reste aucun journal. Cela ne peut pas être annulé dans le portail.",
+  "Log changed. Refresh before editing or deleting.": "Journal modifié. Actualisez avant de modifier ou de supprimer.",
+  "Log deleted from Google Sheets.": "Journal supprimé de Google Sheets.",
+  "Log no longer exists.": "Le journal n'existe plus.",
+  "Log updated in Google Sheets.": "Journal mis à jour dans Google Sheets."
 }

@@ -6,10 +6,15 @@ import { itinerary } from "@/content/trek";
 import { locations } from "@/content/locations";
 import {
   currentLogistics,
+  logisticsVersion,
   type LogisticsInput,
   type LogisticsUpdate,
 } from "@/lib/logistics";
-import { saveLogisticsAction } from "@/app/organizers/logistics-actions";
+import {
+  saveLogisticsAction,
+  editLogisticsAction,
+  deleteLogisticsAction,
+} from "@/app/organizers/logistics-actions";
 
 export function LogisticsDashboard({
   updates,
@@ -23,6 +28,10 @@ export function LogisticsDashboard({
     [status, setStatus] = useState("");
   const [adding, setAdding] = useState(false);
   const [editing, setEditing] = useState<LogisticsUpdate | null>(null);
+  const [logEditor, setLogEditor] = useState<{
+    log: LogisticsUpdate;
+    mode: "edit" | "delete";
+  } | null>(null);
   const items = currentLogistics(updates);
   const visible = items
     .filter(
@@ -45,6 +54,7 @@ export function LogisticsDashboard({
     return () => window.removeEventListener("focus", refresh);
   }, [router]);
   function saved() {
+    setLogEditor(null);
     setAdding(false);
     setEditing(null);
     setScope("");
@@ -159,6 +169,46 @@ export function LogisticsDashboard({
                     {log.at.slice(0, 16).replace("T", " ")} UTC
                   </time>
                 </p>
+                <div className="ledger-actions">
+                  <button
+                    className="button secondary"
+                    onClick={() => setLogEditor({ log, mode: "edit" })}
+                  >
+                    {t("Edit")}
+                  </button>
+                  <button
+                    className="button secondary danger"
+                    onClick={() => setLogEditor({ log, mode: "delete" })}
+                  >
+                    {t("Delete")}
+                  </button>
+                </div>
+                {logEditor?.log.updateId === log.updateId && (
+                  <div>
+                    {logEditor.mode === "edit" ? (
+                      <>
+                        <button
+                          className="button secondary"
+                          onClick={() => setLogEditor(null)}
+                        >
+                          {t("Cancel")}
+                        </button>
+                        <LogisticsForm
+                          key={logisticsVersion(logEditor.log)}
+                          item={logEditor.log}
+                          editExisting
+                          onSaved={saved}
+                        />
+                      </>
+                    ) : (
+                      <DeleteLogForm
+                        log={logEditor.log}
+                        onCancel={() => setLogEditor(null)}
+                        onSaved={saved}
+                      />
+                    )}
+                  </div>
+                )}
               </li>
             ))}
           </ol>
@@ -243,7 +293,7 @@ function QuickStatus({ payment: p }: { payment: LogisticsUpdate }) {
     <form action={action}>
       {Object.entries({
         ...p,
-        version: p.updateId,
+        version: logisticsVersion(p),
         updateId,
         status: p.status === "Done" ? "To do" : "Done",
         note: "",
@@ -264,12 +314,17 @@ function QuickStatus({ payment: p }: { payment: LogisticsUpdate }) {
 function LogisticsForm({
   item,
   onSaved,
+  editExisting = false,
 }: {
   item?: LogisticsUpdate;
   onSaved: () => void;
+  editExisting?: boolean;
 }) {
   const t = useT();
-  const [state, action, pending] = useActionState(saveLogisticsAction, {});
+  const [state, action, pending] = useActionState(
+    editExisting ? editLogisticsAction : saveLogisticsAction,
+    {},
+  );
   const [ids, setIds] = useState({ id: item?.id || "", updateId: "" });
   const [draft, setDraft] = useState<LogisticsInput>({
     scope: item?.scope || "Day",
@@ -278,15 +333,15 @@ function LogisticsForm({
     title: item?.title || "",
     owner: item?.owner || "",
     status: item?.status || "To do",
-    note: "",
+    note: editExisting ? item?.note || "" : "",
   });
   useEffect(
     () =>
       setIds({
         id: item?.id || crypto.randomUUID(),
-        updateId: crypto.randomUUID(),
+        updateId: editExisting ? item!.updateId : crypto.randomUUID(),
       }),
-    [item],
+    [item, editExisting],
   );
   useEffect(() => {
     if (state.success) onSaved();
@@ -304,10 +359,22 @@ function LogisticsForm({
   }
   return (
     <form action={action} className="payment-form logistics-form">
-      <h3>{t(item ? "Update logistics item" : "New logistics item")}</h3>
+      <h3>
+        {t(
+          editExisting
+            ? "Edit logistics log"
+            : item
+              ? "Update logistics item"
+              : "New logistics item",
+        )}
+      </h3>
       <input type="hidden" name="id" value={ids.id} />
       <input type="hidden" name="updateId" value={ids.updateId} />
-      <input type="hidden" name="version" value={item?.updateId || ""} />
+      <input
+        type="hidden"
+        name="version"
+        value={item ? logisticsVersion(item) : ""}
+      />
       <div className="logistics-filters">
         <label>
           {t("Group")}
@@ -379,6 +446,51 @@ function LogisticsForm({
       <button className="button" disabled={pending || !ids.updateId}>
         {t(pending ? "Saving…" : "Save logistics")}
       </button>
+      <p role="status" className={state.error ? "error" : "success"}>
+        {t(state.error || state.success)}
+      </p>
+    </form>
+  );
+}
+
+function DeleteLogForm({
+  log,
+  onCancel,
+  onSaved,
+}: {
+  log: LogisticsUpdate;
+  onCancel: () => void;
+  onSaved: () => void;
+}) {
+  const t = useT();
+  const [state, action, pending] = useActionState(deleteLogisticsAction, {});
+  useEffect(() => {
+    if (state.success) onSaved();
+  }, [state, onSaved]);
+  return (
+    <form action={action} className="payment-form logistics-form">
+      <h3>{t("Delete this logistics log?")}</h3>
+      <p>
+        {t(
+          "This removes this entry from the site and Google Sheet. The checklist will use the previous remaining log, or disappear if no logs remain. This cannot be undone in the portal.",
+        )}
+      </p>
+      <input type="hidden" name="updateId" value={log.updateId} />
+      <input type="hidden" name="version" value={logisticsVersion(log)} />
+      <input type="hidden" name="confirmed" value="yes" />
+      <div className="ledger-actions">
+        <button className="button danger" disabled={pending}>
+          {t(pending ? "Deleting…" : "Delete log")}
+        </button>
+        <button
+          type="button"
+          className="button secondary"
+          disabled={pending}
+          onClick={onCancel}
+        >
+          {t("Cancel")}
+        </button>
+      </div>
       <p role="status" className={state.error ? "error" : "success"}>
         {t(state.error || state.success)}
       </p>

@@ -2,6 +2,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   LOGISTICS_HEADERS,
+  logisticsVersion,
+  logisticsMutation,
   logisticsSchema,
   logisticsRow,
   readLogistics,
@@ -52,7 +54,7 @@ test("logistics records round trip notes and actor without losing history", () =
     { ...input, status: "Done", note: "Venue confirmed." },
     first.id,
     crypto.randomUUID(),
-    first.updateId,
+    logisticsVersion(first),
     actor,
     at,
   )!;
@@ -121,4 +123,94 @@ test("incompatible or empty existing tabs are rejected instead of overwritten", 
   assert.throws(() => readLogistics([]), /headers/);
   assert.throws(() => readLogistics([["Other spreadsheet data"]]), /headers/);
   assert.deepEqual(readLogistics([LOGISTICS_HEADERS]), []);
+});
+
+test("editing logs preserves IDs, authors and other log rows while stale changes fail", () => {
+  const first = prepareLogisticsUpdate(
+    [],
+    input,
+    crypto.randomUUID(),
+    crypto.randomUUID(),
+    "",
+    actor,
+    at,
+  )!;
+  const rows = [LOGISTICS_HEADERS, logisticsRow(first)];
+  const writes = logisticsMutation(
+    rows,
+    first.updateId,
+    logisticsVersion(first),
+    { ...input, note: "Corrected note" },
+  );
+  assert.equal(writes[0].range, "E2:K2");
+  const updated = [...rows[1].slice(0, 4), ...writes[0].values[0]];
+  assert.equal(updated[3], actor);
+  assert.equal(
+    readLogistics([LOGISTICS_HEADERS, updated])[0].note,
+    "Corrected note",
+  );
+  assert.throws(
+    () =>
+      logisticsMutation(
+        [LOGISTICS_HEADERS, updated],
+        first.updateId,
+        logisticsVersion(first),
+        input,
+      ),
+    /changed/,
+  );
+});
+test("deleting an entry clears only its rows and remaining history determines checklist state", () => {
+  const first = prepareLogisticsUpdate(
+    [],
+    input,
+    crypto.randomUUID(),
+    crypto.randomUUID(),
+    "",
+    actor,
+    at,
+  )!;
+  const second = prepareLogisticsUpdate(
+    [first],
+    { ...input, status: "Done" },
+    first.id,
+    crypto.randomUUID(),
+    logisticsVersion(first),
+    actor,
+    at,
+  )!;
+  const rows = [
+    LOGISTICS_HEADERS,
+    logisticsRow(first),
+    logisticsRow(second),
+    logisticsRow(second),
+  ];
+  const writes = logisticsMutation(
+    rows,
+    second.updateId,
+    logisticsVersion(second),
+  );
+  assert.deepEqual(
+    writes.map((w) => w.range),
+    ["A3:K3", "A4:K4"],
+  );
+  const remaining = readLogistics([
+    rows[0],
+    rows[1],
+    writes[0].values[0],
+    writes[1].values[0],
+  ]);
+  assert.equal(currentLogistics(remaining)[0].status, "To do");
+  assert.deepEqual(
+    logisticsMutation(
+      [rows[0], rows[1]],
+      second.updateId,
+      logisticsVersion(second),
+    ),
+    [],
+  );
+  assert.throws(
+    () => logisticsMutation(rows, second.updateId, "old"),
+    /changed/,
+  );
 });

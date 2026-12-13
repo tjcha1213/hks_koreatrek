@@ -1104,5 +1104,18 @@
   "logistics-log-feed": "logística-log-feed",
   "logistics-log-list": "lista de registros logísticos",
   "logistics-logs-title": "logs-logísticos-título",
-  "noopener noreferrer": "noopener noreferrer"
+  "noopener noreferrer": "noopener noreferrer",
+  "E{0}:K{1}": "E{0}:K{1}",
+  "A{0}:K{1}": "A{0}:K{1}",
+  "Could not delete this log. Refresh and check the latest entry before retrying.": "Não foi possível excluir este log. Atualize e verifique a entrada mais recente antes de tentar novamente.",
+  "Could not edit this log. Refresh and check the latest entry before retrying.": "Não foi possível editar este log. Atualize e verifique a entrada mais recente antes de tentar novamente.",
+  "Delete log": "Excluir registro",
+  "Delete this logistics log?": "Excluir este log de logística?",
+  "Edit logistics log": "Editar registro de logística",
+  "button secondary danger": "botão perigo secundário",
+  "Log changed. Refresh before editing or deleting.": "Registro alterado. Atualize antes de editar ou excluir.",
+  "Log deleted from Google Sheets.": "Registro excluído do Planilhas Google.",
+  "Log no longer exists.": "O log não existe mais.",
+  "Log updated in Google Sheets.": "Registro atualizado no Planilhas Google.",
+  "This removes this entry from the site and Google Sheet. The checklist will use the previous remaining log, or disappear if no logs remain. This cannot be undone in the portal.": "Isso remove esta entrada do site e do Planilhas Google. A lista de verificação usará o registro restante anterior ou desaparecerá se não restar nenhum registro. Isso não pode ser desfeito no portal."
 }

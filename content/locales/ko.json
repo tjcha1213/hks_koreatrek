@@ -1104,5 +1104,18 @@
   "logistics-log-feed": "물류-로그-피드",
   "logistics-log-list": "물류-로그-목록",
   "logistics-logs-title": "물류-로그-제목",
-  "noopener noreferrer": "noopener noreferrer"
+  "noopener noreferrer": "noopener noreferrer",
+  "E{0}:K{1}": "E{0}:K{1}",
+  "A{0}:K{1}": "A{0}:K{1}",
+  "Could not delete this log. Refresh and check the latest entry before retrying.": "이 로그를 삭제할 수 없습니다. 다시 시도하기 전에 새로 고치고 최신 항목을 확인하세요.",
+  "Could not edit this log. Refresh and check the latest entry before retrying.": "이 로그를 편집할 수 없습니다. 다시 시도하기 전에 새로 고치고 최신 항목을 확인하세요.",
+  "Delete log": "로그 삭제",
+  "Delete this logistics log?": "이 물류 기록을 삭제하시겠습니까?",
+  "Edit logistics log": "물류기록 편집",
+  "This removes this entry from the site and Google Sheet. The checklist will use the previous remaining log, or disappear if no logs remain. This cannot be undone in the portal.": "이렇게 하면 사이트와 Google 시트에서 이 항목이 제거됩니다. 체크리스트는 이전에 남아 있는 로그를 사용하며, 남아 있는 로그가 없으면 사라집니다. 이 작업은 포털에서 취소할 수 없습니다.",
+  "button secondary danger": "버튼 2차 위험",
+  "Log changed. Refresh before editing or deleting.": "로그가 변경되었습니다. 편집하거나 삭제하기 전에 새로 고침하세요.",
+  "Log deleted from Google Sheets.": "Google Sheets에서 로그가 삭제되었습니다.",
+  "Log no longer exists.": "로그가 더 이상 존재하지 않습니다.",
+  "Log updated in Google Sheets.": "Google Sheets에서 로그가 업데이트되었습니다."
 }

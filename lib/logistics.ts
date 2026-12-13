@@ -104,7 +104,44 @@ export function prepareLogisticsUpdate(
     return null;
   }
   const existing = currentLogistics(updates).find((u) => u.id === id);
-  if ((existing?.updateId || "") !== version)
+  if ((existing ? logisticsVersion(existing) : "") !== version)
     throw new Error("This item changed. Refresh and retry.");
   return { ...parsed, id, updateId, at, by: actor };
+}
+
+export function logisticsVersion(log: LogisticsUpdate) {
+  return JSON.stringify(logisticsRow(log));
+}
+export function logisticsMutation(
+  rows: Cell[][],
+  updateId: string,
+  version: string,
+  input?: LogisticsInput,
+) {
+  z.uuid().parse(updateId);
+  const updates = readLogistics(rows);
+  const existing = updates.find((u) => u.updateId === updateId);
+  if (!existing) {
+    if (!input) return [];
+    throw new Error("Log no longer exists.");
+  }
+  if (logisticsVersion(existing) !== version)
+    throw new Error("Log changed. Refresh before editing or deleting.");
+  const data = input ? logisticsSchema.parse(input) : null;
+  return rows.flatMap((row, index) =>
+    index > 0 && row[0] === updateId
+      ? [
+          {
+            range: data
+              ? `E${index + 1}:K${index + 1}`
+              : `A${index + 1}:K${index + 1}`,
+            values: [
+              data
+                ? logisticsRow({ ...existing, ...data }).slice(4)
+                : Array(11).fill(""),
+            ],
+          },
+        ]
+      : [],
+  );
 }

@@ -1104,5 +1104,18 @@
   "logistics-log-feed": "物流ログフィード",
   "logistics-log-list": "物流ログリスト",
   "logistics-logs-title": "物流ログ-タイトル",
-  "noopener noreferrer": "ノーオープナー ノーリファラー"
+  "noopener noreferrer": "ノーオープナー ノーリファラー",
+  "E{0}:K{1}": "エ{0}:K{1}",
+  "A{0}:K{1}": "ア{0}:K{1}",
+  "This removes this entry from the site and Google Sheet. The checklist will use the previous remaining log, or disappear if no logs remain. This cannot be undone in the portal.": "これにより、このエントリがサイトと Google スプレッドシートから削除されます。チェックリストは以前に残っているログを使用するか、ログが残っていない場合は消えます。これをポータルで元に戻すことはできません。",
+  "Could not delete this log. Refresh and check the latest entry before retrying.": "このログを削除できませんでした。再試行する前に、最新のエントリを更新して確認してください。",
+  "Could not edit this log. Refresh and check the latest entry before retrying.": "このログを編集できませんでした。再試行する前に、最新のエントリを更新して確認してください。",
+  "Delete log": "ログの削除",
+  "Delete this logistics log?": "この物流ログを削除しますか?",
+  "Edit logistics log": "物流ログ編集",
+  "button secondary danger": "ボタン二次危険",
+  "Log changed. Refresh before editing or deleting.": "ログが変更されました。編集または削除する前に更新してください。",
+  "Log deleted from Google Sheets.": "Google スプレッドシートからログが削除されました。",
+  "Log no longer exists.": "ログは存在しません。",
+  "Log updated in Google Sheets.": "Google スプレッドシートのログが更新されました。"
 }

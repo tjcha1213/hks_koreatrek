@@ -1104,5 +1104,18 @@
   "logistics-log-feed": "logistics-log-feed",
   "logistics-log-list": "logistics-log-list",
   "logistics-logs-title": "logistics-logs-title",
-  "noopener noreferrer": "noopener noreferrer"
+  "noopener noreferrer": "noopener noreferrer",
+  "A{0}:K{1}": "A{0}:K{1}",
+  "E{0}:K{1}": "E{0}:K{1}",
+  "Could not delete this log. Refresh and check the latest entry before retrying.": "לא ניתן למחוק את היומן הזה. רענן ובדוק את הערך האחרון לפני שתנסה שוב.",
+  "Could not edit this log. Refresh and check the latest entry before retrying.": "לא ניתן לערוך את היומן הזה. רענן ובדוק את הערך האחרון לפני שתנסה שוב.",
+  "Delete log": "מחק יומן",
+  "Delete this logistics log?": "למחוק את היומן הלוגיסטי הזה?",
+  "Edit logistics log": "עריכת יומן לוגיסטי",
+  "Log changed. Refresh before editing or deleting.": "יומן השתנה. רענן לפני עריכה או מחיקה.",
+  "Log deleted from Google Sheets.": "יומן נמחק מ-Google Sheets.",
+  "Log no longer exists.": "יומן לא קיים יותר.",
+  "Log updated in Google Sheets.": "היומן עודכן ב-Google Sheets.",
+  "button secondary danger": "סכנה משנית",
+  "This removes this entry from the site and Google Sheet. The checklist will use the previous remaining log, or disappear if no logs remain. This cannot be undone in the portal.": "פעולה זו מסירה את הערך הזה מהאתר ומ-Google Sheet. רשימת הבדיקה תשתמש ביומן שנותר הקודם, או תיעלם אם לא נותרו יומנים. לא ניתן לבטל זאת בפורטל."
 }

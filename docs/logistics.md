@@ -9,3 +9,5 @@ Each save appends a snapshot with an update ID, item ID, UTC timestamp, authenti
 A retained update ID makes retries idempotent; stale edits are rejected against the latest observed update. Writes are serialized within a server process. Google Sheets does not provide compare-and-swap across deployments: concurrent writers can still append snapshots based on the same previous version. Both updates remain in history, with the last sheet row defining the current state. Direct spreadsheet edits should preserve headers and identifiers.
 
 Validation uses isolated fixtures; no test records are written to the production sheet.
+
+Log cards also provide Edit and Delete controls. Editing replaces the selected row's task/context/status/note fields while preserving its original identity, timestamp, and author. Deletion clears A:K only for that update ID, without shifting other rows. The remaining latest entry determines checklist state; deleting the only entry removes that item. The portal requests confirmation before deletion and checks the full current row snapshot before editing/deleting. Existing logs are not changed during testing.

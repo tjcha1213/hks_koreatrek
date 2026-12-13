@@ -1104,5 +1104,18 @@
   "logistics-log-feed": "подача журнала логистики",
   "logistics-log-list": "список журналов логистики",
   "logistics-logs-title": "название журнала логистики",
-  "noopener noreferrer": "noopener noreferrer"
+  "noopener noreferrer": "noopener noreferrer",
+  "A{0}:K{1}": "А{0}:К{1}",
+  "E{0}:K{1}": "Е{0}:К{1}",
+  "Could not delete this log. Refresh and check the latest entry before retrying.": "Не удалось удалить этот журнал. Обновите и проверьте последнюю запись, прежде чем повторить попытку.",
+  "Could not edit this log. Refresh and check the latest entry before retrying.": "Не удалось изменить этот журнал. Обновите и проверьте последнюю запись, прежде чем повторить попытку.",
+  "Delete log": "Удаление журнала",
+  "Delete this logistics log?": "Удалить этот журнал логистики?",
+  "Edit logistics log": "Редактировать журнал логистики",
+  "This removes this entry from the site and Google Sheet. The checklist will use the previous remaining log, or disappear if no logs remain. This cannot be undone in the portal.": "Эта запись будет удалена с сайта и из таблицы Google. Контрольный список будет использовать предыдущий оставшийся журнал или исчезнет, ​​если журналов не останется. Это действие нельзя отменить на портале.",
+  "button secondary danger": "кнопка вторичной опасности",
+  "Log changed. Refresh before editing or deleting.": "Журнал изменен. Обновите перед редактированием или удалением.",
+  "Log deleted from Google Sheets.": "Журнал удален из Google Таблиц.",
+  "Log no longer exists.": "Журнал больше не существует.",
+  "Log updated in Google Sheets.": "Журнал обновлен в Google Таблицах."
 }

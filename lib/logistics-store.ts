@@ -3,6 +3,7 @@ import { requireOrganizer } from "./organizer";
 import { withPaymentWriteLock } from "./payment-placement";
 import {
   LOGISTICS_HEADERS,
+  logisticsMutation,
   logisticsRow,
   readLogistics,
   prepareLogisticsUpdate,
@@ -92,6 +93,30 @@ export async function saveLogistics(
         "POST",
         { values: [logisticsRow(update)] },
       );
+    },
+  );
+}
+
+export async function changeLogisticsLog(
+  updateId: string,
+  version: string,
+  input?: LogisticsInput,
+) {
+  await requireOrganizer();
+  return withPaymentWriteLock(
+    `${process.env.GOOGLE_SHEET_ID}:Logistics`,
+    async () => {
+      const writes = logisticsMutation(
+        await readRows(),
+        updateId,
+        version,
+        input,
+      );
+      if (!writes.length) return;
+      await sheetRequest("/values:batchUpdate", "POST", {
+        valueInputOption: "RAW",
+        data: writes.map((w) => ({ ...w, range: `'Logistics'!${w.range}` })),
+      });
     },
   );
 }

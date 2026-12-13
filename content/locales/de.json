@@ -1104,5 +1104,18 @@
   "logistics-log-feed": "Logistik-Log-Feed",
   "logistics-log-list": "Logistikprotokollliste",
   "logistics-logs-title": "Logistikprotokolltitel",
-  "noopener noreferrer": "noopener noreferrer"
+  "noopener noreferrer": "noopener noreferrer",
+  "E{0}:K{1}": "E{0}:K{1}",
+  "A{0}:K{1}": "A{0}:K{1}",
+  "Could not delete this log. Refresh and check the latest entry before retrying.": "Dieses Protokoll konnte nicht gelöscht werden. Aktualisieren Sie den neuesten Eintrag und überprüfen Sie ihn, bevor Sie es erneut versuchen.",
+  "Could not edit this log. Refresh and check the latest entry before retrying.": "Dieses Protokoll konnte nicht bearbeitet werden. Aktualisieren Sie den neuesten Eintrag und überprüfen Sie ihn, bevor Sie es erneut versuchen.",
+  "Delete log": "Protokoll löschen",
+  "Delete this logistics log?": "Dieses Logistikprotokoll löschen?",
+  "Edit logistics log": "Logistikprotokoll bearbeiten",
+  "This removes this entry from the site and Google Sheet. The checklist will use the previous remaining log, or disappear if no logs remain. This cannot be undone in the portal.": "Dadurch wird dieser Eintrag von der Website und Google Sheet entfernt. Die Checkliste verwendet das vorherige verbleibende Protokoll oder verschwindet, wenn keine Protokolle mehr vorhanden sind. Dies kann im Portal nicht rückgängig gemacht werden.",
+  "Log changed. Refresh before editing or deleting.": "Protokoll geändert. Vor dem Bearbeiten oder Löschen aktualisieren.",
+  "Log deleted from Google Sheets.": "Protokoll aus Google Sheets gelöscht.",
+  "Log no longer exists.": "Protokoll existiert nicht mehr.",
+  "Log updated in Google Sheets.": "Protokoll in Google Sheets aktualisiert.",
+  "button secondary danger": "Taste sekundäre Gefahr"
 }
