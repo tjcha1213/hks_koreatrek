@@ -3189,3 +3189,28 @@ section[tabindex="-1"]:focus {
 .dial-panel button:focus-visible {
   outline: 3px solid var(--dial-accent);
 }
+
+/* Neutral pages bring the four guide colors together in the scroll gauge. */
+.dial-neutral {
+  --dial-accent: #171717;
+  --dial-tint: #eeeeee;
+  --dial-highlight: #ffffff;
+}
+.dial-neutral .dial-ring {
+  padding: 4px;
+  background:
+    conic-gradient(transparent var(--dial-progress), #ffffff55 0),
+    conic-gradient(
+      #93332f 0% 25%,
+      #235e82 25% 50%,
+      #416239 50% 75%,
+      #985017 75% 100%
+    );
+}
+.dial-neutral .dial-ring > span {
+  background: #ffffff;
+  color: #171717;
+}
+.dial-neutral .dial-panel {
+  background: #ffffff;
+}
