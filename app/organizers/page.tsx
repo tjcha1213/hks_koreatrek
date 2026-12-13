@@ -6,6 +6,7 @@ import { getPaymentLog, sheetsConfigured } from "@/lib/sheets";
 import { login, logout } from "./actions";
 import { InitializeButton, PaymentForm } from "@/components/payment-form";
 import { PaymentLedger } from "@/components/payment-ledger";
+import { RefreshLog } from "@/components/refresh-log";
 import { TEMPLATE_SOURCE } from "@/lib/payment-schema";
 export const dynamic = "force-dynamic";
 export default async function Organizers({
@@ -156,17 +157,37 @@ async function Dashboard() {
             )}
             <div className="portal-top">
               <p className="subtle">
-                Payments sync directly with the connected Google Sheet.
+                Saved requests go directly to Google Sheets. This view refreshes
+                every minute while visible.
               </p>
-              <a
-                className="button secondary"
-                href={`https://docs.google.com/spreadsheets/d/${encodeURIComponent(process.env.GOOGLE_SHEET_ID!)}/edit`}
-                target="_blank"
-                rel="noreferrer"
-              >
-                Open Google Sheet ↗
-              </a>
+              <div className="ledger-toolbar">
+                <RefreshLog />
+                <a className="button secondary" href="/organizers/export">
+                  Download all logs (.csv)
+                </a>
+                <a
+                  className="button secondary"
+                  href={`https://docs.google.com/spreadsheets/d/${encodeURIComponent(process.env.GOOGLE_SHEET_ID!)}/export?format=xlsx`}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Download workbook (.xlsx)
+                </a>
+                <a
+                  className="button secondary"
+                  href={`https://docs.google.com/spreadsheets/d/${encodeURIComponent(process.env.GOOGLE_SHEET_ID!)}/edit`}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Open Google Sheet ↗
+                </a>
+              </div>
             </div>
+            <p className="subtle">
+              CSV includes every real request and its audit fields, regardless
+              of filters. Full-workbook Excel downloads use your Google
+              account’s access to the sheet.
+            </p>
             <div className="payment-layout">
               {log.ready ? (
                 <PaymentForm />

@@ -66,6 +66,14 @@ Additional fields in R:Y: Record ID, Workflow status, Recorded by, Created at, C
 - Optional conversion uses an organizer-entered comparison rate: `completed USD + completed KRW / KRW-per-USD`. It does not persist a rate or alter original amounts.
 - Original template summary formulas in M:P are retained for reference. They contain sample inputs and limited row ranges and **must not be used as current reconciliation totals** without revising them. The portal calculates totals from all valid real requests, excluding examples. Neither the template's sample exchange rate nor its sample budget is adopted as a live setting.
 
+### Refresh and download
+
+The organizer ledger reloads from Google Sheets when opened, after a portal write, and every 60 seconds while the page is visible. **Refresh logs** reloads it on demand. There is no separate browser-only ledger to synchronize.
+
+**Download all logs (.csv)** reads the current sheet on the server after checking organizer access. It includes every real request and all audit columns regardless of search/status filters. Example rows and original summary cells are excluded. Responses are not cached. Formula-like text is escaped, and account identifiers are prefixed as text for spreadsheet safety; this prefix may appear in applications that do not interpret it. The CSV is an export, not a round-trip import format.
+
+**Download workbook (.xlsx)** opens Google's full-workbook export using the organizer's Google session. That account must also have access to the spreadsheet. This option preserves the source workbook's sheets, examples, and summaries; it differs from the real-log-only CSV export.
+
 ### Operational limits
 
 Keep the data tab append-only while the app is in use. Use filter views or a separate reporting tab instead of sorting, inserting, or deleting rows. Requests append after existing populated rows, including the original summary and stray completion markers. Updates locate an ID and then address its row; Sheets does not provide transactional row locking. Concurrent edits or verification of the same request can race. Coordinate initialization and edits among organizers.
