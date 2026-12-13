@@ -2722,6 +2722,9 @@ body {
   padding-bottom: 110px;
 }
 .navigation-dial {
+  --dial-accent: var(--guide-color, var(--trek-navy));
+  --dial-tint: var(--guide-tint, #edf0fa);
+  --dial-highlight: var(--guide-tint, var(--trek-gold));
   position: fixed;
   bottom: max(22px, env(safe-area-inset-bottom));
   right: 22px;
@@ -2733,9 +2736,9 @@ body {
   gap: 12px;
   max-width: 290px;
   padding: 9px 20px 9px 9px;
-  border: 1px solid var(--trek-blue);
+  border: 1px solid var(--dial-accent);
   border-radius: 48px;
-  background: var(--trek-navy);
+  background: var(--dial-accent);
   color: #fffef9;
   box-shadow: 0 5px 24px #172e2826;
   cursor: pointer;
@@ -2749,14 +2752,14 @@ body {
   height: 54px;
   padding: 3px;
   border-radius: 50%;
-  background: conic-gradient(var(--trek-gold) var(--dial-progress), #6875a5 0);
+  background: conic-gradient(var(--dial-highlight) var(--dial-progress), color-mix(in srgb, var(--dial-accent), white 30%) 0);
 }
 .dial-ring > span {
   display: grid;
   place-items: center;
   width: 100%;
   height: 100%;
-  background: var(--trek-blue);
+  background: var(--dial-accent);
   color: #fffef9;
   border-radius: 50%;
 }
@@ -2769,7 +2772,7 @@ body {
 .dial-location small {
   font-size: 9px;
   letter-spacing: 1.4px;
-  color: #e1e5f3;
+  color: var(--dial-tint);
 }
 .dial-location strong {
   font-size: 14px;
@@ -2779,7 +2782,7 @@ body {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  color: #e1e5f3;
+  color: var(--dial-tint);
   font-size: 11px;
 }
 .dial-panel {
@@ -2814,7 +2817,7 @@ body {
   place-items: center;
   background: transparent;
   border: 1px solid var(--line);
-  color: var(--trek-navy);
+  color: var(--dial-accent);
   border-radius: 50%;
   width: 44px;
   height: 44px;
@@ -2838,9 +2841,9 @@ body {
   font-size: 12px;
 }
 .dial-pages a[aria-current] {
-  background: var(--trek-navy);
+  background: var(--dial-accent);
   color: white;
-  border-color: var(--trek-navy);
+  border-color: var(--dial-accent);
 }
 .dial-stops {
   border-top: 1px solid var(--line);
@@ -2858,9 +2861,9 @@ body {
   border-left: 3px solid transparent;
 }
 .dial-stops a[aria-current] {
-  background: #f5eae6;
-  color: #993326;
-  border-left-color: var(--trek-red);
+  background: var(--dial-tint);
+  color: var(--dial-accent);
+  border-left-color: var(--dial-accent);
   font-weight: 600;
 }
 .dial-shortcuts {
@@ -3172,17 +3175,17 @@ section[tabindex="-1"]:focus {
 }
 
 .dial-location small {
-  color: #f3cd67;
+  color: var(--dial-highlight);
 }
 .dial-panel {
-  color: var(--trek-navy);
-  border-top: 4px solid var(--trek-gold);
+  color: var(--dial-accent);
+  border-top: 4px solid var(--dial-accent);
 }
 .dial-panel .eyebrow {
-  color: #993326;
+  color: var(--dial-accent);
 }
 .dial-toggle:focus-visible,
 .dial-panel a:focus-visible,
 .dial-panel button:focus-visible {
-  outline: 3px solid var(--trek-blue);
+  outline: 3px solid var(--dial-accent);
 }

@@ -95,8 +95,12 @@ export function NavigationDial() {
     };
   }, [open]);
   const section = stops.find((s) => s.id === active)?.label;
+  const theme = exploreSections.find((item) => item.href === pathname)?.slug;
   return (
-    <div className="navigation-dial" ref={root}>
+    <div
+      className={`navigation-dial${theme ? ` theme-${theme}` : ""}`}
+      ref={root}
+    >
       {open && (
         <nav
           id="dial-navigation"
