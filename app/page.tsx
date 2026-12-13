@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { CardPhoto } from "@/components/card-photo";
 import { cityPhotos } from "@/content/photo-mapping";
 import { OrganizerCards } from "@/components/organizer-cards";
@@ -46,24 +47,17 @@ export default function Home() {
               </span>
             </div>
           </div>
-          <div
-            className="hero-art"
-            role="img"
-            aria-label="Illustration of Korean mountains and a traditional pavilion"
-          >
-            <div className="art-sun" />
-            <div className="mountain mountain-back" />
-            <div className="mountain mountain-front" />
-            <div className="pavilion">
-              <div className="roof roof-top" />
-              <div className="roof" />
-              <div className="columns">
-                <i />
-                <i />
-                <i />
-                <i />
-              </div>
-              <div className="steps" />
+          <div className="hero-art">
+            <div className="hero-logo-frame">
+              <Image
+                src="/images/brand/korea-trek-gat.png"
+                alt="Korean gat hat over a red, blue, and golden-yellow circle"
+                fill
+                sizes="(max-width: 600px) 80vw, 440px"
+                quality={90}
+                priority
+                className="hero-logo"
+              />
             </div>
             <span className="art-korean">대한민국</span>
             <div className="art-caption">

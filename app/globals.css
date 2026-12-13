@@ -190,91 +190,16 @@ h1 em {
 .hero-art {
   position: relative;
   min-height: 460px;
-  background: #d9dfd2;
+  background: #f2eee4;
   overflow: hidden;
   border-radius: 2px;
 }
-.art-sun {
+.hero-logo-frame {
   position: absolute;
-  width: 130px;
-  height: 130px;
-  border-radius: 50%;
-  background: #b66a50;
-  top: 50px;
-  left: 75px;
+  inset: 38px 36px 100px;
 }
-.mountain {
-  position: absolute;
-  inset: 100px -90px 0;
-  background: #9cae98;
-  clip-path: polygon(
-    0 75%,
-    15% 38%,
-    30% 55%,
-    50% 0,
-    71% 47%,
-    90% 16%,
-    100% 50%,
-    100% 100%,
-    0 100%
-  );
-}
-.mountain-front {
-  inset: 200px -40px 0;
-  background: #6f8774;
-  clip-path: polygon(
-    0 40%,
-    22% 14%,
-    50% 60%,
-    70% 25%,
-    100% 68%,
-    100% 100%,
-    0 100%
-  );
-}
-.pavilion {
-  position: absolute;
-  bottom: 64px;
-  left: 23%;
-  width: 59%;
-  height: 165px;
-}
-.roof {
-  height: 49px;
-  background: #2b4339;
-  clip-path: polygon(
-    0 90%,
-    17% 55%,
-    39% 26%,
-    50% 0,
-    61% 26%,
-    83% 55%,
-    100% 90%,
-    92% 100%,
-    8% 100%
-  );
-}
-.roof-top {
-  width: 72%;
-  height: 35px;
-  margin: auto auto -5px;
-}
-.columns {
-  height: 76px;
-  margin: 0 19%;
-  display: flex;
-  justify-content: space-between;
-  background: #b0ac87;
-}
-.columns i {
-  width: 10px;
-  background: #614b39;
-}
-.steps {
-  height: 18px;
-  background: #c6c4ad;
-  margin: 0 10%;
-  border-bottom: 7px solid #8b927e;
+.hero-logo {
+  object-fit: contain;
 }
 .art-korean {
   position: absolute;
@@ -283,12 +208,12 @@ h1 em {
   writing-mode: vertical-rl;
   letter-spacing: 12px;
   font-size: 21px;
-  color: #3b5546;
+  color: var(--trek-navy);
 }
 .art-caption {
   position: absolute;
   bottom: 0;
-  background: #263e32eb;
+  background: var(--trek-navy);
   color: white;
   width: 100%;
   padding: 21px 25px;
