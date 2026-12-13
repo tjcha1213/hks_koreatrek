@@ -1,5 +1,13 @@
 import { z } from "zod";
 import { validDate, type Cell } from "./payment-schema";
+export const LOGISTICS_COLORS = [
+  "Neutral",
+  "Red",
+  "Blue",
+  "Green",
+  "Yellow",
+  "Purple",
+] as const;
 export const LOGISTICS_HEADERS = [
   "Update ID",
   "Item ID",
@@ -12,6 +20,7 @@ export const LOGISTICS_HEADERS = [
   "Owner",
   "Status",
   "Log",
+  "Color",
 ];
 export const logisticsSchema = z
   .object({
@@ -22,6 +31,7 @@ export const logisticsSchema = z
     owner: z.string().trim().max(100),
     status: z.enum(["To do", "In progress", "Done"]),
     note: z.string().trim().max(4000),
+    color: z.enum(LOGISTICS_COLORS).default("Neutral"),
   })
   .refine(
     (v) => v.scope === "Day" || !!v.target,
@@ -47,12 +57,15 @@ export function logisticsRow(p: LogisticsUpdate): Cell[] {
     p.owner,
     p.status,
     p.note,
+    p.color,
   ];
 }
 export function readLogistics(rows: Cell[][]): LogisticsUpdate[] {
   if (!rows.length) throw new Error("Missing Logistics headers.");
-  if (!LOGISTICS_HEADERS.every((h, i) => rows[0][i] === h))
+  if (!LOGISTICS_HEADERS.slice(0, 11).every((h, i) => rows[0][i] === h))
     throw new Error("Unexpected Logistics headers.");
+  if (rows[0][11] && rows[0][11] !== "Color")
+    throw new Error("Logistics column L contains other data.");
   const seen = new Set<string>();
   return rows
     .slice(1)
@@ -67,6 +80,7 @@ export function readLogistics(rows: Cell[][]): LogisticsUpdate[] {
         owner: s(8),
         status: s(9),
         note: s(10),
+        color: s(11) || "Neutral",
       });
       if (!s(0) || !s(1) || !s(2) || !s(3))
         throw new Error("Incomplete logistics record.");
@@ -133,12 +147,12 @@ export function logisticsMutation(
       ? [
           {
             range: data
-              ? `E${index + 1}:K${index + 1}`
-              : `A${index + 1}:K${index + 1}`,
+              ? `E${index + 1}:L${index + 1}`
+              : `A${index + 1}:L${index + 1}`,
             values: [
               data
                 ? logisticsRow({ ...existing, ...data }).slice(4)
-                : Array(11).fill(""),
+                : Array(12).fill(""),
             ],
           },
         ]

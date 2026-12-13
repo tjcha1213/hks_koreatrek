@@ -11,3 +11,5 @@ A retained update ID makes retries idempotent; stale edits are rejected against 
 Validation uses isolated fixtures; no test records are written to the production sheet.
 
 Log cards also provide Edit and Delete controls. Editing replaces the selected row's task/context/status/note fields while preserving its original identity, timestamp, and author. Deletion clears A:K only for that update ID, without shifting other rows. The remaining latest entry determines checklist state; deleting the only entry removes that item. The portal requests confirmation before deletion and checks the full current row snapshot before editing/deleting. Existing logs are not changed during testing.
+
+Log colors are selectable in the create/edit form: Neutral, Red, Blue, Green, Yellow, or Purple. Cards use matching tinted backgrounds, borders, and text labels; workflow status remains independent. Color persists in column L (`Color`), initialized on save. Existing A:K logs load as Neutral. An unrelated column L header blocks writes. Edit/delete ranges now include L so deleted color-only rows cannot remain. Subsequent updates inherit the item's color.

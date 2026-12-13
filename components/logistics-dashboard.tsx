@@ -6,6 +6,7 @@ import { itinerary } from "@/content/trek";
 import { locations } from "@/content/locations";
 import {
   currentLogistics,
+  LOGISTICS_COLORS,
   logisticsVersion,
   type LogisticsInput,
   type LogisticsUpdate,
@@ -145,13 +146,17 @@ export function LogisticsDashboard({
         ) : (
           <ol className="logistics-log-list">
             {visibleLogs.map((log) => (
-              <li key={log.updateId} className="logistics-log-card">
+              <li
+                key={log.updateId}
+                className={`logistics-log-card log-color-${log.color.toLowerCase()}`}
+              >
                 <div className="logistics-toolbar">
                   <div>
                     <span className="eyebrow">
                       {t(log.scope)} · {log.date}
                     </span>
                     <h4>{log.title}</h4>
+                    <span className="log-color-label">{t(log.color)}</span>
                     {log.target && <p>{log.target}</p>}
                   </div>
                   <span
@@ -226,13 +231,17 @@ export function LogisticsDashboard({
       )}
       <div className="logistics-items">
         {visible.map((p) => (
-          <article key={p.id} className="logistics-item">
+          <article
+            key={p.id}
+            className={`logistics-item log-color-${p.color.toLowerCase()}`}
+          >
             <div className="logistics-toolbar">
               <div>
                 <span className="eyebrow">
                   {t(p.scope)} · {p.date}
                 </span>
                 <h3>{p.title}</h3>
+                <span className="log-color-label">{t(p.color)}</span>
                 {p.target && <p>{p.target}</p>}
               </div>
               <span
@@ -334,6 +343,7 @@ function LogisticsForm({
     owner: item?.owner || "",
     status: item?.status || "To do",
     note: editExisting ? item?.note || "" : "",
+    color: item?.color || "Neutral",
   });
   useEffect(
     () =>
@@ -375,6 +385,25 @@ function LogisticsForm({
         name="version"
         value={item ? logisticsVersion(item) : ""}
       />
+      <fieldset className="log-color-picker">
+        <legend>{t("Color label")}</legend>
+        {LOGISTICS_COLORS.map((color) => (
+          <label
+            key={color}
+            className={`log-color-choice log-color-${color.toLowerCase()}`}
+          >
+            <input
+              type="radio"
+              name="color"
+              value={color}
+              checked={draft.color === color}
+              onChange={() => setDraft((d) => ({ ...d, color }))}
+            />
+            <span className="log-color-swatch" aria-hidden="true" />
+            {t(color)}
+          </label>
+        ))}
+      </fieldset>
       <div className="logistics-filters">
         <label>
           {t("Group")}

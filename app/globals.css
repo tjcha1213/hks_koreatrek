@@ -3446,3 +3446,90 @@ input[inputmode="decimal"] {
     padding: 16px;
   }
 }
+
+.log-color-neutral {
+  --log-color: #626b72;
+  --log-tint: #f5f6f7;
+}
+.log-color-red {
+  --log-color: #93332f;
+  --log-tint: #fbece9;
+}
+.log-color-blue {
+  --log-color: #235e82;
+  --log-tint: #eaf3fb;
+}
+.log-color-green {
+  --log-color: #416239;
+  --log-tint: #eef5e8;
+}
+.log-color-yellow {
+  --log-color: #87630b;
+  --log-tint: #fff6d5;
+}
+.log-color-purple {
+  --log-color: #704890;
+  --log-tint: #f4ecfa;
+}
+.logistics-log-card,
+.logistics-item {
+  background: var(--log-tint, white);
+  border-inline-start: 5px solid var(--log-color, #626b72);
+}
+.log-color-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--log-color);
+  font-size: 12px;
+  font-weight: 600;
+}
+.log-color-label::before,
+.log-color-swatch {
+  content: "";
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--log-color);
+  flex-shrink: 0;
+}
+.log-color-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  border: 0;
+  padding: 0;
+  margin: 20px 0;
+}
+.log-color-picker legend {
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+.payment-form .log-color-choice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 10px 12px;
+  min-height: 44px;
+  border: 1px solid var(--log-color);
+  border-radius: 6px;
+  background: var(--log-tint);
+  cursor: pointer;
+}
+.payment-form .log-color-choice input {
+  width: auto;
+  margin: 0;
+  padding: 0;
+  accent-color: var(--log-color);
+}
+.log-color-choice:has(input:checked) {
+  outline: 2px solid var(--log-color);
+  outline-offset: 1px;
+  font-weight: 700;
+}
+.log-color-choice:focus-within {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}

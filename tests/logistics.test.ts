@@ -12,6 +12,7 @@ import {
   type LogisticsInput,
 } from "../lib/logistics";
 const input: LogisticsInput = {
+  color: "Neutral",
   scope: "Event",
   date: "2027-01-03",
   target: "Palace visit",
@@ -142,7 +143,7 @@ test("editing logs preserves IDs, authors and other log rows while stale changes
     logisticsVersion(first),
     { ...input, note: "Corrected note" },
   );
-  assert.equal(writes[0].range, "E2:K2");
+  assert.equal(writes[0].range, "E2:L2");
   const updated = [...rows[1].slice(0, 4), ...writes[0].values[0]];
   assert.equal(updated[3], actor);
   assert.equal(
@@ -192,7 +193,7 @@ test("deleting an entry clears only its rows and remaining history determines ch
   );
   assert.deepEqual(
     writes.map((w) => w.range),
-    ["A3:K3", "A4:K4"],
+    ["A3:L3", "A4:L4"],
   );
   const remaining = readLogistics([
     rows[0],
@@ -212,5 +213,38 @@ test("deleting an entry clears only its rows and remaining history determines ch
   assert.throws(
     () => logisticsMutation(rows, second.updateId, "old"),
     /changed/,
+  );
+});
+
+test("legacy logs default to neutral, colors persist and unknown columns are protected", () => {
+  const first = prepareLogisticsUpdate(
+    [],
+    input,
+    crypto.randomUUID(),
+    crypto.randomUUID(),
+    "",
+    actor,
+    at,
+  )!;
+  const legacy = [
+    LOGISTICS_HEADERS.slice(0, 11),
+    logisticsRow(first).slice(0, 11),
+  ];
+  assert.equal(readLogistics(legacy)[0].color, "Neutral");
+  const writes = logisticsMutation(
+    legacy,
+    first.updateId,
+    logisticsVersion(first),
+    { ...input, color: "Blue" },
+  );
+  const updated = [...legacy[1].slice(0, 4), ...writes[0].values[0]];
+  assert.equal(readLogistics([LOGISTICS_HEADERS, updated])[0].color, "Blue");
+  assert.equal(
+    logisticsSchema.safeParse({ ...input, color: "invalid" }).success,
+    false,
+  );
+  assert.throws(
+    () => readLogistics([[...legacy[0], "Unrelated"], legacy[1]]),
+    /other data/,
   );
 });

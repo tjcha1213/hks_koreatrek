@@ -10,7 +10,7 @@ import {
   type LogisticsInput,
 } from "./logistics";
 import type { Cell } from "./payment-schema";
-const range = encodeURIComponent("'Logistics'!A:K");
+const range = encodeURIComponent("'Logistics'!A:L");
 async function hasTab() {
   const meta = await sheetRequest<{
     sheets?: { properties: { title: string } }[];
@@ -88,6 +88,10 @@ export async function saveLogistics(
           readLogistics(await readRows());
         }
       }
+      await sheetRequest("/values:batchUpdate", "POST", {
+        valueInputOption: "RAW",
+        data: [{ range: "'Logistics'!L1", values: [["Color"]] }],
+      });
       await sheetRequest(
         `/values/${range}:append?valueInputOption=RAW&insertDataOption=INSERT_ROWS`,
         "POST",
@@ -115,7 +119,10 @@ export async function changeLogisticsLog(
       if (!writes.length) return;
       await sheetRequest("/values:batchUpdate", "POST", {
         valueInputOption: "RAW",
-        data: writes.map((w) => ({ ...w, range: `'Logistics'!${w.range}` })),
+        data: [
+          { range: "'Logistics'!L1", values: [["Color"]] },
+          ...writes.map((w) => ({ ...w, range: `'Logistics'!${w.range}` })),
+        ],
       });
     },
   );
