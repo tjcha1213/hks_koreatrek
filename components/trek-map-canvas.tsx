@@ -87,22 +87,14 @@ export default function TrekMapCanvas({
       else instance.setView([36.5, 127.8], 7, { animate: false });
     });
 
-    const attribution =
-      'Tiles &copy; <a href="https://www.esri.com/">Esri</a>, HERE, Garmin, &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, GIS user community';
-    for (const layer of ["Base", "Reference"]) {
-      L.tileLayer(
-        `https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_${layer}/MapServer/tile/{z}/{y}/{x}`,
-        {
-          maxZoom: 19,
-          maxNativeZoom: 16,
-          attribution: layer === "Base" ? attribution : "",
-          pane: layer === "Reference" ? "overlayPane" : "tilePane",
-        },
-      )
-        .on("tileerror", () => setTileError(true))
-        .on("tileload", () => setTileError(false))
-        .addTo(instance);
-    }
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 19,
+      attribution:
+        '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+    })
+      .on("tileerror", () => setTileError(true))
+      .on("tileload", () => setTileError(false))
+      .addTo(instance);
     const observer = new ResizeObserver(() => {
       instance.invalidateSize({ pan: false });
       const marker = selected.current

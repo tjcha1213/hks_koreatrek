@@ -224,7 +224,7 @@ export function TrekMap() {
       </div>
       <div className="route-controls">
         <div>
-          <span className="eyebrow">ENGLISH MAP · DAILY ROUTES</span>
+          <span className="eyebrow">EXPLORE KOREA · DAILY ROUTES</span>
           <h3>
             {route
               ? `Jan ${Number(route.date.slice(-2))} · ${route.title}`
