@@ -107,14 +107,7 @@ export default function PeoplePage() {
             ],
           ].map(([name, date, description]) => (
             <article key={name}>
-              <CardPhoto
-                photo={institutionPhotos[name]}
-                caption={
-                  name === "Samsung Innovation Museum"
-                    ? "Samsung · industry and innovation"
-                    : undefined
-                }
-              />
+              <CardPhoto photo={institutionPhotos[name]} />
               <span className="eyebrow">{date}</span>
               <h3>{name}</h3>
               <p>{description}</p>

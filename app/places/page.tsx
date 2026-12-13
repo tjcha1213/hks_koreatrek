@@ -42,11 +42,9 @@ export default function PlacesPage() {
                     <CardPhoto
                       photo={locationPhotos[p.id]}
                       caption={
-                        p.id === "samsung"
-                          ? "Samsung · industry and innovation"
-                          : p.id === "imjingak"
-                            ? "Paju / DMZ area · reference location"
-                            : undefined
+                        p.id === "imjingak"
+                          ? "Paju / DMZ area · reference location"
+                          : undefined
                       }
                     />
                     <div className="guide-card-meta">
