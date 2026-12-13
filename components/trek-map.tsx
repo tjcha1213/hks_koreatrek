@@ -8,16 +8,7 @@ import {
   useRef,
   type CSSProperties,
 } from "react";
-import {
-  MapPin,
-  Maximize2,
-  ArrowUpRight,
-  Play,
-  Pause,
-  RotateCcw,
-  ChevronLeft,
-  ChevronRight,
-} from "lucide-react";
+import { MapPin, Maximize2, ArrowUpRight, Play } from "lucide-react";
 import { dailyRoutes, routeFrame } from "@/content/routes";
 import {
   CITY_COLORS,
@@ -36,7 +27,6 @@ const MapCanvas = dynamic(() => import("./trek-map-canvas"), {
   ),
 });
 export function TrekMap() {
-  const [city, setCity] = useState("All");
   const [day, setDay] = useState("All");
   const [reducedMotion, setReducedMotion] = useState(false);
   useEffect(() => {
@@ -57,7 +47,6 @@ export function TrekMap() {
     };
   }, []);
   const [playing, setPlaying] = useState(false),
-    [wholeTrek, setWholeTrek] = useState(false),
     [progress, setProgress] = useState(0),
     [routeFocusKey, setRouteFocusKey] = useState(0);
   const progressRef = useRef(0);
@@ -67,19 +56,8 @@ export function TrekMap() {
     [day],
   );
   const frame = route ? routeFrame(route.points, progress) : null;
-  function chooseDay(value: string) {
-    setPlaying(false);
-    setWholeTrek(false);
-    setDay(value);
-    setCity("All");
-    setSelectedId(null);
-    setProgress(0);
-    progressRef.current = 0;
-    setRouteFocusKey(0);
-  }
   function chooseStop(index: number) {
     setPlaying(false);
-    setWholeTrek(false);
     setSelectedId(null);
     setProgress(index);
     setRouteFocusKey((k) => k + 1);
@@ -95,37 +73,25 @@ export function TrekMap() {
       if (value >= end) {
         clearInterval(timer);
         const next = dailyRoutes.findIndex((r) => r.date === route.date) + 1;
-        if (wholeTrek && next < dailyRoutes.length) {
+        if (next < dailyRoutes.length) {
           setDay(dailyRoutes[next].date);
           setProgress(0);
           progressRef.current = 0;
           setRouteFocusKey(0);
         } else {
           setPlaying(false);
-          setWholeTrek(false);
         }
       }
     }, 50);
     return () => clearInterval(timer);
-  }, [playing, route, wholeTrek]);
-  function play(tour = false) {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      if (day === "All") chooseDay(dailyRoutes[0].date);
-      return;
-    }
-    setCity("All");
+  }, [playing, route]);
+  function playWholeTrek() {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     setSelectedId(null);
-    setWholeTrek(tour);
     setRouteFocusKey(0);
-    if (day === "All" || tour) {
-      setDay(dailyRoutes[0].date);
-      setProgress(0);
-      progressRef.current = 0;
-    } else if (route && progress >= Math.max(1, route.points.length - 1)) {
-      setProgress(0);
-      progressRef.current = 0;
-      setResetKey((k) => k + 1);
-    }
+    setDay(dailyRoutes[0].date);
+    setProgress(0);
+    progressRef.current = 0;
     setResetKey((k) => k + 1);
     setPlaying(true);
   }
@@ -134,7 +100,6 @@ export function TrekMap() {
   const [selectionKey, setSelectionKey] = useState(0);
   const selectLocation = useCallback((id: string) => {
     setPlaying(false);
-    setWholeTrek(false);
     setSelectedId(id);
     setSelectionKey((key) => key + 1);
   }, []);
@@ -147,14 +112,13 @@ export function TrekMap() {
         } as CSSProperties)
       : undefined;
   };
-  const visible = useMemo(() => filterLocations(city, day), [city, day]);
+  const visible = useMemo(() => filterLocations("All", day), [day]);
   const selected = locations.find((p) => p.id === selectedId);
   function reset() {
     setPlaying(false);
-    setWholeTrek(false);
     setProgress(0);
+    progressRef.current = 0;
     setRouteFocusKey(0);
-    setCity("All");
     setDay("All");
     setSelectedId(null);
     setResetKey((k) => k + 1);
@@ -171,57 +135,6 @@ export function TrekMap() {
           Maps.
         </p>
       </div>
-      <div className="map-controls">
-        <div
-          className="map-city-filters"
-          role="group"
-          aria-label="Filter map by city"
-        >
-          {["All", "Seoul area", "Paju", "Busan", "Gyeongju"].map((c) => (
-            <button
-              key={c}
-              style={cityStyle(c)}
-              data-city={c}
-              aria-pressed={city === c}
-              onClick={() => {
-                setPlaying(false);
-                setWholeTrek(false);
-                setDay("All");
-                setProgress(0);
-                setCity(c);
-                setSelectedId(null);
-              }}
-            >
-              {c !== "All" && (
-                <span className="filter-city-dot" aria-hidden="true" />
-              )}
-              {c === "All" ? "All locations" : c}
-            </button>
-          ))}
-        </div>
-        <label>
-          Day{" "}
-          <select
-            value={day}
-            onChange={(e) => {
-              chooseDay(e.target.value);
-            }}
-          >
-            <option value="All">All days</option>
-            {Array.from({ length: 9 }, (_, i) => {
-              const date = `2027-01-${String(i + 3).padStart(2, "0")}`;
-              return (
-                <option key={date} value={date}>
-                  Jan {i + 3}
-                </option>
-              );
-            })}
-          </select>
-        </label>
-        <button className="map-reset" onClick={reset}>
-          <Maximize2 size={15} /> Show all
-        </button>
-      </div>
       <div className="route-controls">
         <div>
           <span className="eyebrow">EXPLORE KOREA · DAILY ROUTES</span>
@@ -232,87 +145,35 @@ export function TrekMap() {
           </h3>
         </div>
         <div className="route-actions">
-          <button
-            disabled={reducedMotion}
-            onClick={() => (playing ? setPlaying(false) : play())}
-          >
-            {playing ? <Pause size={16} /> : <Play size={16} />}{" "}
-            {playing ? "Pause" : "Play day"}
-          </button>
-          <button disabled={reducedMotion} onClick={() => play(true)}>
+          <button disabled={reducedMotion || playing} onClick={playWholeTrek}>
             <Play size={16} /> Play whole trek
           </button>
-          <button
-            aria-label="Restart this day’s route"
-            onClick={() => {
-              setPlaying(false);
-              setWholeTrek(false);
-              setProgress(0);
-              setRouteFocusKey(0);
-              setSelectedId(null);
-              setResetKey((k) => k + 1);
-            }}
-          >
-            <RotateCcw size={16} /> Restart
+          <button onClick={reset}>
+            <Maximize2 size={16} /> Back to all locations
           </button>
         </div>
         {route && (
           <>
-            <div className="route-day-nav">
-              <button
-                disabled={route.date === dailyRoutes[0].date}
-                onClick={() =>
-                  chooseDay(dailyRoutes[dailyRoutes.indexOf(route) - 1].date)
-                }
-              >
-                <ChevronLeft size={16} /> Previous day
-              </button>
-              <span>
-                {dailyRoutes.indexOf(route) + 1} / {dailyRoutes.length}
-              </span>
-              <button
-                disabled={route.date === dailyRoutes.at(-1)!.date}
-                onClick={() =>
-                  chooseDay(dailyRoutes[dailyRoutes.indexOf(route) + 1].date)
-                }
-              >
-                Next day <ChevronRight size={16} />
-              </button>
-            </div>
-            <ol className="route-stops">
-              {route.points.map((point, index) => (
-                <li key={point.id}>
-                  <button
-                    aria-current={frame?.index === index ? "step" : undefined}
-                    onClick={() => chooseStop(index)}
-                  >
-                    <span>{index + 1}</span>
-                    {point.name}
-                  </button>
-                </li>
-              ))}
-            </ol>
             <p className="route-status" aria-live="polite">
               {route.points.length === 1
                 ? "One mapped stop"
                 : `Stop ${(frame?.index ?? 0) + 1} of ${route.points.length}`}{" "}
               · {route.points[frame?.index ?? 0].name}
-              {wholeTrek ? " · Playing whole trek" : ""}
+              {playing ? " · Playing whole trek" : ""}
             </p>
             <p className="route-note">{route.note}</p>
           </>
         )}
         {reducedMotion && (
           <p className="route-note">
-            Animation is off for your reduced-motion preference. Navigate with
-            the day selector and numbered stop buttons.
+            Animation is off for your reduced-motion preference. Select a map
+            marker or a location in the list to explore.
           </p>
         )}
         <p className="route-disclaimer">
           Lines illustrate the order of visits and intercity travel, not driving
           directions. Numbered points show mapped stops; city and area
-          references are labeled. Prefer less motion? Use the day and stop
-          buttons.
+          references are labeled.
         </p>
       </div>
       <div className="map-explorer">
@@ -359,12 +220,9 @@ export function TrekMap() {
           ) : (
             <div className="map-no-results">
               <p>
-                No mapped stops for this selection. Choose another day or city,
-                or view the full itinerary.
+                No public destinations are mapped for this day. See the
+                itinerary for the day’s details.
               </p>
-              <button className="button secondary" onClick={reset}>
-                Show all locations
-              </button>
             </div>
           )}
         </div>
