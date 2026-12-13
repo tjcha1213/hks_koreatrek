@@ -1,25 +1,24 @@
+"use client";
+import { useT } from "@/components/language-provider";
 import { CardPhoto } from "@/components/card-photo";
 import { activityPhotos } from "@/content/photo-mapping";
-import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { ExploreLayout } from "@/components/explore-layout";
 import { activities } from "@/content/explore";
 import { locations, mapsLink } from "@/content/locations";
-export const metadata: Metadata = {
-  title: "Things you will do | HKS Korea Trek",
-};
 export default function ActivitiesPage() {
+  const t = useT();
   return (
     <ExploreLayout section="things-to-do">
       <div className="guide-notice">
-        Experience Korea at different speeds: the bustle of a market, a
-        conversation about industry, a walk beside the sea, and the stillness of
-        a temple evening. Here is what to look for along the way.
+        {t(
+          "Experience Korea at different speeds: the bustle of a market, a conversation about industry, a walk beside the sea, and the stillness of a temple evening. Here is what to look for along the way.",
+        )}
       </div>
       <section id="activities" className="section guide-section">
-        <span className="eyebrow">THE EXPERIENCE, DAY BY DAY</span>
-        <h2>Take part in the journey.</h2>
+        <span className="eyebrow">{t("THE EXPERIENCE, DAY BY DAY")}</span>
+        <h2>{t("Take part in the journey.")}</h2>
         <div className="activity-list">
           {activities.map((a, i) => {
             const location = locations.find((p) => p.id === a.locationId);
@@ -27,19 +26,21 @@ export default function ActivitiesPage() {
               <article key={a.title} className="activity-item">
                 <CardPhoto photo={activityPhotos[i]} />
                 <div className="activity-number">
-                  {String(i + 1).padStart(2, "0")}
+                  {t(String(i + 1).padStart(2, "0"))}
                 </div>
                 <div>
                   <div className="guide-card-meta">
-                    <span>{a.category}</span>
-                    <span>{a.status}</span>
+                    <span>{t(a.category)}</span>
+                    <span>{t(a.status)}</span>
                   </div>
-                  <h3>{a.title}</h3>
+                  <h3>{t(a.title)}</h3>
                   <p className="guide-affiliation">
-                    {a.korean} · {a.when}
+                    {t(a.korean)}
+                    {t(" · ")}
+                    {t(a.when)}
                   </p>
-                  <p>{a.description}</p>
-                  <p className="activity-detail">{a.detail}</p>
+                  <p>{t(a.description)}</p>
+                  <p className="activity-detail">{t(a.detail)}</p>
                   {location && (
                     <a
                       className="guide-text-link"
@@ -47,7 +48,8 @@ export default function ActivitiesPage() {
                       target="_blank"
                       rel="noreferrer"
                     >
-                      View location <ArrowUpRight size={15} />
+                      {t("View location ")}
+                      <ArrowUpRight size={15} />
                     </a>
                   )}
                 </div>
@@ -56,13 +58,15 @@ export default function ActivitiesPage() {
           })}
         </div>
         <div className="guide-callout">
-          <h3>Keep the daily schedule close.</h3>
+          <h3>{t("Keep the daily schedule close.")}</h3>
           <p>
-            The itinerary brings each day’s morning, afternoon, and evening
-            plans together.
+            {t(
+              "The itinerary brings each day’s morning, afternoon, and evening plans together.",
+            )}
           </p>
           <Link className="button" href="/#itinerary">
-            Open the itinerary <ArrowUpRight size={16} />
+            {t("Open the itinerary ")}
+            <ArrowUpRight size={16} />
           </Link>
         </div>
       </section>

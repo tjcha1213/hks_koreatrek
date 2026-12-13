@@ -1,12 +1,17 @@
 "use client";
+import { useT } from "@/components/language-provider";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { Compass, X, ArrowUpRight } from "lucide-react";
 import { exploreSections } from "@/content/explore";
 const pages = [{ href: "/", short: "Trek home" }, ...exploreSections];
-type Stop = { id: string; label: string };
+type Stop = {
+  id: string;
+  label: string;
+};
 export function NavigationDial() {
+  const t = useT();
   const pathname = usePathname();
   const [open, setOpen] = useState(false),
     [progress, setProgress] = useState(0),
@@ -105,15 +110,15 @@ export function NavigationDial() {
         <nav
           id="dial-navigation"
           className="dial-panel"
-          aria-label="Trek navigation dial"
+          aria-label={t("Trek navigation dial")}
         >
           <div className="dial-panel-heading">
             <div>
-              <span className="eyebrow">YOU ARE HERE</span>
-              <strong>{page}</strong>
+              <span className="eyebrow">{t("YOU ARE HERE")}</span>
+              <strong>{t(page)}</strong>
             </div>
             <button
-              aria-label="Close navigation dial"
+              aria-label={t("Close navigation dial")}
               onClick={() => {
                 setOpen(false);
                 toggle.current?.focus({ preventScroll: true });
@@ -130,16 +135,16 @@ export function NavigationDial() {
                 aria-current={pathname === p.href ? "page" : undefined}
                 onClick={() => setOpen(false)}
               >
-                {p.short}
+                {t(p.short)}
                 <ArrowUpRight size={14} />
               </Link>
             ))}
           </div>
           {stops.length > 0 && (
             <div className="dial-stops">
-              <span className="eyebrow">ON THIS PAGE</span>
+              <span className="eyebrow">{t("ON THIS PAGE")}</span>
               <Link href={pathname} onClick={() => setOpen(false)}>
-                ↑ Start of this page
+                {t("↑ Start of this page")}
               </Link>
               {stops.map((s) => (
                 <a
@@ -148,17 +153,17 @@ export function NavigationDial() {
                   aria-current={active === s.id ? "location" : undefined}
                   onClick={() => setOpen(false)}
                 >
-                  {s.label}
+                  {t(s.label)}
                 </a>
               ))}
             </div>
           )}
           <div className="dial-shortcuts">
             <Link href="/#map" onClick={() => setOpen(false)}>
-              Interactive map
+              {t("Interactive map")}
             </Link>
             <Link href="/#itinerary" onClick={() => setOpen(false)}>
-              Daily itinerary
+              {t("Daily itinerary")}
             </Link>
           </div>
         </nav>
@@ -168,7 +173,9 @@ export function NavigationDial() {
         className="dial-toggle"
         aria-expanded={open}
         aria-controls="dial-navigation"
-        aria-label={`${open ? "Close" : "Open"} navigation dial. Current page: ${page}${section ? ". Section: " + section : ""}`}
+        aria-label={t(
+          `${open ? "Close" : "Open"} navigation dial. Current page: ${page}${section ? ". Section: " + section : ""}`,
+        )}
         onClick={() => setOpen((v) => !v)}
       >
         <span
@@ -178,9 +185,9 @@ export function NavigationDial() {
           <span>{open ? <X size={23} /> : <Compass size={26} />}</span>
         </span>
         <span className="dial-location">
-          <small>{open ? "CLOSE NAVIGATION" : "NAVIGATE ↗"}</small>
-          <strong>{page}</strong>
-          {section && <span>{section}</span>}
+          <small>{t(open ? "CLOSE NAVIGATION" : "NAVIGATE ↗")}</small>
+          <strong>{t(page)}</strong>
+          {section && <span>{t(section)}</span>}
         </span>
       </button>
     </div>

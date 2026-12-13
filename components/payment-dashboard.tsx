@@ -1,4 +1,5 @@
 "use client";
+import { useT } from "@/components/language-provider";
 import { useCallback, useRef, useState } from "react";
 import {
   Plus,
@@ -35,6 +36,7 @@ export function PaymentDashboard({
   today: string;
   loadedAt: string;
 }) {
+  const t = useT();
   const [status, setStatus] = useState<DashboardFilter>("All");
   const [query, setQuery] = useState("");
   const [currency, setCurrency] = useState("All");
@@ -103,35 +105,41 @@ export function PaymentDashboard({
         <div className="connection-state">
           <span className="connection-dot" />
           <div>
-            <strong>Connected to Google Sheets</strong>
+            <strong>{t("Connected to Google Sheets")}</strong>
             <small>
-              Loaded{" "}
-              {new Intl.DateTimeFormat("en-US", {
-                timeZone: "Asia/Seoul",
-                hour: "2-digit",
-                minute: "2-digit",
-                hour12: false,
-              }).format(new Date(loadedAt))}{" "}
-              KST · refreshes every minute
+              {t("Loaded")}
+              {t(" ")}
+              {t(
+                new Intl.DateTimeFormat("en-US", {
+                  timeZone: "Asia/Seoul",
+                  hour: "2-digit",
+                  minute: "2-digit",
+                  hour12: false,
+                }).format(new Date(loadedAt)),
+              )}
+              {t(" ")}
+              {t("KST · refreshes every minute")}
             </small>
           </div>
         </div>
         <div className="dashboard-buttons">
           <RefreshLog />
           <a className="button secondary" href="/organizers/export">
-            <Download size={15} /> Download CSV
+            <Download size={15} />
+            {t(" Download CSV")}
           </a>
           <button className="button" onClick={openNew} disabled={!ready}>
-            <Plus size={16} /> New request
+            <Plus size={16} />
+            {t(" New request")}
           </button>
         </div>
       </div>
       {notice && (
         <div className="dashboard-notice" role="status">
           <CircleCheck size={17} />
-          {notice}
+          {t(notice)}
           <button
-            aria-label="Dismiss notification"
+            aria-label={t("Dismiss notification")}
             onClick={() => setNotice("")}
           >
             <X size={14} />
@@ -147,16 +155,16 @@ export function PaymentDashboard({
             onClick={() => setStatus(card.filter)}
           >
             <span className="dashboard-card-label">
-              {card.label}
+              {t(card.label)}
               <card.icon size={19} />
             </span>
             <strong>
-              {card.count}
-              <span>{card.count === 1 ? "request" : "requests"}</span>
+              {t(card.count)}
+              <span>{t(card.count === 1 ? "request" : "requests")}</span>
             </strong>
             <span className="dashboard-card-amounts">
-              {formatMoney(card.amounts.usd, "USD")}
-              <span>{formatMoney(card.amounts.krw, "KRW")}</span>
+              {t(formatMoney(card.amounts.usd, "USD"))}
+              <span>{t(formatMoney(card.amounts.krw, "KRW"))}</span>
             </span>
           </button>
         ))}
@@ -165,80 +173,87 @@ export function PaymentDashboard({
         <button className="overdue-banner" onClick={() => setStatus("Overdue")}>
           <AlertCircle size={17} />
           <span>
-            {summary.overdue} unpaid{" "}
-            {summary.overdue === 1 ? "request is" : "requests are"} past the due
-            date.
+            {t(summary.overdue)}
+            {t(" unpaid")}
+            {t(" ")}
+            {t(summary.overdue === 1 ? "request is" : "requests are")}
+            {t(" past the due date.")}
           </span>
-          <b>Review overdue requests →</b>
+          <b>{t("Review overdue requests →")}</b>
         </button>
       )}
       <section className="dashboard-log" aria-labelledby="payment-log-title">
         <div className="dashboard-log-heading">
           <div>
-            <h3 id="payment-log-title">Payment log</h3>
-            <p>Track every request from payment through verification.</p>
+            <h3 id="payment-log-title">{t("Payment log")}</h3>
+            <p>{t("Track every request from payment through verification.")}</p>
           </div>
           <a href={sheetUrl} target="_blank" rel="noreferrer">
-            Open Google Sheet <ExternalLink size={14} />
+            {t("Open Google Sheet ")}
+            <ExternalLink size={14} />
           </a>
         </div>
         <div className="dashboard-filters">
           <div className="dashboard-search">
             <Search size={17} />
             <label htmlFor="payment-search" className="sr-only">
-              Search payment requests
+              {t("Search payment requests")}
             </label>
             <input
               id="payment-search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search purpose, recipient, requester…"
+              placeholder={t("Search purpose, recipient, requester…")}
             />
           </div>
           <label>
-            Status
+            {t("Status")}
             <select
               value={status}
               onChange={(e) => setStatus(e.target.value as DashboardFilter)}
             >
-              <option value="All">All statuses</option>
-              <option value="Requested">Awaiting payment</option>
-              <option value="Completed">Needs verification</option>
-              <option value="Verified">Verified</option>
-              <option value="Overdue">Overdue</option>
+              <option value="All">{t("All statuses")}</option>
+              <option value="Requested">{t("Awaiting payment")}</option>
+              <option value="Completed">{t("Needs verification")}</option>
+              <option value="Verified">{t("Verified")}</option>
+              <option value="Overdue">{t("Overdue")}</option>
             </select>
           </label>
           <label>
-            Currency
+            {t("Currency")}
             <select
               value={currency}
               onChange={(e) => setCurrency(e.target.value)}
             >
-              <option value="All">USD + KRW</option>
-              <option value="USD">USD</option>
-              <option value="KRW">KRW</option>
+              <option value="All">{t("USD + KRW")}</option>
+              <option value="USD">{t("USD")}</option>
+              <option value="KRW">{t("KRW")}</option>
             </select>
           </label>
           <label>
-            Sort by
+            {t("Sort by")}
             <select
               value={sort}
               onChange={(e) => setSort(e.target.value as PaymentSort)}
             >
-              <option value="sheet">Sheet order (top to bottom)</option>
-              <option value="newest">Newest first</option>
-              <option value="due">Due date</option>
-              <option value="usd">USD amount</option>
-              <option value="krw">KRW amount</option>
+              <option value="sheet">{t("Sheet order (top to bottom)")}</option>
+              <option value="newest">{t("Newest first")}</option>
+              <option value="due">{t("Due date")}</option>
+              <option value="usd">{t("USD amount")}</option>
+              <option value="krw">{t("KRW amount")}</option>
             </select>
           </label>
         </div>
         <div className="dashboard-results">
           <span aria-live="polite">
-            Showing {filtered.length} of {payments.length} requests
+            {t("Showing ")}
+            {t(filtered.length)}
+            {t(" of ")}
+            {t(payments.length)}
+            {t(" requests")}
           </span>
           {(status !== "All" || query || currency !== "All") && (
-            <button onClick={clear}>Clear filters</button>
+            <button onClick={clear}>{t("Clear filters")}</button>
           )}
         </div>
         <PaymentLedger
@@ -252,51 +267,55 @@ export function PaymentDashboard({
       </section>
       <div className="dashboard-footer">
         <p>
-          USD and KRW are tracked separately. Completed payments await
-          verification. CSV downloads include all real requests, regardless of
-          filters.
+          {t(
+            "USD and KRW are tracked separately. Completed payments await verification. CSV downloads include all real requests, regardless of filters.",
+          )}
         </p>
         <a
           href={sheetUrl.replace("/edit", "/export?format=xlsx")}
           target="_blank"
           rel="noreferrer"
         >
-          <Download size={14} /> Download full workbook (.xlsx)
+          <Download size={14} />
+          {t(" Download full workbook (.xlsx)")}
         </a>
       </div>
       <details className="dashboard-conversion">
-        <summary>Currency comparison</summary>
+        <summary>{t("Currency comparison")}</summary>
         <label>
-          Agreed rate (KRW per USD)
+          {t("Agreed rate (KRW per USD)")}
           <input
             type="number"
             value={rate}
             onChange={(e) => setRate(e.target.value)}
             min="0.01"
             step="0.01"
-            placeholder="Enter rate"
+            placeholder={t("Enter rate")}
           />
         </label>
         <p>
-          {Number.isFinite(Number(rate)) && Number(rate) > 0
-            ? `Completed spending including verified payments: ${formatMoney(totals.completed.usd + totals.completed.krw / Number(rate), "USD")} equivalent.`
-            : "Enter an agreed rate to compare completed spending in USD."}
+          {t(
+            Number.isFinite(Number(rate)) && Number(rate) > 0
+              ? `Completed spending including verified payments: ${formatMoney(totals.completed.usd + totals.completed.krw / Number(rate), "USD")} equivalent.`
+              : "Enter an agreed rate to compare completed spending in USD.",
+          )}
         </p>
         <small>
-          This comparison does not change the original payment amounts or the
-          sheet.
+          {t(
+            "This comparison does not change the original payment amounts or the sheet.",
+          )}
         </small>
       </details>
       <dialog
         ref={dialog}
         className="request-dialog"
-        aria-label="New payment request"
+        aria-label={t("New payment request")}
       >
         <div className="request-dialog-top">
-          <span className="eyebrow">KOREA TREK · ORGANIZER PAYMENT</span>
+          <span className="eyebrow">{t("KOREA TREK · ORGANIZER PAYMENT")}</span>
           <button
             type="button"
-            aria-label="Close request form"
+            aria-label={t("Close request form")}
             onClick={() => dialog.current?.close()}
           >
             <X size={20} />

@@ -1,14 +1,13 @@
-import type { Metadata } from "next";
+"use client";
+import { useT } from "@/components/language-provider";
 import { ArrowUpRight, Users } from "lucide-react";
 import { ExploreLayout } from "@/components/explore-layout";
 import { plannedPeople } from "@/content/explore";
 import { OrganizerCards } from "@/components/organizer-cards";
 import { CardPhoto } from "@/components/card-photo";
 import { peoplePhotos, institutionPhotos } from "@/content/photo-mapping";
-export const metadata: Metadata = {
-  title: "People you will meet | HKS Korea Trek",
-};
 export default function PeoplePage() {
+  const t = useT();
   return (
     <ExploreLayout
       section="people"
@@ -16,12 +15,15 @@ export default function PeoplePage() {
         <section id="organizing-team" className="section contacts">
           <div className="section-heading">
             <div>
-              <span className="eyebrow">YOUR FIRST POINT OF CONTACT</span>
-              <h2>The organizing team.</h2>
+              <span className="eyebrow">
+                {t("YOUR FIRST POINT OF CONTACT")}
+              </span>
+              <h2>{t("The organizing team.")}</h2>
             </div>
             <p>
-              For registration, dietary needs, or details about the program,
-              reach out to the team.
+              {t(
+                "For registration, dietary needs, or details about the program, reach out to the team.",
+              )}
             </p>
           </div>
           <OrganizerCards />
@@ -29,15 +31,15 @@ export default function PeoplePage() {
       }
     >
       <div className="guide-notice">
-        Get to know the people bringing Korea’s public life, business, and HKS
-        community into the conversation. Each encounter offers a personal
-        perspective to carry into the rest of the journey.
+        {t(
+          "Get to know the people bringing Korea’s public life, business, and HKS community into the conversation. Each encounter offers a personal perspective to carry into the rest of the journey.",
+        )}
       </div>
       <section id="conversations" className="section guide-section">
         <div className="section-heading">
           <div>
-            <span className="eyebrow">POLICY, BUSINESS & COMMUNITY</span>
-            <h2>Conversations on the itinerary.</h2>
+            <span className="eyebrow">{t("POLICY, BUSINESS & COMMUNITY")}</span>
+            <h2>{t("Conversations on the itinerary.")}</h2>
           </div>
           <Users size={30} />
         </div>
@@ -49,12 +51,15 @@ export default function PeoplePage() {
                 portrait={p.name !== "HKS alumni in Korea"}
               />
               <div className="guide-card-meta">
-                <span>MEET & CONNECT</span>
-                <span>0{i + 1}</span>
+                <span>{t("MEET & CONNECT")}</span>
+                <span>
+                  {t("0")}
+                  {t(i + 1)}
+                </span>
               </div>
-              <h3>{p.name}</h3>
-              <p className="guide-affiliation">{p.affiliation}</p>
-              <p>{p.description}</p>
+              <h3>{t(p.name)}</h3>
+              <p className="guide-affiliation">{t(p.affiliation)}</p>
+              <p>{t(p.description)}</p>
               {p.name === "Jong-Ha Yoon" && (
                 <a
                   className="guide-text-link"
@@ -62,7 +67,8 @@ export default function PeoplePage() {
                   target="_blank"
                   rel="noreferrer"
                 >
-                  MBK profile <ArrowUpRight size={14} />
+                  {t("MBK profile ")}
+                  <ArrowUpRight size={14} />
                 </a>
               )}
               {p.name === "Park Young-sun" && (
@@ -72,17 +78,18 @@ export default function PeoplePage() {
                   target="_blank"
                   rel="noreferrer"
                 >
-                  Speaker biography <ArrowUpRight size={14} />
+                  {t("Speaker biography ")}
+                  <ArrowUpRight size={14} />
                 </a>
               )}
-              <div className="guide-card-bottom">{p.when}</div>
+              <div className="guide-card-bottom">{t(p.when)}</div>
             </article>
           ))}
         </div>
       </section>
       <section id="institutions" className="section guide-band">
-        <span className="eyebrow">INSTITUTIONAL VISITS</span>
-        <h2>Meet teams shaping industry.</h2>
+        <span className="eyebrow">{t("INSTITUTIONAL VISITS")}</span>
+        <h2>{t("Meet teams shaping industry.")}</h2>
         <div className="guide-compact-grid">
           {[
             [
@@ -103,9 +110,9 @@ export default function PeoplePage() {
           ].map(([name, date, description]) => (
             <article key={name}>
               <CardPhoto photo={institutionPhotos[name]} />
-              <span className="eyebrow">{date}</span>
-              <h3>{name}</h3>
-              <p>{description}</p>
+              <span className="eyebrow">{t(date)}</span>
+              <h3>{t(name)}</h3>
+              <p>{t(description)}</p>
             </article>
           ))}
         </div>

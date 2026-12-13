@@ -1,3 +1,4 @@
+import { getTranslator } from "@/lib/i18n-server";
 import Link from "next/link";
 import { LockKeyhole } from "lucide-react";
 import { auth } from "@/auth";
@@ -12,8 +13,12 @@ export const dynamic = "force-dynamic";
 export default async function Organizers({
   searchParams,
 }: {
-  searchParams: Promise<{ error?: string; view?: string }>;
+  searchParams: Promise<{
+    error?: string;
+    view?: string;
+  }>;
 }) {
+  const t = await getTranslator();
   const configured = authConfigured(),
     session = configured ? await auth() : null,
     allowed = isOrganizer(session?.user?.email);
@@ -25,32 +30,37 @@ export default async function Organizers({
         {!allowed ? (
           <div className="login-panel">
             <LockKeyhole size={25} />
-            <h1>A space for the team.</h1>
+            <h1>{t("A space for the team.")}</h1>
             <p>
-              Manage trek expenses and reimbursement requests using the Payment
-              Request template. Access is restricted to approved organizers.
+              {t(
+                "Manage trek expenses and reimbursement requests using the Payment Request template. Access is restricted to approved organizers.",
+              )}
             </p>
             {error && (
               <p className="alert">
-                Sign-in was unsuccessful. Use an approved organizer Google
-                account.
+                {t(
+                  "Sign-in was unsuccessful. Use an approved organizer Google account.",
+                )}
               </p>
             )}
             {configured ? (
               <form action={login}>
                 <button className="button">
-                  Continue with Google <span>↗</span>
+                  {t("Continue with Google ")}
+                  <span>{t("↗")}</span>
                 </button>
               </form>
             ) : (
               <div className="alert">
-                Organizer sign-in is not yet configured. The portal remains
-                locked until setup is complete.
+                {t(
+                  "Organizer sign-in is not yet configured. The portal remains locked until setup is complete.",
+                )}
               </div>
             )}
             <p className="subtle">
-              Looking for trip information?{" "}
-              <Link href="/">Visit the participant hub →</Link>
+              {t("Looking for trip information?")}
+              {t(" ")}
+              <Link href="/">{t("Visit the participant hub →")}</Link>
             </p>
           </div>
         ) : (
@@ -58,19 +68,22 @@ export default async function Organizers({
             <div className="portal-top">
               <div>
                 <span className="eyebrow">
-                  KOREA TREK 2027 · ORGANIZER WORKSPACE
+                  {t("KOREA TREK 2027 · ORGANIZER WORKSPACE")}
                 </span>
                 <h2>
-                  {view === "logistics"
-                    ? "Logistics review"
-                    : "Payment dashboard"}
+                  {t(
+                    view === "logistics"
+                      ? "Logistics review"
+                      : "Payment dashboard",
+                  )}
                 </h2>
                 <span className="subtle">
-                  Signed in as {session!.user!.email}
+                  {t("Signed in as ")}
+                  {session!.user!.email}
                 </span>
               </div>
               <form action={logout}>
-                <button className="button secondary">Sign out</button>
+                <button className="button secondary">{t("Sign out")}</button>
               </form>
             </div>
             <nav className="portal-tabs">
@@ -78,13 +91,13 @@ export default async function Organizers({
                 href="/organizers"
                 aria-current={view !== "logistics" ? "page" : undefined}
               >
-                Payment dashboard
+                {t("Payment dashboard")}
               </Link>
               <Link
                 href="/organizers?view=logistics"
                 aria-current={view === "logistics" ? "page" : undefined}
               >
-                Logistics review
+                {t("Logistics review")}
               </Link>
             </nav>
             {view === "logistics" ? <LogisticsReview /> : <Dashboard />}
@@ -95,11 +108,13 @@ export default async function Organizers({
   );
 }
 async function Dashboard() {
+  const t = await getTranslator();
   if (!sheetsConfigured())
     return (
       <div className="alert">
-        Connect the payment spreadsheet to see the dashboard. The connection
-        setup is documented in the repository README.
+        {t(
+          "Connect the payment spreadsheet to see the dashboard. The connection setup is documented in the repository README.",
+        )}
       </div>
     );
   let log: Awaited<ReturnType<typeof getPaymentLog>>;
@@ -108,9 +123,9 @@ async function Dashboard() {
   } catch {
     return (
       <div className="alert" role="alert">
-        The payment log could not be loaded. Refresh to try again, or check the
-        Google Sheets connection and template fields. No payment totals are
-        shown because the data is unavailable.
+        {t(
+          "The payment log could not be loaded. Refresh to try again, or check the Google Sheets connection and template fields. No payment totals are shown because the data is unavailable.",
+        )}
       </div>
     );
   }
@@ -119,11 +134,11 @@ async function Dashboard() {
     <>
       {!log.ready && (
         <div className="alert">
-          <h3>Enable payment tracking</h3>
+          <h3>{t("Enable payment tracking")}</h3>
           <p>
-            Prepare the spreadsheet’s audit columns to add requests and record
-            completion or verification. Original template fields remain
-            unchanged.
+            {t(
+              "Prepare the spreadsheet’s audit columns to add requests and record completion or verification. Original template fields remain unchanged.",
+            )}
           </p>
           <InitializeButton />
         </div>
@@ -136,26 +151,24 @@ async function Dashboard() {
         loadedAt={loadedAt.toISOString()}
       />
       <details className="dashboard-template">
-        <summary>About this payment log</summary>
+        <summary>{t("About this payment log")}</summary>
         <p>
-          Based on Paymet_Log_Template.xlsx, Payment Request columns A–K. The
-          original fields remain intact, with tracking metadata in R:Y. Template
-          examples are excluded. Original sheet summary formulas may use fixed
-          ranges; the dashboard totals include all real requests. Recording a
-          payment does not transfer money.
+          {t(
+            "Based on Paymet_Log_Template.xlsx, Payment Request columns A–K. The original fields remain intact, with tracking metadata in R:Y. Template examples are excluded. Original sheet summary formulas may use fixed ranges; the dashboard totals include all real requests. Recording a payment does not transfer money.",
+          )}
         </p>
       </details>
     </>
   );
 }
-function LogisticsReview() {
+async function LogisticsReview() {
+  const t = await getTranslator();
   return (
     <>
       <p>
-        Review items from Korea_Trek_Logistics.xlsx and the info-session deck.
-        The participant hub presents the January 3–11, 2027 journey. Keep the
-        operational records below aligned with the instructions shared directly
-        with participants.
+        {t(
+          "Review items from Korea_Trek_Logistics.xlsx and the info-session deck. The participant hub presents the January 3–11, 2027 journey. Keep the operational records below aligned with the instructions shared directly with participants.",
+        )}
       </p>
       <div className="ops-list">
         {[
@@ -193,8 +206,8 @@ function LogisticsReview() {
           ],
         ].map(([title, body]) => (
           <article key={title}>
-            <h3>{title}</h3>
-            <p>{body}</p>
+            <h3>{t(title)}</h3>
+            <p>{t(body)}</p>
           </article>
         ))}
       </div>

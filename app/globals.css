@@ -3223,3 +3223,91 @@ section[tabindex="-1"]:focus {
 .dial-neutral .dial-location > span {
   color: #171717;
 }
+
+/* Language controls remain available in the header on every route. */
+.language-selector {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  flex-shrink: 0;
+  color: var(--trek-navy);
+  order: 3;
+}
+.language-selector select {
+  min-height: 44px;
+  max-width: 135px;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--paper);
+  color: inherit;
+  font-size: 13px;
+}
+.site-header {
+  gap: 16px;
+}
+.site-header .brand {
+  direction: ltr;
+  flex-shrink: 0;
+}
+.site-header .site-navigation {
+  gap: 18px;
+}
+.mobile-menu-toggle {
+  order: 4;
+}
+html[dir="rtl"] .dial-toggle {
+  text-align: right;
+}
+html[dir="rtl"] .dial-stops a {
+  border-left: 0;
+  border-right: 3px solid transparent;
+}
+html[dir="rtl"] .dial-stops a[aria-current] {
+  border-right-color: var(--dial-accent);
+}
+.leaflet-container,
+.amount-cell,
+input[type="email"],
+input[type="date"],
+input[inputmode="decimal"] {
+  direction: ltr;
+}
+@media (min-width: 1101px) {
+  html:not([lang="en"]) .site-header {
+    padding-inline: 24px;
+  }
+  html:not([lang="en"]) .site-header .site-navigation {
+    gap: 12px;
+  }
+  .site-header .site-navigation a {
+    text-align: center;
+  }
+}
+@media (max-width: 700px) {
+  .site-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    height: auto;
+    min-height: 116px;
+    padding-block: 8px;
+    gap: 4px 12px;
+  }
+  .site-header .brand {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .mobile-menu-toggle {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .language-selector {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-self: end;
+  }
+  .site-header .site-navigation {
+    max-height: calc(100dvh - 130px);
+  }
+}

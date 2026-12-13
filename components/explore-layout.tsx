@@ -1,3 +1,5 @@
+"use client";
+import { useT } from "@/components/language-provider";
 import { GuideReading } from "./guide-reading";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
@@ -14,6 +16,7 @@ export function ExploreLayout({
   children: React.ReactNode;
   bottomSection?: React.ReactNode;
 }) {
+  const t = useT();
   const info = exploreSections.find((s) => s.slug === section)!;
   return (
     <>
@@ -21,28 +24,30 @@ export function ExploreLayout({
       <main className={`guide-page theme-${section}`}>
         <section className="guide-hero">
           <Link className="guide-back" href="/">
-            <ArrowLeft size={15} /> Trek home
+            <ArrowLeft size={15} />
+            {t(" Trek home")}
           </Link>
           <div className="guide-hero-content">
             <div>
               <span className="eyebrow">
-                JANUARY 3–11, 2027 · {info.teaser.toUpperCase()}
+                {t("JANUARY 3–11, 2027 · ")}
+                {t(info.teaser.toUpperCase())}
               </span>
-              <h1>{info.title}</h1>
-              <p>{info.description}</p>
+              <h1>{t(info.title)}</h1>
+              <p>{t(info.description)}</p>
             </div>
             <span className="guide-korean" lang="ko">
-              {info.korean}
+              {t(info.korean)}
             </span>
           </div>
-          <nav className="guide-subnav" aria-label="Explore the trek">
+          <nav className="guide-subnav" aria-label={t("Explore the trek")}>
             {exploreSections.map((s) => (
               <Link
                 key={s.slug}
                 href={s.href}
                 aria-current={section === s.slug ? "page" : undefined}
               >
-                {s.short}
+                {t(s.short)}
               </Link>
             ))}
           </nav>

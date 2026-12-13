@@ -1,4 +1,6 @@
 "use client";
+import { LanguageSelector } from "./language-selector";
+import { useT } from "@/components/language-provider";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
@@ -6,6 +8,7 @@ import { useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { exploreSections } from "@/content/explore";
 export function SiteHeader() {
+  const t = useT();
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
   const toggle = useRef<HTMLButtonElement>(null);
@@ -18,7 +21,7 @@ export function SiteHeader() {
         <Image
           className="brand-logo"
           src="/images/brand/korea-trek-gat-v2.png"
-          alt=""
+          alt={t("")}
           width={72}
           height={72}
           sizes="(max-width: 700px) 54px, 72px"
@@ -27,9 +30,11 @@ export function SiteHeader() {
         <span>
           HKS <b>KOREA TREK</b>
           <small>
-            {pathname.startsWith("/organizers")
-              ? "ORGANIZER PORTAL"
-              : "HARVARD KENNEDY SCHOOL"}
+            {t(
+              pathname.startsWith("/organizers")
+                ? "ORGANIZER PORTAL"
+                : "HARVARD KENNEDY SCHOOL",
+            )}
           </small>
         </span>
       </Link>
@@ -38,15 +43,15 @@ export function SiteHeader() {
         className="mobile-menu-toggle"
         aria-expanded={open}
         aria-controls="site-navigation"
-        aria-label={open ? "Close navigation menu" : "Open navigation menu"}
+        aria-label={t(open ? "Close navigation menu" : "Open navigation menu")}
         onClick={() => setOpen((v) => !v)}
       >
         {open ? <X size={21} /> : <Menu size={21} />}
-        <span>{open ? "Close" : "Menu"}</span>
+        <span>{t(open ? "Close" : "Menu")}</span>
       </button>
       <nav
         id="site-navigation"
-        aria-label="Main navigation"
+        aria-label={t("Main navigation")}
         className={`site-navigation ${open ? "is-open" : ""}`}
         onKeyDown={(e) => {
           if (e.key === "Escape") {
@@ -56,7 +61,7 @@ export function SiteHeader() {
         }}
       >
         <Link href="/" className="mobile-nav-home" onClick={close}>
-          Trek home
+          {t("Trek home")}
         </Link>
         {exploreSections.map((section) => (
           <Link
@@ -65,16 +70,17 @@ export function SiteHeader() {
             aria-current={pathname === section.href ? "page" : undefined}
             onClick={close}
           >
-            {section.short}
+            {t(section.short)}
           </Link>
         ))}
         <Link href="/#itinerary" onClick={close}>
-          Itinerary
+          {t("Itinerary")}
         </Link>
         <Link href="/#map" onClick={close}>
-          Map
+          {t("Map")}
         </Link>
       </nav>
+      <LanguageSelector />
     </header>
   );
 }

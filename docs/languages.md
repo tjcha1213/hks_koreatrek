@@ -1,0 +1,13 @@
+# Site languages
+
+The shared header offers English, German, Spanish, Russian, Hebrew (Israel), Simplified Chinese, French, Japanese, Portuguese, and Korean. A validated `trek-language` cookie remembers the selection for one year. Changing language reloads the same path/query/anchor so server-rendered organizer screens and client components agree. Hebrew sets `dir="rtl"`; maps, currency cells, and date fields retain left-to-right presentation.
+
+Translations cover the participant pages, people and institution descriptions, destinations, activities, food, itinerary, FAQs, navigation dial, map controls/popups, organizer sign-in, dashboard labels, and payment form labels. Source names, decorative Korean lettering, user-entered payment records, currency amounts, account identifiers, and exported sheet data remain intact. The basemap provider's street-label layer remains English as requested earlier.
+
+Translation catalogs in `content/locales` were machine translated from static source copy using Google Translate during development. They are bundled with the application: visitors do not make translation-service requests, and no live payment records, credentials, or participant data are sent to a translation service. These are automatic translations, not professionally reviewed translations.
+
+`lib/i18n.ts` handles exact labels and numbered interpolation placeholders, preserving surrounding whitespace and falling back to English for new untranslated content. `lib/i18n-server.ts` shares the selected locale and catalog across server rendering; `LanguageProvider` supplies the same catalog to React components. Inputs, action values, URLs, IDs, financial calculations, and access controls are not localized.
+
+To add source copy, wrap display strings with `t(...)`, run `node scripts/extract-translations.cjs`, then `node scripts/generate-translations.mjs`. The generator uses a public Google translation endpoint only at development time; it is not a production dependency and may need replacement if the provider changes it. Review translations in their JSON files and run `npm test` and `npm run build`. Do not feed private data into the translation scripts.
+
+Validation: all ten languages rendered successful responses for home, People, Places, Things to do, Food, and organizer sign-in; language attributes, Hebrew direction, translated page headings, and the shared dropdown were verified. Translation tests check full source-catalog coverage, placeholder preservation, invalid locale handling, and unchanged numeric/account-like values. Browser visual verification was unavailable in this session.

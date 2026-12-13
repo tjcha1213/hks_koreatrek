@@ -1,7 +1,9 @@
 "use client";
+import { useT } from "@/components/language-provider";
 import { useEffect, useTransition } from "react";
 import { useRouter } from "next/navigation";
 export function RefreshLog() {
+  const t = useT();
   const router = useRouter();
   const [pending, startTransition] = useTransition();
   useEffect(() => {
@@ -17,7 +19,7 @@ export function RefreshLog() {
       disabled={pending}
       onClick={() => startTransition(() => router.refresh())}
     >
-      {pending ? "Refreshing…" : "Refresh logs"}
+      {t(pending ? "Refreshing…" : "Refresh logs")}
     </button>
   );
 }

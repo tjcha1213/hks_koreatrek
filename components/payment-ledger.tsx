@@ -1,4 +1,5 @@
 "use client";
+import { useT } from "@/components/language-provider";
 import { Fragment, useState } from "react";
 import { ChevronDown, ChevronUp, FileText, Plus } from "lucide-react";
 import { CompleteButton, VerifyButton } from "./payment-form";
@@ -25,24 +26,26 @@ export function PaymentLedger({
   onNewRequest: () => void;
   onClearFilters: () => void;
 }) {
+  const t = useT();
   const [expanded, setExpanded] = useState<string | null>(null);
   return (
     <div className="dashboard-table-wrap">
       <table className="dashboard-table">
         <caption className="sr-only">
-          Payment requests with recipient, amounts, deadlines, and verification
-          status
+          {t(
+            "Payment requests with recipient, amounts, deadlines, and verification status",
+          )}
         </caption>
         <thead>
           <tr>
-            <th>Payment / purpose</th>
-            <th>Recipient</th>
-            <th>Requested by</th>
-            <th>Amount</th>
-            <th>Due date</th>
-            <th>Status</th>
+            <th>{t("Payment / purpose")}</th>
+            <th>{t("Recipient")}</th>
+            <th>{t("Requested by")}</th>
+            <th>{t("Amount")}</th>
+            <th>{t("Due date")}</th>
+            <th>{t("Status")}</th>
             <th>
-              <span className="sr-only">Details</span>
+              <span className="sr-only">{t("Details")}</span>
             </th>
           </tr>
         </thead>
@@ -53,13 +56,13 @@ export function PaymentLedger({
             return (
               <Fragment key={key}>
                 <tr className={open ? "expanded-row" : ""}>
-                  <td data-label="Payment">
+                  <td data-label={t("Payment")}>
                     <strong>{p.purpose}</strong>
                     <small>{p.accountType}</small>
                   </td>
-                  <td data-label="Recipient">{p.recipient}</td>
-                  <td data-label="Requester">{p.requester}</td>
-                  <td data-label="Amount" className="amount-cell">
+                  <td data-label={t("Recipient")}>{p.recipient}</td>
+                  <td data-label={t("Requester")}>{p.requester}</td>
+                  <td data-label={t("Amount")} className="amount-cell">
                     {p.amountUSD !== null && (
                       <span>{formatMoney(p.amountUSD, "USD")}</span>
                     )}
@@ -67,21 +70,23 @@ export function PaymentLedger({
                       <span>{formatMoney(p.amountKRW, "KRW")}</span>
                     )}
                   </td>
-                  <td data-label="Due date">
+                  <td data-label={t("Due date")}>
                     <span className={isOverdue(p, today) ? "overdue" : ""}>
-                      {p.dueDate || "Not set"}
+                      {p.dueDate || t("Not set")}
                     </span>
                     {isOverdue(p, today) && (
-                      <small className="overdue">Overdue</small>
+                      <small className="overdue">{t("Overdue")}</small>
                     )}
                   </td>
-                  <td data-label="Status">
+                  <td data-label={t("Status")}>
                     <span className={`status ${p.status.toLowerCase()}`}>
-                      {p.status === "Requested"
-                        ? "Awaiting payment"
-                        : p.status === "Completed"
-                          ? "Needs verification"
-                          : "Verified"}
+                      {t(
+                        p.status === "Requested"
+                          ? "Awaiting payment"
+                          : p.status === "Completed"
+                            ? "Needs verification"
+                            : "Verified",
+                      )}
                     </span>
                   </td>
                   <td>
@@ -89,10 +94,11 @@ export function PaymentLedger({
                       className="table-detail-button"
                       aria-expanded={open}
                       aria-controls={`request-${key}`}
-                      aria-label={`${open ? "Hide" : "View"} details for ${p.purpose}`}
+                      aria-label={`${t(open ? "Hide" : "View")} ${t("Details")}: ${p.purpose}`}
                       onClick={() => setExpanded(open ? null : key)}
                     >
-                      {open ? "Close" : "View"}{" "}
+                      {t(open ? "Close" : "View")}
+                      {t(" ")}
                       {open ? (
                         <ChevronUp size={14} />
                       ) : (
@@ -106,53 +112,60 @@ export function PaymentLedger({
                     <td colSpan={7}>
                       <div className="payment-detail-grid">
                         <div>
-                          <h4>Payment instructions</h4>
+                          <h4>{t("Payment instructions")}</h4>
                           <dl>
-                            <dt>Bank / payment type</dt>
+                            <dt>{t("Bank / payment type")}</dt>
                             <dd>{p.accountType}</dd>
-                            <dt>Account / payment ID</dt>
+                            <dt>{t("Account / payment ID")}</dt>
                             <dd>{p.accountNumber}</dd>
-                            <dt>Depositor name</dt>
-                            <dd>{p.depositorName || "Not requested"}</dd>
-                            <dt>Notes</dt>
-                            <dd>{p.notes || "None"}</dd>
-                            <dt>Receipt / reference</dt>
-                            <dd>{p.reference || "Not provided"}</dd>
+                            <dt>{t("Depositor name")}</dt>
+                            <dd>{p.depositorName || t("Not requested")}</dd>
+                            <dt>{t("Notes")}</dt>
+                            <dd>{p.notes || t("None")}</dd>
+                            <dt>{t("Receipt / reference")}</dt>
+                            <dd>{p.reference || t("Not provided")}</dd>
                           </dl>
                         </div>
                         <div>
-                          <h4>Record history</h4>
+                          <h4>{t("Record history")}</h4>
                           <dl>
-                            <dt>Recorded by</dt>
-                            <dd>{p.recordedBy || "Imported sheet record"}</dd>
-                            <dt>Created</dt>
-                            <dd>{p.createdAt || "Not recorded"}</dd>
-                            <dt>Completed</dt>
+                            <dt>{t("Recorded by")}</dt>
                             <dd>
-                              {p.completedOn || "Not recorded"}
+                              {p.recordedBy || t("Imported sheet record")}
+                            </dd>
+                            <dt>{t("Created")}</dt>
+                            <dd>{p.createdAt || t("Not recorded")}</dd>
+                            <dt>{t("Completed")}</dt>
+                            <dd>
+                              {p.completedOn || t("Not recorded")}
                               {p.completedBy && ` · ${p.completedBy}`}
                             </dd>
-                            <dt>Verified</dt>
+                            <dt>{t("Verified")}</dt>
                             <dd>
                               {p.verifiedAt
                                 ? `${p.verifiedAt} · ${p.verifiedBy}`
-                                : "Not yet verified"}
+                                : t("Not yet verified")}
                             </dd>
                           </dl>
                         </div>
                         <div className="payment-next-action">
-                          <h4>Next step</h4>
+                          <h4>{t("Next step")}</h4>
                           {!ready ? (
                             <p>
-                              Enable template tracking to update this request.
+                              {t(
+                                "Enable template tracking to update this request.",
+                              )}
                             </p>
                           ) : p.status === "Verified" ? (
-                            <p className="success">This payment is verified.</p>
+                            <p className="success">
+                              {t("This payment is verified.")}
+                            </p>
                           ) : p.status === "Requested" || !p.completedOn ? (
                             <>
                               <p>
-                                After paying the recipient, record the date and
-                                transfer reference.
+                                {t(
+                                  "After paying the recipient, record the date and transfer reference.",
+                                )}
                               </p>
                               <CompleteButton
                                 id={p.id}
@@ -162,8 +175,9 @@ export function PaymentLedger({
                           ) : (
                             <>
                               <p>
-                                Check the transfer evidence, then verify this
-                                payment.
+                                {t(
+                                  "Check the transfer evidence, then verify this payment.",
+                                )}
                               </p>
                               <VerifyButton id={p.id} />
                             </>
@@ -184,22 +198,27 @@ export function PaymentLedger({
             <FileText size={27} />
           </span>
           <h3>
-            {totalCount
-              ? "No requests match these filters."
-              : "Your payment log is ready."}
+            {t(
+              totalCount
+                ? "No requests match these filters."
+                : "Your payment log is ready.",
+            )}
           </h3>
           <p>
-            {totalCount
-              ? "Clear the filters to see the full log."
-              : "New requests will appear here and in your Google Sheet. The template’s example rows are not real payments."}
+            {t(
+              totalCount
+                ? "Clear the filters to see the full log."
+                : "New requests will appear here and in your Google Sheet. The template’s example rows are not real payments.",
+            )}
           </p>
           {totalCount ? (
             <button className="button secondary" onClick={onClearFilters}>
-              Clear filters
+              {t("Clear filters")}
             </button>
           ) : (
             <button className="button" onClick={onNewRequest} disabled={!ready}>
-              <Plus size={16} /> Add first request
+              <Plus size={16} />
+              {t(" Add first request")}
             </button>
           )}
         </div>

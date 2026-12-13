@@ -1,4 +1,5 @@
 "use client";
+import { useT } from "@/components/language-provider";
 import L from "leaflet";
 import { maplibreGL } from "@maplibre/maplibre-gl-leaflet";
 import { setWorkerUrl } from "maplibre-gl";
@@ -7,7 +8,6 @@ import {
   MAP_ATTRIBUTION,
   englishMapStyle,
 } from "@/lib/english-map";
-
 setWorkerUrl(
   new URL(
     "maplibre-gl/dist/maplibre-gl-worker.mjs",
@@ -45,6 +45,7 @@ export default function TrekMapCanvas({
   onRouteSelect: (index: number) => void;
   onOverview: () => void;
 }) {
+  const t = useT();
   const container = useRef<HTMLDivElement>(null);
   const map = useRef<L.Map | null>(null);
   const markers = useRef(new Map<string, L.Marker>());
@@ -76,8 +77,8 @@ export default function TrekMapCanvas({
     const zoomButtons = instance.zoomControl.getContainer();
     const home = L.DomUtil.create("button", "leaflet-control-zoom-home");
     home.type = "button";
-    home.title = "Reset map to overview";
-    home.setAttribute("aria-label", "Reset map to overview");
+    home.title = t("Reset map to overview");
+    home.setAttribute("aria-label", t("Reset map to overview"));
     home.innerHTML =
       '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-8H9v8H4a1 1 0 0 1-1-1z"/></svg>';
     zoomButtons?.insertBefore(
@@ -102,7 +103,6 @@ export default function TrekMapCanvas({
         });
       else instance.setView([36.5, 127.8], 7, { animate: false });
     });
-
     const abort = new AbortController();
     let vectorLayer: L.MaplibreGL | null = null;
     let fallbackAdded = false;
@@ -179,22 +179,22 @@ export default function TrekMapCanvas({
       });
       const marker = L.marker(p.coordinates, {
         icon,
-        title: p.name,
-        alt: p.name,
+        title: t(p.name),
+        alt: t(p.name),
         keyboard: true,
         autoPanOnFocus: false,
       }).addTo(instance);
       const popup = document.createElement("div");
       popup.className = "map-popup";
       const title = document.createElement("strong");
-      title.textContent = p.name;
+      title.textContent = t(p.name);
       const meta = document.createElement("small");
-      meta.textContent = `${p.city} · ${locationDates(p)}`;
+      meta.textContent = `${t(p.city)} · ${t(locationDates(p))}`;
       const link = document.createElement("a");
       link.href = mapsLink(p);
       link.target = "_blank";
       link.rel = "noreferrer";
-      link.textContent = "Open in Google Maps ↗";
+      link.textContent = t("Open in Google Maps ↗");
       // Keep the popup compact, with full descriptions in the detail panel.
       popup.append(title, meta, link);
       marker.bindPopup(popup, {
@@ -265,13 +265,13 @@ export default function TrekMapCanvas({
       });
       const marker = L.marker(point.coordinates, {
         icon,
-        title: `${index + 1}. ${point.name}`,
-        alt: point.name,
+        title: `${index + 1}. ${t(point.name)}`,
+        alt: t(point.name),
         zIndexOffset: 1500,
         autoPanOnFocus: false,
       }).addTo(layer);
       const label = document.createElement("span");
-      label.textContent = point.name;
+      label.textContent = t(point.name);
       marker.bindTooltip(label, {
         direction: "top",
         offset: [0, -16],
@@ -324,12 +324,13 @@ export default function TrekMapCanvas({
         ref={container}
         className="trek-map-canvas"
         role="region"
-        aria-label="Interactive map of Korea Trek destinations"
+        aria-label={t("Interactive map of Korea Trek destinations")}
       />
       {tileError && (
         <div className="map-error" role="status">
-          Map tiles could not load. The location list and Google Maps links are
-          still available.
+          {t(
+            "Map tiles could not load. The location list and Google Maps links are still available.",
+          )}
         </div>
       )}
     </div>

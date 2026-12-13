@@ -1,3 +1,5 @@
+"use client";
+import { useT } from "@/components/language-provider";
 import type { ExploreSlug } from "@/content/explore";
 const sources: Record<ExploreSlug, Array<[string, string]>> = {
   people: [
@@ -70,16 +72,19 @@ const sources: Record<ExploreSlug, Array<[string, string]>> = {
   ],
 };
 export function GuideReading({ section }: { section: ExploreSlug }) {
+  const t = useT();
   return (
     <details className="guide-reading">
       <summary>
-        Discover more · destination guides & profiles <span>+</span>
+        {t("Discover more · destination guides & profiles ")}
+        <span>{t("+")}</span>
       </summary>
       <ul>
         {sources[section].map(([name, href]) => (
           <li key={href}>
             <a href={href} target="_blank" rel="noreferrer">
-              {name} ↗
+              {t(name)}
+              {t(" ↗")}
             </a>
           </li>
         ))}

@@ -1,38 +1,38 @@
+"use client";
+import { useT } from "@/components/language-provider";
 import { CardPhoto } from "@/components/card-photo";
 import { locationPhotos } from "@/content/photo-mapping";
-import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight, MapPin } from "lucide-react";
 import { ExploreLayout } from "@/components/explore-layout";
 import { TrekMap } from "@/components/trek-map";
 import { locations, locationDates, mapsLink } from "@/content/locations";
-export const metadata: Metadata = {
-  title: "Places you will visit | HKS Korea Trek",
-};
 export default function PlacesPage() {
+  const t = useT();
   return (
     <ExploreLayout section="places">
       <div className="guide-notice">
-        Follow the journey from royal Seoul to the border landscapes of Paju,
-        then south to Busan’s waterfront and the historic temples of Gyeongju.
-        Open a map pin to explore each stop.
+        {t(
+          "Follow the journey from royal Seoul to the border landscapes of Paju, then south to Busan’s waterfront and the historic temples of Gyeongju. Open a map pin to explore each stop.",
+        )}
       </div>
       <TrekMap />
       <section id="destinations" className="section guide-section">
         <div className="section-heading">
           <div>
-            <span className="eyebrow">A CLOSER LOOK AT EACH STOP</span>
-            <h2>From Seoul to the southern coast.</h2>
+            <span className="eyebrow">{t("A CLOSER LOOK AT EACH STOP")}</span>
+            <h2>{t("From Seoul to the southern coast.")}</h2>
           </div>
           <Link className="guide-text-link" href="/#itinerary">
-            Full day-by-day itinerary <ArrowUpRight size={15} />
+            {t("Full day-by-day itinerary ")}
+            <ArrowUpRight size={15} />
           </Link>
         </div>
         {["Seoul area", "Paju", "Busan", "Gyeongju"].map((city) => (
           <section className="place-region" key={city}>
             <h3>
               <MapPin size={20} />
-              {city}
+              {t(city)}
             </h3>
             <div className="guide-card-grid">
               {locations
@@ -41,16 +41,16 @@ export default function PlacesPage() {
                   <article className="guide-card" key={p.id}>
                     <CardPhoto photo={locationPhotos[p.id]} />
                     <div className="guide-card-meta">
-                      <span>{p.category}</span>
-                      <span>{locationDates(p)}</span>
+                      <span>{t(p.category)}</span>
+                      <span>{t(locationDates(p))}</span>
                     </div>
-                    <h3>{p.name}</h3>
+                    <h3>{t(p.name)}</h3>
                     <p className="guide-affiliation" lang="ko">
-                      {p.korean}
+                      {t(p.korean)}
                     </p>
-                    <p>{p.description}</p>
+                    <p>{t(p.description)}</p>
                     {p.pinNote && (
-                      <p className="guide-location-note">{p.pinNote}</p>
+                      <p className="guide-location-note">{t(p.pinNote)}</p>
                     )}
                     <a
                       className="guide-text-link"
@@ -58,7 +58,8 @@ export default function PlacesPage() {
                       target="_blank"
                       rel="noreferrer"
                     >
-                      Open in Google Maps <ArrowUpRight size={15} />
+                      {t("Open in Google Maps ")}
+                      <ArrowUpRight size={15} />
                     </a>
                   </article>
                 ))}

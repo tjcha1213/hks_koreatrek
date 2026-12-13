@@ -1,4 +1,5 @@
 "use client";
+import { useT } from "@/components/language-provider";
 import dynamic from "next/dynamic";
 import {
   useCallback,
@@ -20,13 +21,17 @@ import {
 } from "@/content/locations";
 const MapCanvas = dynamic(() => import("./trek-map-canvas"), {
   ssr: false,
-  loading: () => (
-    <div className="map-loading" role="status">
-      Loading interactive map…
-    </div>
-  ),
+  loading: function MapLoading() {
+    const t = useT();
+    return (
+      <div className="map-loading" role="status">
+        {t("Loading interactive map…")}
+      </div>
+    );
+  },
 });
 export function TrekMap() {
+  const t = useT();
   const [day, setDay] = useState("All");
   const [reducedMotion, setReducedMotion] = useState(false);
   useEffect(() => {
@@ -136,40 +141,46 @@ export function TrekMap() {
     <section id="map" className="section map-section">
       <div className="section-heading">
         <div>
-          <span className="eyebrow">EXPLORE THE PLACES</span>
-          <h2>See where we’re going.</h2>
+          <span className="eyebrow">{t("EXPLORE THE PLACES")}</span>
+          <h2>{t("See where we’re going.")}</h2>
         </div>
         <p>
-          Choose a stop to zoom in, explore the area, and open it in Google
-          Maps.
+          {t(
+            "Choose a stop to zoom in, explore the area, and open it in Google Maps.",
+          )}
         </p>
       </div>
       <div className="route-controls">
         <div>
-          <span className="eyebrow">EXPLORE KOREA · DAILY ROUTES</span>
+          <span className="eyebrow">{t("EXPLORE KOREA · DAILY ROUTES")}</span>
           <h3>
-            {route
-              ? `Jan ${Number(route.date.slice(-2))} · ${route.title}`
-              : "Follow the trek, one day at a time"}
+            {t(
+              route
+                ? `Jan ${Number(route.date.slice(-2))} · ${route.title}`
+                : "Follow the trek, one day at a time",
+            )}
           </h3>
         </div>
         <div className="route-actions">
           <button disabled={reducedMotion || playing} onClick={playWholeTrek}>
-            <Play size={16} /> Play whole trek
+            <Play size={16} />
+            {t(" Play whole trek")}
           </button>
           <button onClick={reset}>
-            <Maximize2 size={16} /> Back to all locations
+            <Maximize2 size={16} />
+            {t(" Back to all locations")}
           </button>
           <label className="map-day-filter">
-            Day
+            {t("Day")}
             <select
               value={day}
               onChange={(event) => chooseDay(event.target.value)}
             >
-              <option value="All">All days</option>
+              <option value="All">{t("All days")}</option>
               {dailyRoutes.map((dayRoute) => (
                 <option key={dayRoute.date} value={dayRoute.date}>
-                  Jan {Number(dayRoute.date.slice(-2))}
+                  {t("Jan ")}
+                  {t(Number(dayRoute.date.slice(-2)))}
                 </option>
               ))}
             </select>
@@ -178,25 +189,30 @@ export function TrekMap() {
         {route && (
           <>
             <p className="route-status" aria-live="polite">
-              {route.points.length === 1
-                ? "One mapped stop"
-                : `Stop ${(frame?.index ?? 0) + 1} of ${route.points.length}`}{" "}
-              · {route.points[frame?.index ?? 0].name}
-              {playing ? " · Playing whole trek" : ""}
+              {t(
+                route.points.length === 1
+                  ? "One mapped stop"
+                  : `Stop ${(frame?.index ?? 0) + 1} of ${route.points.length}`,
+              )}
+              {t(" ")}
+              {t("· ")}
+              {t(route.points[frame?.index ?? 0].name)}
+              {t(playing ? " · Playing whole trek" : "")}
             </p>
-            <p className="route-note">{route.note}</p>
+            <p className="route-note">{t(route.note)}</p>
           </>
         )}
         {reducedMotion && (
           <p className="route-note">
-            Animation is off for your reduced-motion preference. Select a map
-            marker or a location in the list to explore.
+            {t(
+              "Animation is off for your reduced-motion preference. Select a map marker or a location in the list to explore.",
+            )}
           </p>
         )}
         <p className="route-disclaimer">
-          Lines illustrate the order of visits and intercity travel, not driving
-          directions. Numbered points show mapped stops; city and area
-          references are labeled.
+          {t(
+            "Lines illustrate the order of visits and intercity travel, not driving directions. Numbered points show mapped stops; city and area references are labeled.",
+          )}
         </p>
       </div>
       <div className="map-explorer">
@@ -204,8 +220,10 @@ export function TrekMap() {
           <div className="map-list-heading">
             <MapPin size={16} />
             <span aria-live="polite">
-              {visible.length} trek{" "}
-              {visible.length === 1 ? "location" : "locations"}
+              {t(visible.length)}
+              {t(" trek")}
+              {t(" ")}
+              {t(visible.length === 1 ? "location" : "locations")}
             </span>
           </div>
           {visible.length ? (
@@ -223,10 +241,12 @@ export function TrekMap() {
                     className={`city-dot city-${p.city.split(" ")[0].toLowerCase()}`}
                   />
                   <span>
-                    <strong>{p.name}</strong>
-                    <small>{locationDates(p)}</small>
+                    <strong>{t(p.name)}</strong>
+                    <small>{t(locationDates(p))}</small>
                     <span className="map-category">
-                      {p.city} / {p.category}
+                      {t(p.city)}
+                      {t(" / ")}
+                      {t(p.category)}
                     </span>
                   </span>
                 </button>
@@ -234,7 +254,7 @@ export function TrekMap() {
                   href={mapsLink(p)}
                   target="_blank"
                   rel="noreferrer"
-                  aria-label={`Open ${p.name} in Google Maps`}
+                  aria-label={t(`Open ${p.name} in Google Maps`)}
                 >
                   <ArrowUpRight size={16} />
                 </a>
@@ -243,8 +263,9 @@ export function TrekMap() {
           ) : (
             <div className="map-no-results">
               <p>
-                No public destinations are mapped for this day. See the
-                itinerary for the day’s details.
+                {t(
+                  "No public destinations are mapped for this day. See the itinerary for the day’s details.",
+                )}
               </p>
             </div>
           )}
@@ -272,34 +293,40 @@ export function TrekMap() {
       >
         {selected ? (
           <>
-            <strong>{selected.name}</strong>
+            <strong>{t(selected.name)}</strong>
             <p>
-              {selected.description} {selected.pinNote}
+              {t(selected.description)} {t(selected.pinNote)}
             </p>
             <a href={mapsLink(selected)} target="_blank" rel="noreferrer">
-              Open this location in Google Maps <ArrowUpRight size={14} />
+              {t("Open this location in Google Maps ")}
+              <ArrowUpRight size={14} />
             </a>
           </>
         ) : (
           <p>
-            Drag the map or use + / − to zoom. Select a marker or a location in
-            the list for details.
+            {t(
+              "Drag the map or use + / − to zoom. Select a marker or a location in the list for details.",
+            )}
           </p>
         )}
       </div>
       <p className="map-disclaimer">
-        Pins identify public destinations. Follow the team’s meeting
-        instructions for group departures and visits; accommodation details are
-        shared directly with participants.
+        {t(
+          "Pins identify public destinations. Follow the team’s meeting instructions for group departures and visits; accommodation details are shared directly with participants.",
+        )}
       </p>
       <details className="map-sources">
-        <summary>Location sources</summary>
-        <p>Explore the destination guides and place records behind this map.</p>
+        <summary>{t("Location sources")}</summary>
+        <p>
+          {t(
+            "Explore the destination guides and place records behind this map.",
+          )}
+        </p>
         <ul>
           {locations.map((p) => (
             <li key={p.id}>
               <a href={p.source} target="_blank" rel="noreferrer">
-                {p.name}
+                {t(p.name)}
               </a>
             </li>
           ))}
@@ -314,7 +341,7 @@ export function TrekMap() {
             .map((p) => (
               <li key={p.id}>
                 <a href={p.source} target="_blank" rel="noreferrer">
-                  {p.name}
+                  {t(p.name)}
                 </a>
               </li>
             ))}

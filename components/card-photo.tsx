@@ -1,3 +1,5 @@
+"use client";
+import { useT } from "@/components/language-provider";
 import Image from "next/image";
 import photos from "@/content/photos.json";
 import { portraitStyle } from "@/content/photo-framing";
@@ -9,13 +11,14 @@ export function CardPhoto({
   photo: PhotoKey;
   portrait?: boolean;
 }) {
+  const t = useT();
   const image = photos[photo];
   return (
     <figure className={`card-photo ${portrait ? "card-photo-portrait" : ""}`}>
       <div className="card-photo-frame">
         <Image
           src={image.src}
-          alt={image.alt}
+          alt={t(image.alt)}
           fill
           quality={90}
           sizes={

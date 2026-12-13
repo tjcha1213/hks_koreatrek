@@ -1,3 +1,5 @@
+"use client";
+import { useT } from "@/components/language-provider";
 import Image from "next/image";
 import { CardPhoto } from "@/components/card-photo";
 import { cityPhotos } from "@/content/photo-mapping";
@@ -16,6 +18,7 @@ import {
 } from "lucide-react";
 import { trek, cities, itinerary, faqs } from "@/content/trek";
 export default function Home() {
+  const t = useT();
   return (
     <>
       <SiteHeader />
@@ -23,27 +26,32 @@ export default function Home() {
         <section className="hero">
           <div className="hero-copy">
             <span className="eyebrow">
-              <span className="dot" /> KOREA TREK 2027
+              <span className="dot" />
+              {t(" KOREA TREK 2027")}
             </span>
             <h1>
-              A new perspective.
-              <br />A shared journey.
+              {t("A new perspective.")}
               <br />
-              <em>안녕하세요, Korea.</em>
+              {t("A shared journey.")}
+              <br />
+              <em>{t("안녕하세요, Korea.")}</em>
             </h1>
             <p>
-              Nine days across Seoul, Paju, Busan, and Gyeongju. Explore Korea’s
-              politics, economy, nature, and culture with the HKS community.
+              {t(
+                "Nine days across Seoul, Paju, Busan, and Gyeongju. Explore Korea’s politics, economy, nature, and culture with the HKS community.",
+              )}
             </p>
             <a className="button" href="#itinerary">
-              Explore the itinerary <ArrowRight size={17} />
+              {t("Explore the itinerary ")}
+              <ArrowRight size={17} />
             </a>
             <div className="hero-meta">
               <span>
-                <MapPin size={15} /> Four Korean cities
+                <MapPin size={15} />
+                {t(" Four Korean cities")}
               </span>
               <span>
-                <CalendarDays size={15} /> {trek.dates}
+                <CalendarDays size={15} /> {t(trek.dates)}
               </span>
             </div>
           </div>
@@ -51,7 +59,9 @@ export default function Home() {
             <div className="hero-logo-frame">
               <Image
                 src="/images/brand/korea-trek-mountains-v5.png"
-                alt="Green Korean mountains above blue waves, with a yellow full moon on the left and a red sun on the right"
+                alt={t(
+                  "Green Korean mountains above blue waves, with a yellow full moon on the left and a red sun on the right",
+                )}
                 fill
                 sizes="(max-width: 600px) 80vw, 440px"
                 quality={90}
@@ -59,44 +69,50 @@ export default function Home() {
                 className="hero-logo"
               />
             </div>
-            <span className="art-korean">대한민국</span>
+            <span className="art-korean">{t("대한민국")}</span>
             <div className="art-caption">
-              <span>SEOUL · PAJU · BUSAN · GYEONGJU</span>
-              <b>One trek. Four Korean cities.</b>
+              <span>{t("SEOUL · PAJU · BUSAN · GYEONGJU")}</span>
+              <b>{t("One trek. Four Korean cities.")}</b>
             </div>
-            <span className="art-number">JANUARY 2027</span>
+            <span className="art-number">{t("JANUARY 2027")}</span>
           </div>
         </section>
         <div className="notice">
-          <span className="notice-label">YOUR KOREA JOURNEY</span>
+          <span className="notice-label">{t("YOUR KOREA JOURNEY")}</span>
           <p>
-            January 3–11, 2027. Keep the itinerary close, explore each
-            destination, and use the navigation dial to find your next stop.
+            {t(
+              "January 3–11, 2027. Keep the itinerary close, explore each destination, and use the navigation dial to find your next stop.",
+            )}
           </p>
           <a href="#contacts">
-            Contact the team <ArrowRight size={15} />
+            {t("Contact the team ")}
+            <ArrowRight size={15} />
           </a>
         </div>
         <ExploreLinks />
         <section id="experience" className="section">
           <div className="section-heading">
             <div>
-              <span className="eyebrow">ONE TREK, FOUR CITIES</span>
-              <h2>A closer look at Korea.</h2>
+              <span className="eyebrow">{t("ONE TREK, FOUR CITIES")}</span>
+              <h2>{t("A closer look at Korea.")}</h2>
             </div>
             <p>
-              Policy conversations, industry visits, historic places, and time
-              together.
+              {t(
+                "Policy conversations, industry visits, historic places, and time together.",
+              )}
             </p>
           </div>
           <div className="city-grid">
             {cities.map((city, i) => (
               <article className="card" key={city.name}>
                 <CardPhoto photo={cityPhotos[city.name]} />
-                <span className="city-korean">{city.korean}</span>
-                <span className="card-number">0{i + 1}</span>
-                <h3>{city.name}</h3>
-                <p>{city.description}</p>
+                <span className="city-korean">{t(city.korean)}</span>
+                <span className="card-number">
+                  {t("0")}
+                  {t(i + 1)}
+                </span>
+                <h3>{t(city.name)}</h3>
+                <p>{t(city.description)}</p>
               </article>
             ))}
           </div>
@@ -105,15 +121,15 @@ export default function Home() {
         <section id="itinerary" className="section schedule-section">
           <div className="section-heading">
             <div>
-              <span className="eyebrow">JANUARY 3–11, 2027</span>
-              <h2>Your day-by-day guide.</h2>
+              <span className="eyebrow">{t("JANUARY 3–11, 2027")}</span>
+              <h2>{t("Your day-by-day guide.")}</h2>
             </div>
-            <span className="tag">TREK PROGRAM · KOREA LOCAL TIME</span>
+            <span className="tag">{t("TREK PROGRAM · KOREA LOCAL TIME")}</span>
           </div>
           <p className="schedule-intro">
-            Follow nine days of discovery, with each morning, afternoon, and
-            evening bringing a different side of Korea into focus. All dates
-            follow Korea local time.
+            {t(
+              "Follow nine days of discovery, with each morning, afternoon, and evening bringing a different side of Korea into focus. All dates follow Korea local time.",
+            )}
           </p>
           <div className="schedule">
             {itinerary.map((day, i) => (
@@ -124,25 +140,25 @@ export default function Home() {
                 open={i === 0}
               >
                 <summary>
-                  <time dateTime={day.date}>{day.day}</time>
+                  <time dateTime={day.date}>{t(day.day)}</time>
                   <span className="day-heading">
-                    <b>{day.title}</b>
-                    <small>{day.city}</small>
+                    <b>{t(day.title)}</b>
+                    <small>{t(day.city)}</small>
                   </span>
-                  <span className="expand">+</span>
+                  <span className="expand">{t("+")}</span>
                 </summary>
                 <div className="day-program">
                   <div>
-                    <span>Morning</span>
-                    <p>{day.morning}</p>
+                    <span>{t("Morning")}</span>
+                    <p>{t(day.morning)}</p>
                   </div>
                   <div>
-                    <span>Afternoon</span>
-                    <p>{day.afternoon}</p>
+                    <span>{t("Afternoon")}</span>
+                    <p>{t(day.afternoon)}</p>
                   </div>
                   <div>
-                    <span>Evening</span>
-                    <p>{day.evening}</p>
+                    <span>{t("Evening")}</span>
+                    <p>{t(day.evening)}</p>
                   </div>
                 </div>
               </details>
@@ -152,8 +168,8 @@ export default function Home() {
         <section id="essentials" className="section">
           <div className="section-heading">
             <div>
-              <span className="eyebrow">BEFORE YOU GO</span>
-              <h2>The essentials.</h2>
+              <span className="eyebrow">{t("BEFORE YOU GO")}</span>
+              <h2>{t("The essentials.")}</h2>
             </div>
             <Backpack size={32} />
           </div>
@@ -182,54 +198,60 @@ export default function Home() {
                 ],
               ].map(([title, description], i) => (
                 <div key={title}>
-                  <span>0{i + 1}</span>
+                  <span>
+                    {t("0")}
+                    {t(i + 1)}
+                  </span>
                   <div>
-                    <strong>{title}</strong>
-                    <p>{description}</p>
+                    <strong>{t(title)}</strong>
+                    <p>{t(description)}</p>
                   </div>
                 </div>
               ))}
             </div>
             <aside id="updates">
-              <span className="eyebrow">PARTICIPATION FEE</span>
-              <h2>{trek.fee}</h2>
+              <span className="eyebrow">{t("PARTICIPATION FEE")}</span>
+              <h2>{t(trek.fee)}</h2>
               <p>
-                The participation fee for the nine-day trek. Contact the
-                organizing team for payment instructions and questions about
-                what is included.
+                {t(
+                  "The participation fee for the nine-day trek. Contact the organizing team for payment instructions and questions about what is included.",
+                )}
               </p>
               <hr />
-              <h3>Single-room option</h3>
+              <h3>{t("Single-room option")}</h3>
               <p>
-                A single-room option carries a $500 USD supplement. Contact the
-                team to arrange your room preference.
+                {t(
+                  "A single-room option carries a $500 USD supplement. Contact the team to arrange your room preference.",
+                )}
               </p>
               <hr />
-              <h3>Registration & payments</h3>
+              <h3>{t("Registration & payments")}</h3>
               <p>
-                Contact the team for current availability, deposit deadlines, or
-                confirmation of your participant payment.
+                {t(
+                  "Contact the team for current availability, deposit deadlines, or confirmation of your participant payment.",
+                )}
               </p>
               <a className="button" href="#contacts">
-                Contact an organizer <ArrowRight size={15} />
+                {t("Contact an organizer ")}
+                <ArrowRight size={15} />
               </a>
             </aside>
           </div>
         </section>
         <section id="faq" className="section faq">
           <div>
-            <span className="eyebrow">TRAVEL QUESTIONS</span>
-            <h2>Your questions, answered.</h2>
+            <span className="eyebrow">{t("TRAVEL QUESTIONS")}</span>
+            <h2>{t("Your questions, answered.")}</h2>
             <MessagesSquare size={28} />
           </div>
           <div>
             {faqs.map(([q, a]) => (
               <details key={q}>
                 <summary>
-                  {q}
-                  <span>+</span>
+                  {t(q)}
+                  <span>{t("+")}</span>
                 </summary>
-                <p>{a}</p>
+                <p>{t(a)}</p>
               </details>
             ))}
           </div>
@@ -237,12 +259,13 @@ export default function Home() {
         <section id="contacts" className="section contacts">
           <div className="section-heading">
             <div>
-              <span className="eyebrow">MEET THE ORGANIZING TEAM</span>
-              <h2>We’re here to help.</h2>
+              <span className="eyebrow">{t("MEET THE ORGANIZING TEAM")}</span>
+              <h2>{t("We’re here to help.")}</h2>
             </div>
             <p>
-              Questions about the program, registration, or logistics? Meet the
-              team helping bring the journey together.
+              {t(
+                "Questions about the program, registration, or logistics? Meet the team helping bring the journey together.",
+              )}
             </p>
           </div>
           <OrganizerCards />
