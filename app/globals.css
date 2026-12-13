@@ -3253,3 +3253,35 @@ section[tabindex="-1"]:focus {
     max-width: 150px;
   }
 }
+
+.leaflet-bar .leaflet-control-zoom-home {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid #ccc;
+  border-radius: 0;
+  background: white;
+  color: #333;
+  cursor: pointer;
+}
+.leaflet-bar .leaflet-control-zoom-home:hover {
+  background: #f4f4f4;
+}
+.leaflet-bar .leaflet-control-zoom-home:focus-visible {
+  outline: 3px solid var(--red);
+  outline-offset: -3px;
+}
+.leaflet-touch .leaflet-control-zoom-home {
+  width: 30px;
+  height: 30px;
+}
+@media (max-width: 700px) {
+  .leaflet-bar .leaflet-control-zoom-home {
+    width: 44px;
+    height: 44px;
+  }
+}

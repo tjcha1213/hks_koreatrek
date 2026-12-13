@@ -378,6 +378,10 @@ export function TrekMap() {
           progress={progress}
           routeFocusKey={routeFocusKey}
           onRouteSelect={chooseStop}
+          onOverview={() => {
+            setSelectedId(null);
+            setRouteFocusKey(0);
+          }}
         />
       </div>
       <div

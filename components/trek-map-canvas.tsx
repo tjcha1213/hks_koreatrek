@@ -18,6 +18,7 @@ export default function TrekMapCanvas({
   progress,
   routeFocusKey,
   onRouteSelect,
+  onOverview,
 }: {
   places: TrekLocation[];
   selectedId: string | null;
@@ -28,12 +29,15 @@ export default function TrekMapCanvas({
   progress: number;
   routeFocusKey: number;
   onRouteSelect: (index: number) => void;
+  onOverview: () => void;
 }) {
   const container = useRef<HTMLDivElement>(null);
   const map = useRef<L.Map | null>(null);
   const markers = useRef(new Map<string, L.Marker>());
   const select = useRef(onSelect);
   const selected = useRef(selectedId);
+  const overview = useRef({ places, route, onOverview });
+  overview.current = { places, route, onOverview };
   const routeLayer = useRef<L.LayerGroup | null>(null);
   const routeLine = useRef<L.Polyline | null>(null);
   const routeMarkers = useRef<L.Marker[]>([]);
@@ -53,6 +57,36 @@ export default function TrekMapCanvas({
       scrollWheelZoom: false,
     }).setView([36.5, 127.8], 7);
     map.current = instance;
+    const zoomButtons = instance.zoomControl.getContainer();
+    const home = L.DomUtil.create("button", "leaflet-control-zoom-home");
+    home.type = "button";
+    home.title = "Reset map to overview";
+    home.setAttribute("aria-label", "Reset map to overview");
+    home.innerHTML =
+      '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-8H9v8H4a1 1 0 0 1-1-1z"/></svg>';
+    zoomButtons?.insertBefore(
+      home,
+      zoomButtons.querySelector(".leaflet-control-zoom-out"),
+    );
+    L.DomEvent.disableClickPropagation(home);
+    L.DomEvent.on(home, "click", () => {
+      const current = overview.current;
+      const coordinates =
+        current.route?.points.map((p) => p.coordinates) ??
+        current.places.map((p) => p.coordinates);
+      instance.stop();
+      instance.closePopup();
+      selected.current = null;
+      current.onOverview();
+      if (coordinates.length)
+        instance.fitBounds(L.latLngBounds(coordinates), {
+          padding: current.route ? [60, 60] : [42, 42],
+          maxZoom: coordinates.length === 1 ? 14 : current.route ? 13 : 12,
+          animate: false,
+        });
+      else instance.setView([36.5, 127.8], 7, { animate: false });
+    });
+
     const attribution =
       'Tiles &copy; <a href="https://www.esri.com/">Esri</a>, HERE, Garmin, &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, GIS user community';
     for (const layer of ["Base", "Reference"]) {
@@ -82,6 +116,7 @@ export default function TrekMapCanvas({
     observer.observe(container.current);
     return () => {
       observer.disconnect();
+      L.DomEvent.off(home);
       instance.remove();
       map.current = null;
       markers.current.clear();
