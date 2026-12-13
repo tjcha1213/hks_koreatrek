@@ -2632,7 +2632,7 @@ html {
   border-radius: 3px;
 }
 .card-photo-portrait .card-photo-frame {
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 1;
   background: #ebece7;
 }
 .card-photo figcaption {
@@ -2658,7 +2658,7 @@ html {
   flex-direction: column;
 }
 .organizer-cards .card-photo-portrait .card-photo-frame {
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 1;
 }
 .organizer-cards h3 {
   margin-bottom: 0;
@@ -2734,7 +2734,6 @@ html {
   }
   .guide-card > .card-photo-portrait .card-photo-frame {
     aspect-ratio: 1;
-    max-height: 400px;
   }
   .photo-credits ul {
     grid-template-columns: 1fr;
@@ -2756,4 +2755,58 @@ html {
   color: white;
   background: #24382fe6;
   border-radius: 3px;
+}
+
+/* Keep each row's photo and text boundaries aligned, including captions. */
+.people-card-grid .card-photo-frame {
+  aspect-ratio: 1;
+}
+.people-card-grid .card-photo {
+  min-height: 0;
+}
+.people-card-grid .card-photo figcaption {
+  margin: 0;
+  padding: 8px 10px;
+  position: absolute;
+  bottom: 0;
+  inset-inline: 0;
+  background: #faf9f5ed;
+}
+.people-card-grid .card-photo {
+  position: relative;
+}
+.guide-card-grid .guide-card {
+  display: flex;
+  flex-direction: column;
+}
+.guide-card-grid .guide-card > .guide-card-bottom {
+  margin-top: auto;
+}
+.guide-card-grid .guide-card > .guide-card-bottom {
+  padding-top: 18px;
+}
+.guide-card-grid .guide-card > p:last-of-type {
+  margin-bottom: 24px;
+}
+.guide-card-grid:not(.people-card-grid) .card-photo {
+  position: relative;
+}
+.guide-card-grid:not(.people-card-grid) .card-photo figcaption {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  margin: 0;
+  padding: 8px 10px;
+  background: #faf9f5ed;
+}
+.guide-compact-grid .card-photo {
+  position: relative;
+}
+.guide-compact-grid .card-photo figcaption {
+  position: absolute;
+  bottom: 0;
+  inset-inline: 0;
+  margin: 0;
+  padding: 8px 10px;
+  background: #faf9f5ed;
 }

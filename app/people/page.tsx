@@ -23,7 +23,7 @@ export default function PeoplePage() {
           </div>
           <Users size={30} />
         </div>
-        <div className="guide-card-grid">
+        <div className="guide-card-grid people-card-grid">
           {plannedPeople.map((p, i) => (
             <article className="guide-card" key={p.name}>
               <CardPhoto
@@ -111,7 +111,7 @@ export default function PeoplePage() {
           These names appeared in the info-session deck but do not have a dated
           appointment in the current January plan.
         </p>
-        <div className="guide-card-grid">
+        <div className="guide-card-grid people-card-grid">
           <article className="guide-card">
             <CardPhoto photo="lee" portrait />
             <span className="guide-status">DATE NOT CONFIRMED</span>

@@ -1,0 +1,30 @@
+import type { CSSProperties } from "react";
+
+// Square viewports selected from the original photos. Applied only in portrait cards.
+// [source width, source height, crop left, crop top, crop side]
+const portraitCrops: Record<string, [number, number, number, number, number]> =
+  {
+    yohan: [1365, 2048, 410, 550, 620],
+    tj: [1095, 1207, 0, 0, 1095],
+    hyeji: [1536, 2048, 320, 1020, 900],
+    jiwon: [657, 877, 120, 390, 350],
+    "park-jin": [1023, 575, 235, 0, 575],
+    yoon: [830, 905, 0, 20, 830],
+    "park-young-sun": [371, 423, 0, 0, 371],
+    ban: [590, 418, 172, 0, 418],
+    lee: [1092, 832, 260, 0, 832],
+  };
+export function portraitStyle(photo: string): CSSProperties | undefined {
+  const crop = portraitCrops[photo];
+  if (!crop) return undefined;
+  const [width, height, left, top, side] = crop;
+  return {
+    width: `${(width / side) * 100}%`,
+    height: `${(height / side) * 100}%`,
+    left: `${(-left / side) * 100}%`,
+    top: `${(-top / side) * 100}%`,
+    right: "auto",
+    bottom: "auto",
+    maxWidth: "none",
+  };
+}
