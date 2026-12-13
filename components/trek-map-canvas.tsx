@@ -1,5 +1,19 @@
 "use client";
 import L from "leaflet";
+import { maplibreGL } from "@maplibre/maplibre-gl-leaflet";
+import { setWorkerUrl } from "maplibre-gl";
+import {
+  BASEMAP_ROOT,
+  MAP_ATTRIBUTION,
+  englishMapStyle,
+} from "@/lib/english-map";
+
+setWorkerUrl(
+  new URL(
+    "maplibre-gl/dist/maplibre-gl-worker.mjs",
+    import.meta.url,
+  ).toString(),
+);
 import { routeFrame, type DayRoute } from "@/content/routes";
 import { useEffect, useRef, useState } from "react";
 import {
@@ -55,6 +69,8 @@ export default function TrekMapCanvas({
     if (!container.current) return;
     const instance = L.map(container.current, {
       scrollWheelZoom: false,
+      minZoom: 2,
+      maxZoom: 19,
     }).setView([36.5, 127.8], 7);
     map.current = instance;
     const zoomButtons = instance.zoomControl.getContainer();
@@ -87,14 +103,47 @@ export default function TrekMapCanvas({
       else instance.setView([36.5, 127.8], 7, { animate: false });
     });
 
-    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-      maxZoom: 19,
-      attribution:
-        '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+    const abort = new AbortController();
+    let vectorLayer: L.MaplibreGL | null = null;
+    let fallbackAdded = false;
+    const showFallback = () => {
+      if (abort.signal.aborted || fallbackAdded) return;
+      fallbackAdded = true;
+      // The English raster fallback also supports phones without WebGL.
+      for (const name of [
+        "World_Light_Gray_Base",
+        "World_Light_Gray_Reference",
+      ]) {
+        L.tileLayer(
+          `https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/${name}/MapServer/tile/{z}/{y}/{x}`,
+          {
+            maxNativeZoom: 16,
+            maxZoom: 19,
+            attribution: MAP_ATTRIBUTION,
+          },
+        )
+          .on("tileerror", () => setTileError(true))
+          .on("tileload", () => setTileError(false))
+          .addTo(instance);
+      }
+    };
+    fetch(`${BASEMAP_ROOT}/resources/styles/root.json`, {
+      signal: abort.signal,
     })
-      .on("tileerror", () => setTileError(true))
-      .on("tileload", () => setTileError(false))
-      .addTo(instance);
+      .then((response) => {
+        if (!response.ok) throw new Error("Basemap unavailable");
+        return response.json();
+      })
+      .then((style) => {
+        if (abort.signal.aborted) return;
+        vectorLayer = maplibreGL({
+          style: englishMapStyle(style),
+          attributionControl: { customAttribution: MAP_ATTRIBUTION },
+        });
+        vectorLayer.addTo(instance);
+        vectorLayer.getMaplibreMap().on("error", showFallback);
+      })
+      .catch(showFallback);
     const observer = new ResizeObserver(() => {
       instance.invalidateSize({ pan: false });
       const marker = selected.current
@@ -107,6 +156,7 @@ export default function TrekMapCanvas({
     });
     observer.observe(container.current);
     return () => {
+      abort.abort();
       observer.disconnect();
       L.DomEvent.off(home);
       instance.remove();
