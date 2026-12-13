@@ -1,3 +1,5 @@
+import { CardPhoto } from "@/components/card-photo";
+import { activityPhotos } from "@/content/photo-mapping";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
@@ -23,6 +25,16 @@ export default function ActivitiesPage() {
             const location = locations.find((p) => p.id === a.locationId);
             return (
               <article key={a.title} className="activity-item">
+                <CardPhoto
+                  photo={activityPhotos[i]}
+                  caption={
+                    i === 2
+                      ? "Samsung company image"
+                      : i === 6
+                        ? "Market scene from the info session"
+                        : undefined
+                  }
+                />
                 <div className="activity-number">
                   {String(i + 1).padStart(2, "0")}
                 </div>

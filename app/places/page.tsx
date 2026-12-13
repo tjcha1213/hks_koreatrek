@@ -1,3 +1,5 @@
+import { CardPhoto } from "@/components/card-photo";
+import { locationPhotos } from "@/content/photo-mapping";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight, MapPin } from "lucide-react";
@@ -37,6 +39,16 @@ export default function PlacesPage() {
                 .filter((p) => p.city === city)
                 .map((p) => (
                   <article className="guide-card" key={p.id}>
+                    <CardPhoto
+                      photo={locationPhotos[p.id]}
+                      caption={
+                        p.id === "samsung"
+                          ? "Samsung company image · museum visit planned"
+                          : p.id === "imjingak"
+                            ? "Paju / DMZ area · reference location"
+                            : undefined
+                      }
+                    />
                     <div className="guide-card-meta">
                       <span>{p.category}</span>
                       <span>{locationDates(p)}</span>

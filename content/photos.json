@@ -1,0 +1,233 @@
+{
+  "yohan": {
+    "src": "/images/trek/yohan.jpg",
+    "alt": "Yohan Jo",
+    "credit": "Korea Trek info-session deck",
+    "source": "",
+    "license": "Provided trek materials"
+  },
+  "tj": {
+    "src": "/images/trek/tj.png",
+    "alt": "Taejun (TJ) Cha",
+    "credit": "Korea Trek info-session deck",
+    "source": "",
+    "license": "Provided trek materials"
+  },
+  "hyeji": {
+    "src": "/images/trek/hyeji.jpg",
+    "alt": "Hyeji Kim",
+    "credit": "Korea Trek info-session deck",
+    "source": "",
+    "license": "Provided trek materials"
+  },
+  "jiwon": {
+    "src": "/images/trek/jiwon.jpg",
+    "alt": "Jiwon Hwang",
+    "credit": "Korea Trek info-session deck",
+    "source": "",
+    "license": "Provided trek materials"
+  },
+  "park-jin": {
+    "src": "/images/trek/park-jin.jpg",
+    "alt": "Park Jin speaking at a podium",
+    "credit": "Korea Trek info-session deck",
+    "source": "",
+    "license": "Provided trek materials"
+  },
+  "lee": {
+    "src": "/images/trek/lee.png",
+    "alt": "Lee Myung-bak",
+    "credit": "Korea Trek info-session deck",
+    "source": "",
+    "license": "Provided trek materials"
+  },
+  "ban": {
+    "src": "/images/trek/ban.jpg",
+    "alt": "Ban Ki-moon speaking at the United Nations",
+    "credit": "Korea Trek info-session deck",
+    "source": "",
+    "license": "Provided trek materials"
+  },
+  "alumni": {
+    "src": "/images/trek/alumni.jpg",
+    "alt": "Group dinner pictured in the trek info session",
+    "credit": "Korea Trek info-session deck",
+    "source": "",
+    "license": "Provided trek materials"
+  },
+  "seoul": {
+    "src": "/images/trek/seoul.jpg",
+    "alt": "Seoul skyline at night",
+    "credit": "Korea Trek info-session deck",
+    "source": "",
+    "license": "Provided trek materials"
+  },
+  "paju": {
+    "src": "/images/trek/paju.jpg",
+    "alt": "DMZ sign at the Paju visitor area",
+    "credit": "Korea Trek info-session deck",
+    "source": "",
+    "license": "Provided trek materials"
+  },
+  "busan": {
+    "src": "/images/trek/busan.jpg",
+    "alt": "Busan coast at night",
+    "credit": "Korea Trek info-session deck",
+    "source": "",
+    "license": "Provided trek materials"
+  },
+  "gyeongju": {
+    "src": "/images/trek/gyeongju.jpg",
+    "alt": "Cheomseongdae in Gyeongju",
+    "credit": "Korea Trek info-session deck",
+    "source": "",
+    "license": "Provided trek materials"
+  },
+  "gyeongbokgung": {
+    "src": "/images/trek/gyeongbokgung.jpg",
+    "alt": "Gwanghwamun gate at Gyeongbokgung Palace",
+    "credit": "Korea Trek info-session deck",
+    "source": "",
+    "license": "Provided trek materials"
+  },
+  "hanbok": {
+    "src": "/images/trek/hanbok.jpg",
+    "alt": "Visitors wearing hanbok at a palace",
+    "credit": "Korea Trek info-session deck",
+    "source": "",
+    "license": "Provided trek materials"
+  },
+  "haeundae": {
+    "src": "/images/trek/haeundae.jpg",
+    "alt": "Haeundae Beach and the Busan waterfront",
+    "credit": "Korea Trek info-session deck",
+    "source": "",
+    "license": "Provided trek materials"
+  },
+  "bulguksa": {
+    "src": "/images/trek/bulguksa.jpg",
+    "alt": "Stone pagoda and temple buildings at Bulguksa",
+    "credit": "Korea Trek info-session deck",
+    "source": "",
+    "license": "Provided trek materials"
+  },
+  "jagalchi": {
+    "src": "/images/trek/jagalchi.jpg",
+    "alt": "Jagalchi Market beside Busan harbor",
+    "credit": "Korea Trek info-session deck",
+    "source": "",
+    "license": "Provided trek materials"
+  },
+  "market": {
+    "src": "/images/trek/market.jpg",
+    "alt": "Korean market stalls pictured in the info session",
+    "credit": "Korea Trek info-session deck",
+    "source": "",
+    "license": "Provided trek materials"
+  },
+  "samsung": {
+    "src": "/images/trek/samsung.png",
+    "alt": "Samsung flag outside a company building",
+    "credit": "Korea Trek info-session deck",
+    "source": "",
+    "license": "Provided trek materials"
+  },
+  "naver": {
+    "src": "/images/trek/naver.png",
+    "alt": "Naver AI graphic from the info session",
+    "credit": "Korea Trek info-session deck",
+    "source": "",
+    "license": "Provided trek materials"
+  },
+  "hanwha": {
+    "src": "/images/trek/hanwha.png",
+    "alt": "Hanwha Aerospace graphic from the info session",
+    "credit": "Korea Trek info-session deck",
+    "source": "",
+    "license": "Provided trek materials"
+  },
+  "dinner": {
+    "src": "/images/trek/dinner.jpg",
+    "alt": "A Korean meal with shared side dishes",
+    "credit": "Korea Trek info-session deck",
+    "source": "",
+    "license": "Provided trek materials"
+  },
+  "seafood": {
+    "src": "/images/trek/seafood.jpg",
+    "alt": "A Korean seafood spread pictured in the info session",
+    "credit": "Korea Trek info-session deck",
+    "source": "",
+    "license": "Provided trek materials"
+  },
+  "war-memorial": {
+    "src": "/images/trek/war-memorial.jpg",
+    "alt": "War Memorial of Korea",
+    "credit": "*Youngjin",
+    "source": "https://commons.wikimedia.org/wiki/File:The_War_Memorial_Of_Korea_240615_02.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "coex": {
+    "src": "/images/trek/coex.jpg",
+    "alt": "Exhibition hall at COEX",
+    "credit": "kallerna",
+    "source": "https://commons.wikimedia.org/wiki/File:COEX_cafe_show_2022.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "un-cemetery": {
+    "src": "/images/trek/un-cemetery.jpg",
+    "alt": "United Nations Memorial Cemetery",
+    "credit": "Republic of  Korea",
+    "source": "https://commons.wikimedia.org/wiki/File:Sites_of_the_Busan_Wartime_Capital_United_Nations_Memorial_Cemetery_(United_Nations_Memorial_Cemetry_in_Korea).jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "dongbaekseom": {
+    "src": "/images/trek/dongbaekseom.jpg",
+    "alt": "Dongbaekseom",
+    "credit": "Michiel1972",
+    "source": "https://commons.wikimedia.org/wiki/File:Dongbaek_island_Busan.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "samgyetang": {
+    "src": "/images/trek/samgyetang.jpg",
+    "alt": "Samgye-tang",
+    "credit": "wizdata",
+    "source": "https://commons.wikimedia.org/wiki/File:Samgye-tang_2.jpg",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  "tea": {
+    "src": "/images/trek/tea.jpg",
+    "alt": "Korean tea",
+    "credit": "Korea.net / Korean Culture and Information Service",
+    "source": "https://commons.wikimedia.org/wiki/File:Green_tea_1.jpg",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+  },
+  "drinks": {
+    "src": "/images/trek/drinks.jpg",
+    "alt": "Makgeolli",
+    "credit": "국립국어원",
+    "source": "https://commons.wikimedia.org/wiki/File:Makgeolli_2.jpg",
+    "license": "CC BY-SA 2.0 kr",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/kr/deed.en"
+  },
+  "yoon": {
+    "src": "/images/trek/yoon.jpg",
+    "alt": "Jong-Ha James Yoon",
+    "credit": "MBK Partners",
+    "source": "https://www.mbkpartners.com/category/team/",
+    "license": "Profile photograph"
+  },
+  "park-young-sun": {
+    "src": "/images/trek/park-young-sun.png",
+    "alt": "Park Young-sun",
+    "credit": "The Rockefeller Foundation",
+    "source": "https://www.rockefellerfoundation.org/profiles/young-sun-park/",
+    "license": "Profile photograph"
+  }
+}

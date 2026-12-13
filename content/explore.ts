@@ -51,28 +51,28 @@ export const plannedPeople = [
     affiliation: "HKS MPA ’85 · Policy conversation",
     when: "January 4 · Seoul",
     description:
-      "The draft itinerary includes a morning session with Park Jin. The venue and final timing are still to be confirmed.",
+      "An HKS alumnus and former South Korean Minister of Foreign Affairs. The itinerary includes a planned policy conversation in Seoul.",
   },
   {
     name: "Jong-Ha Yoon",
     affiliation: "MBK Partners · Business conversation",
     when: "January 4 · Seoul",
     description:
-      "The working plan lists a conversation with Yoon of MBK Partners before the Gangnam / COEX program. Format and timing remain to be confirmed.",
+      "An MBK Partners investor and HKS Master in Public Policy graduate. A planned conversation offers a perspective on business and investment in Korea.",
   },
   {
     name: "Park Young-sun",
     affiliation: "Policy conversation",
     when: "January 6 · Seoul area",
     description:
-      "Named in the afternoon plan after the Naver AI visit. The session topic, venue, and final timing are still being arranged.",
+      "Former South Korean Minister of SMEs and Startups. She is listed for a planned policy conversation after the Naver AI visit.",
   },
   {
     name: "HKS alumni in Korea",
     affiliation: "Harvard Kennedy School community",
     when: "January 6 · Evening",
     description:
-      "A planned dinner brings the trek group together with HKS alumni in Korea. The attendee list and venue will be shared once confirmed.",
+      "Meet the HKS community in Korea over a planned alumni dinner, with time to exchange experiences and make new connections. Attendees will be announced.",
   },
 ];
 export const activities = [

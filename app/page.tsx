@@ -1,3 +1,6 @@
+import { CardPhoto } from "@/components/card-photo";
+import { cityPhotos } from "@/content/photo-mapping";
+import { OrganizerCards } from "@/components/organizer-cards";
 import { TrekMap } from "@/components/trek-map";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
@@ -10,7 +13,7 @@ import {
   MessagesSquare,
   MapPin,
 } from "lucide-react";
-import { trek, team, cities, itinerary, faqs } from "@/content/trek";
+import { trek, cities, itinerary, faqs } from "@/content/trek";
 export default function Home() {
   return (
     <>
@@ -95,6 +98,7 @@ export default function Home() {
           <div className="city-grid">
             {cities.map((city, i) => (
               <article className="card" key={city.name}>
+                <CardPhoto photo={cityPhotos[city.name]} />
                 <span className="city-korean">{city.korean}</span>
                 <span className="card-number">0{i + 1}</span>
                 <h3>{city.name}</h3>
@@ -246,17 +250,7 @@ export default function Home() {
               using the contacts from the info session.
             </p>
           </div>
-          <div className="city-grid">
-            {team.map((person) => (
-              <article key={person.email}>
-                <span className="eyebrow">{person.program}</span>
-                <h3>{person.name}</h3>
-                <a href={`mailto:${person.email}`}>
-                  {person.email} <ArrowUpRight size={13} />
-                </a>
-              </article>
-            ))}
-          </div>
+          <OrganizerCards />
         </section>
       </main>
       <SiteFooter />

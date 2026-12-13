@@ -1,3 +1,5 @@
+import { CardPhoto } from "./card-photo";
+import { sectionPhotos } from "@/content/photo-mapping";
 import Link from "next/link";
 import {
   Users,
@@ -43,6 +45,7 @@ export function ExploreLinks({ current }: { current?: ExploreSlug }) {
                 href={s.href}
                 key={s.slug}
               >
+                <CardPhoto photo={sectionPhotos[s.slug]} />
                 <div className="explore-link-top">
                   <Icon size={25} />
                   <span>{s.number}</span>

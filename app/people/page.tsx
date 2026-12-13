@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import { ArrowUpRight, Users } from "lucide-react";
 import { ExploreLayout } from "@/components/explore-layout";
 import { plannedPeople } from "@/content/explore";
-import { team } from "@/content/trek";
+import { OrganizerCards } from "@/components/organizer-cards";
+import { CardPhoto } from "@/components/card-photo";
+import { peoplePhotos, institutionPhotos } from "@/content/photo-mapping";
 export const metadata: Metadata = {
   title: "People you will meet | HKS Korea Trek",
 };
@@ -24,6 +26,15 @@ export default function PeoplePage() {
         <div className="guide-card-grid">
           {plannedPeople.map((p, i) => (
             <article className="guide-card" key={p.name}>
+              <CardPhoto
+                photo={peoplePhotos[p.name]}
+                portrait={p.name !== "HKS alumni in Korea"}
+                caption={
+                  p.name === "HKS alumni in Korea"
+                    ? "Info-session photo · January attendees to be announced"
+                    : undefined
+                }
+              />
               <div className="guide-card-meta">
                 <span>PLANNED CONVERSATION</span>
                 <span>0{i + 1}</span>
@@ -31,6 +42,26 @@ export default function PeoplePage() {
               <h3>{p.name}</h3>
               <p className="guide-affiliation">{p.affiliation}</p>
               <p>{p.description}</p>
+              {p.name === "Jong-Ha Yoon" && (
+                <a
+                  className="guide-text-link"
+                  href="https://www.mbkpartners.com/category/team/"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  MBK profile <ArrowUpRight size={14} />
+                </a>
+              )}
+              {p.name === "Park Young-sun" && (
+                <a
+                  className="guide-text-link"
+                  href="https://www.rockefellerfoundation.org/profiles/young-sun-park/"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Speaker biography <ArrowUpRight size={14} />
+                </a>
+              )}
               <div className="guide-card-bottom">{p.when}</div>
             </article>
           ))}
@@ -58,6 +89,14 @@ export default function PeoplePage() {
             ],
           ].map(([name, date, description]) => (
             <article key={name}>
+              <CardPhoto
+                photo={institutionPhotos[name]}
+                caption={
+                  name === "Samsung Innovation Museum"
+                    ? "Samsung company image · museum visit planned"
+                    : undefined
+                }
+              />
               <span className="eyebrow">{date}</span>
               <h3>{name}</h3>
               <p>{description}</p>
@@ -74,6 +113,7 @@ export default function PeoplePage() {
         </p>
         <div className="guide-card-grid">
           <article className="guide-card">
+            <CardPhoto photo="lee" portrait />
             <span className="guide-status">DATE NOT CONFIRMED</span>
             <h3>Lee Myung-bak</h3>
             <p>
@@ -83,6 +123,7 @@ export default function PeoplePage() {
             </p>
           </article>
           <article className="guide-card">
+            <CardPhoto photo="ban" portrait />
             <span className="guide-status">DATE NOT CONFIRMED</span>
             <h3>Ban Ki-moon</h3>
             <p>
@@ -112,17 +153,7 @@ export default function PeoplePage() {
             out to the team.
           </p>
         </div>
-        <div className="city-grid">
-          {team.map((p) => (
-            <article key={p.email}>
-              <span className="eyebrow">{p.program}</span>
-              <h3>{p.name}</h3>
-              <a href={`mailto:${p.email}`}>
-                {p.email} <ArrowUpRight size={14} />
-              </a>
-            </article>
-          ))}
-        </div>
+        <OrganizerCards />
       </section>
     </ExploreLayout>
   );

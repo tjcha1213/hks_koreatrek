@@ -5,16 +5,32 @@ export const trek = {
   cities: ["Seoul", "Paju", "Busan", "Gyeongju"],
 };
 export const team = [
-  { name: "Yohan Jo", program: "MPP ’27", email: "yohanjo@hks.harvard.edu" },
+  {
+    name: "Yohan Jo",
+    program: "MPP ’27",
+    description:
+      "Harvard Kennedy School Master in Public Policy candidate, Class of 2027, and a member of the Korea Trek organizing team.",
+    email: "yohanjo@hks.harvard.edu",
+  },
   {
     name: "Taejun (TJ) Cha",
     program: "MPA ’27",
+    description:
+      "Harvard Kennedy School Master in Public Administration candidate, Class of 2027, and a member of the Korea Trek organizing team.",
     email: "taejun_cha@hks.harvard.edu",
   },
-  { name: "Hyeji Kim", program: "MPP ’27", email: "hyeji_kim@hks.harvard.edu" },
+  {
+    name: "Hyeji Kim",
+    program: "MPP ’27",
+    description:
+      "Harvard Kennedy School Master in Public Policy candidate, Class of 2027, and a member of the Korea Trek organizing team.",
+    email: "hyeji_kim@hks.harvard.edu",
+  },
   {
     name: "Jiwon Hwang",
     program: "MPP ’28",
+    description:
+      "Harvard Kennedy School Master in Public Policy candidate, Class of 2028, and a member of the Korea Trek organizing team.",
     email: "jiwonhwang@hks.harvard.edu",
   },
 ];

@@ -1,3 +1,5 @@
+import { CardPhoto } from "@/components/card-photo";
+import { foodPhotos } from "@/content/photo-mapping";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight, Utensils } from "lucide-react";
@@ -23,8 +25,12 @@ export default function FoodPage() {
           <Utensils size={30} />
         </div>
         <div className="guide-card-grid">
-          {foods.map((f) => (
+          {foods.map((f, i) => (
             <article className="guide-card food-card" key={f.title}>
+              <CardPhoto
+                photo={foodPhotos[i]}
+                caption="Food preview · final menu to be confirmed"
+              />
               <div className="guide-card-meta">
                 <span>{f.label}</span>
               </div>
