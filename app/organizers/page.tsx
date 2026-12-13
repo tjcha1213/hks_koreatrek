@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { LockKeyhole, ArrowLeft } from "lucide-react";
+import { LockKeyhole } from "lucide-react";
 import { auth } from "@/auth";
+import { SiteHeader } from "@/components/site-header";
 import { authConfigured, isOrganizer } from "@/lib/access";
 import { getPaymentLog, sheetsConfigured } from "@/lib/sheets";
 import { login, logout } from "./actions";
@@ -19,18 +20,7 @@ export default async function Organizers({
   const { error, view } = await searchParams;
   return (
     <>
-      <header className="header">
-        <Link className="brand" href="/">
-          <span className="brand-mark">韓</span>
-          <span>
-            HKS <b>KOREA TREK</b>
-            <small>ORGANIZER PORTAL</small>
-          </span>
-        </Link>
-        <Link className="nav-portal" href="/">
-          <ArrowLeft size={14} /> Participant hub
-        </Link>
-      </header>
+      <SiteHeader />
       <main className="portal">
         {!allowed ? (
           <div className="login-panel">

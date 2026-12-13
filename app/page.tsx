@@ -1,5 +1,7 @@
-import Link from "next/link";
 import { TrekMap } from "@/components/trek-map";
+import { SiteHeader } from "@/components/site-header";
+import { SiteFooter } from "@/components/site-footer";
+import { ExploreLinks } from "@/components/explore-links";
 import {
   ArrowUpRight,
   ArrowRight,
@@ -7,32 +9,12 @@ import {
   Backpack,
   MessagesSquare,
   MapPin,
-  LockKeyhole,
-  Globe2,
 } from "lucide-react";
 import { trek, team, cities, itinerary, faqs } from "@/content/trek";
 export default function Home() {
   return (
     <>
-      <header className="header">
-        <Link className="brand" href="/">
-          <span className="brand-mark">韓</span>
-          <span>
-            HKS <b>KOREA TREK</b>
-            <small>HARVARD KENNEDY SCHOOL</small>
-          </span>
-        </Link>
-        <nav>
-          <a href="#experience">The trek</a>
-          <a href="#itinerary">Itinerary</a>
-          <a href="#map">Map</a>
-          <a href="#essentials">Essentials</a>
-          <Link className="nav-portal" href="/organizers">
-            <LockKeyhole size={14} /> Organizer portal{" "}
-            <ArrowUpRight size={14} />
-          </Link>
-        </nav>
-      </header>
+      <SiteHeader />
       <main>
         <section className="hero">
           <div className="hero-copy">
@@ -98,6 +80,7 @@ export default function Home() {
             Contact the team <ArrowRight size={15} />
           </a>
         </div>
+        <ExploreLinks />
         <section id="experience" className="section">
           <div className="section-heading">
             <div>
@@ -276,16 +259,7 @@ export default function Home() {
           </div>
         </section>
       </main>
-      <footer>
-        <Link className="brand" href="/">
-          <Globe2 />
-          <span>
-            HKS <b>KOREA TREK</b>
-          </span>
-        </Link>
-        <p>A student-led trek. Not an official Harvard University website.</p>
-        <a href="#">Back to top ↑</a>
-      </footer>
+      <SiteFooter />
     </>
   );
 }

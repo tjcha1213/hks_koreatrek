@@ -2090,3 +2090,530 @@ td small {
   border-color: #d57575;
   color: #a12626;
 }
+
+/* Shared participant and organizer navigation. */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1100;
+  background: var(--paper);
+}
+html {
+  scroll-padding-top: 120px;
+}
+.site-header .site-navigation {
+  gap: 21px;
+}
+.site-navigation > a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+.site-navigation > a[aria-current="page"] {
+  color: var(--red);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+.mobile-menu-toggle,
+.site-header .site-navigation .mobile-nav-home {
+  display: none;
+}
+.theme-people {
+  --guide-color: #93332f;
+  --guide-tint: #f8ece8;
+}
+.theme-places {
+  --guide-color: #235e82;
+  --guide-tint: #eaf3f8;
+}
+.theme-things-to-do {
+  --guide-color: #416239;
+  --guide-tint: #eff3e7;
+}
+.theme-food {
+  --guide-color: #985017;
+  --guide-tint: #fff1de;
+}
+.explore-link-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+}
+.explore-link {
+  display: flex;
+  flex-direction: column;
+  padding: 26px;
+  border: 1px solid var(--line);
+  border-top: 5px solid var(--guide-color);
+  background: var(--guide-tint);
+  min-width: 0;
+  transition: transform 0.18s;
+}
+.explore-link:hover {
+  transform: translateY(-4px);
+}
+.explore-link-top {
+  display: flex;
+  justify-content: space-between;
+  color: var(--guide-color);
+  margin-bottom: 24px;
+}
+.explore-link-korean {
+  color: var(--guide-color);
+  font-size: 30px;
+}
+.explore-link h3 {
+  font-size: 22px;
+  line-height: 1.35;
+  margin: 12px 0 0;
+}
+.explore-link p {
+  color: #4f5b54;
+}
+.explore-link-cta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--guide-color);
+  font-weight: 600;
+  margin-top: auto;
+  padding-top: 22px;
+}
+.guide-hero {
+  padding: 36px 55px 0;
+  background: var(--guide-tint);
+  border-bottom: 1px solid var(--line);
+}
+.guide-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+}
+.guide-hero-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  padding: 36px 0 42px;
+}
+.guide-hero-content > div {
+  max-width: 750px;
+}
+.guide-hero h1 {
+  font-size: clamp(42px, 5.5vw, 76px);
+  line-height: 1.05;
+  margin: 18px 0;
+}
+.guide-hero p {
+  font-size: 18px;
+  max-width: 660px;
+  color: #4f5b54;
+}
+.guide-hero .eyebrow {
+  color: var(--guide-color);
+  line-height: 1.8;
+}
+.guide-korean {
+  font-size: 70px;
+  color: var(--guide-color);
+  white-space: nowrap;
+}
+.guide-subnav {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.guide-subnav a {
+  padding: 16px 22px;
+  border-bottom: 3px solid transparent;
+  min-height: 48px;
+}
+.guide-subnav a[aria-current="page"] {
+  border-color: var(--guide-color);
+  color: var(--guide-color);
+  font-weight: 700;
+}
+.guide-notice {
+  margin: 28px 55px 0;
+  border-left: 3px solid var(--guide-color);
+  padding: 14px 20px;
+  background: white;
+  line-height: 1.7;
+  color: #4f5b54;
+}
+.guide-card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+.guide-card {
+  padding: 28px;
+  border: 1px solid var(--line);
+  background: white;
+  min-width: 0;
+}
+.guide-card h3 {
+  font-size: 25px;
+  line-height: 1.3;
+  margin: 20px 0 8px;
+}
+.guide-card-meta {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 11px;
+  letter-spacing: 0.6px;
+  font-weight: 600;
+  color: var(--guide-color);
+}
+.guide-affiliation {
+  color: var(--guide-color);
+  font-size: 14px;
+}
+.guide-card-bottom {
+  border-top: 1px solid var(--line);
+  margin-top: 24px;
+  padding-top: 18px;
+  font-size: 13px;
+  line-height: 1.7;
+}
+.guide-band {
+  background: var(--guide-tint);
+}
+.guide-compact-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 30px;
+  margin-top: 35px;
+}
+.guide-compact-grid h3 {
+  font-size: 24px;
+}
+.guide-intro {
+  max-width: 700px;
+  margin-bottom: 28px;
+}
+.guide-status {
+  display: inline-block;
+  background: var(--guide-tint);
+  color: var(--guide-color);
+  padding: 8px 10px;
+  font-size: 11px;
+}
+.guide-text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: var(--guide-color);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.place-region {
+  margin-top: 42px;
+}
+.place-region > h3 {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-size: 26px;
+}
+.guide-location-note,
+.activity-detail {
+  border-left: 2px solid var(--guide-color);
+  padding-left: 14px;
+  font-size: 13px;
+}
+.activity-list {
+  margin-top: 35px;
+}
+.activity-item {
+  display: grid;
+  grid-template-columns: 68px minmax(0, 1fr);
+  gap: 28px;
+  border-top: 1px solid var(--line);
+  padding: 32px 0;
+}
+.activity-number {
+  color: var(--guide-color);
+  font-size: 34px;
+}
+.activity-item h3 {
+  font-size: 28px;
+  margin: 18px 0 8px;
+}
+.activity-item p {
+  max-width: 780px;
+}
+.guide-callout {
+  margin-top: 40px;
+  padding: 30px;
+  background: var(--guide-tint);
+  border-left: 4px solid var(--guide-color);
+}
+.guide-callout p {
+  max-width: 760px;
+}
+.food-korean {
+  display: block;
+  margin-top: 25px;
+  font-size: 32px;
+  color: var(--guide-color);
+}
+.site-footer {
+  display: flex;
+  align-items: flex-start;
+  gap: 32px;
+  justify-content: space-between;
+  padding: 40px 55px;
+  border-top: 1px solid var(--line);
+}
+.site-footer > div {
+  max-width: 340px;
+}
+.site-footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  max-width: 380px;
+}
+.site-footer a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+.contacts article,
+.portal-top > *,
+.payment-detail-grid > * {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 1100px) {
+  .site-header {
+    height: 80px;
+    padding-inline: 24px;
+  }
+  html {
+    scroll-padding-top: 94px;
+  }
+  .mobile-menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 10px;
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .site-header .site-navigation {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--paper);
+    padding: 16px 24px 24px;
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 12px 20px #24382f12;
+    max-height: calc(100dvh - 80px);
+    overflow-y: auto;
+  }
+  .site-header .site-navigation.is-open {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .site-header .site-navigation > a:not(.nav-portal),
+  .site-header .site-navigation > a {
+    display: flex;
+    padding: 12px;
+  }
+  .site-header .site-navigation .nav-portal {
+    grid-column: 1/-1;
+  }
+  .explore-link-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .guide-korean {
+    font-size: 44px;
+  }
+}
+@media (max-width: 700px) {
+  .site-header {
+    padding-inline: 18px;
+  }
+  .site-header .brand {
+    font-size: 12px;
+    gap: 8px;
+    letter-spacing: 0.4px;
+  }
+  .site-header .brand small {
+    font-size: 7px;
+    letter-spacing: 1px;
+  }
+  .site-header .brand-mark {
+    font-size: 26px;
+  }
+  .mobile-menu-toggle {
+    font-size: 12px;
+  }
+  .guide-hero {
+    padding: 20px 22px 0;
+  }
+  .guide-hero-content {
+    padding: 25px 0;
+  }
+  .guide-hero h1 {
+    font-size: 45px;
+  }
+  .guide-hero p {
+    font-size: 16px;
+  }
+  .guide-korean {
+    display: none;
+  }
+  .guide-subnav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0;
+  }
+  .guide-subnav a {
+    padding-inline: 10px;
+    text-align: center;
+  }
+  .guide-notice {
+    margin: 22px 22px 0;
+    padding: 12px 14px;
+    font-size: 13px;
+  }
+  .guide-card-grid,
+  .guide-compact-grid {
+    grid-template-columns: 1fr;
+  }
+  .guide-card {
+    padding: 23px;
+  }
+  .guide-page .section,
+  .explore-links {
+    padding: 38px 22px;
+  }
+  .guide-page p,
+  .explore-link p {
+    font-size: 16px;
+  }
+  .activity-item {
+    grid-template-columns: 32px minmax(0, 1fr);
+    gap: 14px;
+  }
+  .activity-number {
+    font-size: 24px;
+  }
+  .activity-item h3 {
+    font-size: 24px;
+  }
+  .guide-callout {
+    padding: 22px;
+  }
+  .guide-callout .button {
+    white-space: normal;
+  }
+  .site-footer {
+    flex-direction: column;
+    padding: 30px 22px;
+    gap: 16px;
+  }
+  .site-footer nav {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+  }
+  .portal input,
+  .portal select,
+  .portal textarea,
+  .request-dialog input,
+  .request-dialog select,
+  .request-dialog textarea,
+  .dashboard-filters select {
+    font-size: 16px;
+    min-width: 0;
+  }
+  .portal button,
+  .portal .button,
+  .portal select,
+  .portal input,
+  .request-dialog button,
+  .request-dialog input,
+  .request-dialog select,
+  .map-controls button {
+    min-height: 44px;
+  }
+  .dashboard-buttons .button {
+    font-size: 12px;
+    flex-basis: 40%;
+  }
+  .dashboard-card-label,
+  .dashboard-card-amounts {
+    font-size: 12px;
+  }
+  .dashboard-table td {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .dashboard-filters {
+    flex-wrap: wrap;
+  }
+  .dashboard-filters > label {
+    min-width: 140px;
+    flex: 1;
+  }
+  .request-dialog-top button {
+    min-width: 44px;
+    align-items: center;
+    justify-content: center;
+  }
+  .request-dialog .payment-form {
+    padding-bottom: max(22px, env(safe-area-inset-bottom));
+  }
+  .map-city-filters {
+    flex-wrap: wrap;
+  }
+  .map-city-filters button {
+    font-size: 12px;
+  }
+  .leaflet-touch .leaflet-bar a {
+    width: 44px;
+    height: 44px;
+    line-height: 44px;
+  }
+}
+@media (max-width: 480px) {
+  .explore-link-grid {
+    grid-template-columns: 1fr;
+  }
+  .explore-link {
+    padding: 24px;
+  }
+  .explore-link-top {
+    margin-bottom: 16px;
+  }
+  .guide-hero h1 {
+    font-size: 40px;
+  }
+  .request-dialog .money-pair {
+    grid-template-columns: 1fr;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .explore-link {
+    transition: none;
+  }
+}

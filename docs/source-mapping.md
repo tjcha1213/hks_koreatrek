@@ -41,3 +41,9 @@ The template's M10 rate is a sample, not a verified current exchange rate. N10 a
 ## Interactive map
 
 Public-place pins and their individual geographic source URLs are maintained in `content/locations.ts` and available in the landing page's Location sources disclosure. Map dates follow the same January draft used by the itinerary. Coordinates do not imply that a visit is confirmed. Imjingak represents the Paju/DMZ area only; the source plan does not specify the exact DMZ meeting point. Samsung Innovation Museum is correctly located in Suwon and grouped with Seoul-area activities. Hotels and unspecified meeting venues are not mapped.
+
+## Participant discovery pages
+
+The landing page and shared navigation link to `/people`, `/places`, `/things-to-do`, and `/food`. Content is maintained in `content/explore.ts`; places reuse `content/locations.ts`. People and activities follow the January worksheet and info-session deck. Deck-only prospective guests are explicitly separated from dated conversations. Food entries use named itinerary stops without presenting menus or tastings as confirmed. Ban Ki-moon’s title follows the UN biography linked on the People page.
+
+Shared navigation expands on mobile; guide cards stack, payment controls have touch targets, and payment rows retain the mobile card layout. On December 13, 2026, strikethrough formatting was removed from the Payment Request sheet, with all cell values and formulas verified unchanged.
