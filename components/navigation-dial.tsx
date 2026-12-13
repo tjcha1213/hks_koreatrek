@@ -2,13 +2,9 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { Compass, X, ArrowUpRight, LockKeyhole } from "lucide-react";
+import { Compass, X, ArrowUpRight } from "lucide-react";
 import { exploreSections } from "@/content/explore";
-const pages = [
-  { href: "/", short: "Trek home" },
-  ...exploreSections,
-  { href: "/organizers", short: "Organizer portal" },
-];
+const pages = [{ href: "/", short: "Trek home" }, ...exploreSections];
 type Stop = { id: string; label: string };
 export function NavigationDial() {
   const pathname = usePathname();
@@ -18,7 +14,9 @@ export function NavigationDial() {
     [active, setActive] = useState("");
   const root = useRef<HTMLDivElement>(null),
     toggle = useRef<HTMLButtonElement>(null);
-  const page = pages.find((p) => p.href === pathname)?.short ?? "Photo credits";
+  const page = pathname.startsWith("/organizers")
+    ? "Organizer portal"
+    : (pages.find((p) => p.href === pathname)?.short ?? "Photo credits");
   useEffect(() => {
     setOpen(false);
     const sections = Array.from(
@@ -129,11 +127,7 @@ export function NavigationDial() {
                 onClick={() => setOpen(false)}
               >
                 {p.short}
-                {p.href === "/organizers" ? (
-                  <LockKeyhole size={14} />
-                ) : (
-                  <ArrowUpRight size={14} />
-                )}
+                <ArrowUpRight size={14} />
               </Link>
             ))}
           </div>

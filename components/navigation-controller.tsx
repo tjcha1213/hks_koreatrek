@@ -41,7 +41,9 @@ export function NavigationController() {
           : null;
       if (
         !element ||
-        !element.closest(".site-header, .guide-subnav, .navigation-dial") ||
+        !element.closest(
+          ".site-header, .guide-subnav, .navigation-dial, .organizer-access",
+        ) ||
         element.hasAttribute("download") ||
         (element.target && element.target !== "_self")
       )

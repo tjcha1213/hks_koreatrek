@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useRef, useState } from "react";
-import { Menu, X, LockKeyhole, ArrowUpRight } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { exploreSections } from "@/content/explore";
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
@@ -64,14 +64,6 @@ export function SiteHeader() {
         </Link>
         <Link href="/#map" onClick={close}>
           Map
-        </Link>
-        <Link
-          className="nav-portal"
-          href="/organizers"
-          aria-current={pathname === "/organizers" ? "page" : undefined}
-          onClick={close}
-        >
-          <LockKeyhole size={14} /> Organizer portal <ArrowUpRight size={14} />
         </Link>
       </nav>
     </header>
