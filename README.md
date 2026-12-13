@@ -1,6 +1,8 @@
 # HKS Korea Trek
 
-A participant information hub and restricted organizer payment log built with Next.js, Auth.js, and Google Sheets.
+Participant information for the January 3–11, 2027 Seoul / Paju / Busan / Gyeongju trek, plus a restricted organizer portal for outgoing payment requests and reimbursements.
+
+The site uses the supplied logistics workbook and info-session deck. The payment system explicitly follows **Paymet_Log_Template.xlsx → Payment Request**. See [source mapping](docs/source-mapping.md) for source cells, conflicts, and content decisions. Source workbooks, participant records, and account examples are not committed to this public repository.
 
 ## Run locally
 
@@ -12,45 +14,75 @@ cp .env.example .env.local
 npm run dev
 ```
 
-Open http://localhost:3000. The public hub works without credentials; organizer access fails closed until configured. No sample payment records are shipped.
+Open http://localhost:3000. The public hub works without credentials. Organizer routes and server actions fail closed until Google sign-in and an organizer allowlist are configured.
 
 ## Organizer sign-in
 
-1. Create a Google OAuth web client in your Google Cloud project. Set up the consent screen and add test users if the app remains in testing.
-2. Register `http://localhost:3000/api/auth/callback/google` as an authorized redirect URI. Add the equivalent HTTPS callback for your production domain before deploying.
-3. Set `AUTH_GOOGLE_ID`, `AUTH_GOOGLE_SECRET`, and a random `AUTH_SECRET` in `.env.local` or the hosting provider's secret settings. Generate the secret with `openssl rand -base64 32`.
+1. Create a Google OAuth web client and configure its consent screen. Add approved test users while the OAuth app remains in testing.
+2. Register `http://localhost:3000/api/auth/callback/google` as an authorized redirect URI. Register the equivalent HTTPS callback for production.
+3. Set `AUTH_GOOGLE_ID`, `AUTH_GOOGLE_SECRET`, and a random `AUTH_SECRET` in `.env.local` or your host's secret settings. Generate the secret with `openssl rand -base64 32`.
 4. Set `ORGANIZER_EMAILS` to a comma-separated list of approved Google account email addresses.
 
-Only verified Google accounts on this list may sign in. Every protected read/write also checks the current allowlist, so removing an email blocks its existing sessions after the server environment is updated. Use HTTPS in production. Do not put credentials in Git or send private keys through chat.
+Only verified Google accounts on the list may sign in. Every sheet operation checks authorization again. Update the deployed environment and restart/redeploy when changing the list. Contact names on the public hub do not automatically grant access. Never commit credentials or send private keys through chat.
 
-## Google Sheets setup
+## Connect the supplied payment template
 
-1. Enable the Google Sheets API in your Google Cloud project.
-2. Create a dedicated service account and credentials. Share only the payment spreadsheet with the service-account email as an Editor. Keep general access restricted. Give human organizers access separately if they need to open the sheet.
-3. Create a tab named `Payments` and put these exact headers in row 1, columns A–N. The following line is tab-separated and can be pasted into A1:
+1. Import **Paymet_Log_Template.xlsx** into Google Sheets as a native spreadsheet. Use a dedicated copy and keep sharing restricted.
+2. Keep the tab named **Payment Request**, with the original A1:K1 headers below. If you rename the tab, set `GOOGLE_SHEET_TAB` to the exact new name.
+3. Enable the Google Sheets API in your Google Cloud project. Create a dedicated service account and share only this spreadsheet with it as an Editor. Human organizers need their own sheet access if they use “Open Google Sheet.”
+4. Set `GOOGLE_SHEET_ID`, `GOOGLE_SERVICE_ACCOUNT_EMAIL`, and `GOOGLE_PRIVATE_KEY`. The private key may use escaped `\n` line breaks. Do not use `NEXT_PUBLIC_` variables for these settings.
+5. Sign in to `/organizers` and choose **Enable template tracking**. This writes headers and audit metadata in **R:Y**, preserving all original **A:Q** cells and formulas. It assigns IDs to existing real requests. R:Y must be empty or already contain this application's metadata.
+6. Add a test request in a dedicated test copy. Verify its field mapping, mark it completed after a test transfer record exists, and check the verification metadata.
 
-```text
-ID	Participant	Email	Amount	Currency	Paid on	Method	Reference	Notes	Status	Recorded by	Created at	Verified by	Verified at
-```
+### Exact field mapping
 
-4. Set `GOOGLE_SHEET_ID` (the ID between `/d/` and `/edit` in the sheet URL), `GOOGLE_SHEET_TAB`, `GOOGLE_SERVICE_ACCOUNT_EMAIL`, and `GOOGLE_PRIVATE_KEY`. The private key can use escaped `\n` line breaks.
-5. Sign in and record a test payment, confirm its row in the sheet, then verify it and check the verification columns. Use a dedicated test sheet first.
+| Column | Original header   | Portal field                                        |
+| ------ | ----------------- | --------------------------------------------------- |
+| A      | 요청자            | Requester                                           |
+| B      | 수취인 (받는사람) | Recipient                                           |
+| C      | 계좌종류          | Bank / payment type                                 |
+| D      | 계좌번호          | Account number / payment identifier, stored as text |
+| E      | 입금자명 (요청시) | Depositor name, if requested                        |
+| F      | Amount(USD)       | USD amount                                          |
+| G      | Amount(WON)       | KRW amount                                          |
+| H      | 사유              | Purpose                                             |
+| I      | 기한              | Due date, optional                                  |
+| J      | 완료일            | Completion date                                     |
+| K      | 비고              | Notes                                               |
 
-The app reads the sheet on each organizer-page request. Saves append a row with a UUID and pending status. Verification writes the status and verifier metadata. Values use RAW mode, so user-entered content is not interpreted as spreadsheet formulas. The log records payments received; it does not process transactions or prove bank settlement.
+Additional fields in R:Y: Record ID, Workflow status, Recorded by, Created at, Completed by, Verified by, Verified at, Receipt / reference.
+
+**Migration from the initial prototype:** the earlier `Payments` tab used a different participant-payment schema. Do not rename that tab and assume compatibility. Connect a separate imported copy of the supplied Payment Request template. No automatic conversion of the earlier log is performed.
+
+### Payment behavior
+
+- This tracks outgoing trek expenses and reimbursements. It does not collect participant fees or transfer money.
+- A new request starts as **Requested**. Record a completion date after payment to change it to **Completed**. Review transfer evidence, then mark it **Verified**. The verifier and timestamp are recorded. The same organizer may complete and verify; two-person approval is not enforced.
+- Example rows whose requester begins with `(예시)` are excluded, as are rows containing only `완료` markers or summary cells. Example account details are never seeded into the site.
+- Existing complete records can be read from the imported sheet. A completion date or a `완료` note implies Completed for records without workflow metadata. A missing completion date must be filled before verification.
+- Required fields on real imported requests must be populated. Invalid rows block loading instead of silently disappearing from financial totals.
+- USD and KRW amounts remain separate. If both are populated, both are treated as actual payment amounts, not currency equivalents.
+- Account identifiers use explicit string cells, preserving leading zeros. User-entered strings are not evaluated as spreadsheet formulas. Account details appear only in the authenticated ledger and the restricted sheet.
+- Optional conversion uses an organizer-entered comparison rate: `completed USD + completed KRW / KRW-per-USD`. It does not persist a rate or alter original amounts.
+- Original template summary formulas in M:P are retained for reference. They contain sample inputs and limited row ranges and **must not be used as current reconciliation totals** without revising them. The portal calculates totals from all valid real requests, excluding examples. Neither the template's sample exchange rate nor its sample budget is adopted as a live setting.
 
 ### Operational limits
 
-Keep the data tab append-only: do not sort, insert, or delete rows while the app is in use. Use filter views or a separate reporting tab. Verification addresses the row found during a read; Sheets does not provide transactional row locking, so simultaneous verification of the same record can overwrite verifier metadata. Direct sheet editors can also change audit fields. This is an MVP log, not an immutable accounting ledger. For stronger concurrency, immutable audit history, refunds, installment reconciliation, or automatic duplicate prevention, use a database as the primary ledger and export to Sheets.
+Keep the data tab append-only while the app is in use. Use filter views or a separate reporting tab instead of sorting, inserting, or deleting rows. Requests append after existing populated rows, including the original summary and stray completion markers. Updates locate an ID and then address its row; Sheets does not provide transactional row locking. Concurrent edits or verification of the same request can race. Coordinate initialization and edits among organizers.
 
-After an ambiguous network failure, inspect the sheet before resubmitting; an append may have succeeded even if the response did not arrive. Payment totals are not combined across currencies. Bank-account and card details should not be entered in notes.
+The form retains a request UUID when a save fails. A retry after an already-confirmed append does not add another row. Truly simultaneous requests and ambiguous network failures still require checking the sheet before retrying. This is not a transactional ledger or immutable audit trail. Direct sheet editors can change data and metadata. For stronger guarantees, use a database as the primary ledger and export to Sheets.
 
-## Content and deployment
+The portal does not edit or delete verified requests. Corrections require controlled spreadsheet maintenance and reconciliation. Do not include passwords, PINs, or card security codes in any field. Maintain restricted access for receipt links and financial records.
 
-Edit `app/page.tsx` to supply approved dates, itinerary, payment instructions, and organizer contacts. Existing trip details are explicitly pending or illustrative. The page identifies the trek as student-led and is not presented as an official Harvard University website. Participant information is public; do not publish private rosters, private meeting locations, or personal contact details without deciding their audience first.
+## Participant content
 
-Deploy to a Node.js host supporting Next.js, configure the environment variables there, register the production OAuth callback, then run the live integration checks below. This application requires a server and cannot be hosted as a static GitHub Pages site.
+Edit `content/trek.ts` for dates, city descriptions, itinerary, team contacts, and FAQs. `app/page.tsx` contains the arrival, accommodation, and fee sections. Current content distinguishes the confirmed trip dates from draft visits, disputed hotel choices, and unresolved train/bus arrangements. The public hub does not expose rosters, room allocations, or private financial records.
 
-## Checks
+The restricted Logistics review tab lists source discrepancies for organizers to resolve. The historical March 2026/Jeju tabs are not part of the current itinerary.
+
+## Deployment and verification
+
+Deploy to a Node.js host supporting Next.js, configure secrets, and register the production OAuth callback. This app requires a server; static GitHub Pages hosting is insufficient.
 
 ```sh
 npm test
@@ -58,12 +90,12 @@ npm run build
 npm run typecheck
 ```
 
-Automated checks cover payment validation, allowlist matching, and sheet field mapping. The production build checks TypeScript. Live Google integration still requires configured credentials and a test sheet. Verify these before launch:
+Tests cover authorization matching, the exact source header mapping, amount/date validation, example filtering, initialization preservation, retry behavior, completion/verification transitions, and currency totals. In-memory transport tests do not prove live Google integration. Before launch, test with actual credentials and a dedicated sheet:
 
-- An unapproved Google account cannot access organizer records.
-- An approved organizer can add a payment and see the same values in Sheets.
-- Verification records the organizer and timestamp.
-- Removed organizers cannot read or write using an existing session.
-- Sheet/network errors show failure rather than a false success.
+- Approved and unapproved Google accounts, plus revoking an existing session via the allowlist.
+- Template initialization without changes to A:Q.
+- Leading-zero account IDs and text beginning with `=` stored literally.
+- USD and KRW requests, completion, verification, and audit fields.
+- Sheet/network failures and retry reconciliation.
 
 References: [Auth.js Google provider](https://authjs.dev/getting-started/providers/google), [Google Sheets values API](https://developers.google.com/workspace/sheets/api/guides/values).

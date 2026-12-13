@@ -1,0 +1,143 @@
+import {
+  AUDIT_HEADERS,
+  TEMPLATE_HEADERS,
+  isRequestRow,
+  paymentSchema,
+  paymentToRow,
+  rowToPayment,
+  validDate,
+  type Cell,
+  type PaymentInput,
+  type Payment,
+} from "./payment-schema";
+export type CellWrite = { range: string; values: Cell[][] };
+export type SheetTransport = {
+  read: () => Promise<Cell[][]>;
+  append: (row: Cell[]) => Promise<void>;
+  write: (updates: CellWrite[]) => Promise<void>;
+};
+export function createPaymentStore(
+  transport: SheetTransport,
+  actor: string,
+  now = () => new Date().toISOString(),
+) {
+  async function inspect() {
+    const rows = await transport.read();
+    if (!TEMPLATE_HEADERS.every((h, i) => rows[0]?.[i] === h))
+      throw new Error(
+        "Expected the Payment Request template headers in A1:K1.",
+      );
+    const audit = rows[0]?.slice(17, 25) || [];
+    const ready = AUDIT_HEADERS.every((h, i) => audit[i] === h);
+    if (!ready && audit.some((v) => v !== "" && v != null))
+      throw new Error(
+        "R:Y contains other data. Use a dedicated copy of the template.",
+      );
+    const payments = rows
+      .slice(1)
+      .flatMap((r, i) => (isRequestRow(r) ? [rowToPayment(r, i + 2)] : []));
+    const ids = payments.map((p) => p.id).filter(Boolean);
+    if (new Set(ids).size !== ids.length)
+      throw new Error(
+        "Duplicate record IDs found. Resolve them before continuing.",
+      );
+    return { payments, ready: ready && payments.every((p) => p.id) };
+  }
+  async function requireReady() {
+    const s = await inspect();
+    if (!s.ready) throw new Error("Initialize the template before saving.");
+    return s;
+  }
+  return {
+    inspect,
+    async initialize() {
+      const s = await inspect();
+      const stamp = now();
+      const updates: CellWrite[] = [
+        { range: "R1:Y1", values: [AUDIT_HEADERS] },
+      ];
+      for (const p of s.payments)
+        if (!p.id)
+          updates.push({
+            range: `R${p.rowNumber}:Y${p.rowNumber}`,
+            values: [
+              [
+                crypto.randomUUID(),
+                p.status,
+                `Imported by ${actor}`,
+                stamp,
+                "",
+                "",
+                "",
+                p.reference,
+              ],
+            ],
+          });
+      await transport.write(updates);
+    },
+    async create(input: PaymentInput, id: string) {
+      if (
+        !/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(
+          id,
+        )
+      )
+        throw new Error("Invalid request ID.");
+      const parsed = paymentSchema.parse(input);
+      const s = await requireReady();
+      const existing = s.payments.find((p) => p.id === id);
+      if (existing) {
+        if (
+          Object.entries(parsed).some(
+            ([key, value]) => existing[key as keyof PaymentInput] !== value,
+          )
+        )
+          throw new Error(
+            "This request ID was already saved with different details.",
+          );
+        return;
+      } // A confirmed retry does not append a second row.
+      await transport.append(
+        paymentToRow({
+          ...parsed,
+          id,
+          status: "Requested",
+          completedOn: "",
+          recordedBy: actor,
+          createdAt: now(),
+          completedBy: "",
+          verifiedBy: "",
+          verifiedAt: "",
+        }),
+      );
+    },
+    async complete(id: string, date: string, reference: string) {
+      if (!validDate(date))
+        throw new Error("A valid completion date is required.");
+      if (reference.length > 500) throw new Error("Reference is too long.");
+      const s = await requireReady();
+      const p = s.payments.find((p) => p.id === id);
+      if (!p) throw new Error("Request not found.");
+      if (p.status === "Verified")
+        throw new Error("Verified payments cannot be changed.");
+      if (p.status === "Completed" && p.completedOn) return;
+      await transport.write([
+        { range: `J${p.rowNumber}`, values: [[date]] },
+        { range: `S${p.rowNumber}`, values: [["Completed"]] },
+        { range: `V${p.rowNumber}`, values: [[actor]] },
+        { range: `Y${p.rowNumber}`, values: [[reference]] },
+      ]);
+    },
+    async verify(id: string) {
+      const s = await requireReady();
+      const p = s.payments.find((p) => p.id === id);
+      if (!p) throw new Error("Request not found.");
+      if (p.status === "Verified") return;
+      if (p.status !== "Completed" || !p.completedOn)
+        throw new Error("Record the completion date before verifying.");
+      await transport.write([
+        { range: `S${p.rowNumber}`, values: [["Verified"]] },
+        { range: `W${p.rowNumber}:X${p.rowNumber}`, values: [[actor, now()]] },
+      ]);
+    },
+  };
+}

@@ -2,7 +2,6 @@ import Link from "next/link";
 import {
   ArrowUpRight,
   ArrowRight,
-  Compass,
   CalendarDays,
   Backpack,
   MessagesSquare,
@@ -10,12 +9,7 @@ import {
   LockKeyhole,
   Globe2,
 } from "lucide-react";
-const preparations = [
-  "Check your passport validity and entry requirements",
-  "Wait for confirmed dates before booking travel",
-  "Review the packing and arrival guide when published",
-  "Save the organizer contact details when announced",
-];
+import { trek, team, cities, itinerary, faqs } from "@/content/trek";
 export default function Home() {
   return (
     <>
@@ -41,7 +35,7 @@ export default function Home() {
         <section className="hero">
           <div className="hero-copy">
             <span className="eyebrow">
-              <span className="dot" /> A STUDENT-LED JOURNEY
+              <span className="dot" /> KOREA TREK 2027
             </span>
             <h1>
               A new perspective.
@@ -50,18 +44,18 @@ export default function Home() {
               <em>안녕하세요, Korea.</em>
             </h1>
             <p>
-              Discover Korea through its people, policy, and culture. Your home
-              base for everything Korea Trek.
+              Nine days across Seoul, Paju, Busan, and Gyeongju. Explore Korea’s
+              politics, economy, nature, and culture with the HKS community.
             </p>
-            <a className="button" href="#essentials">
-              Get trek-ready <ArrowRight size={17} />
+            <a className="button" href="#itinerary">
+              Explore the itinerary <ArrowRight size={17} />
             </a>
             <div className="hero-meta">
               <span>
-                <MapPin size={15} /> South Korea
+                <MapPin size={15} /> Four Korean cities
               </span>
               <span>
-                <CalendarDays size={15} /> Dates to be announced
+                <CalendarDays size={15} /> {trek.dates}
               </span>
             </div>
           </div>
@@ -86,171 +80,160 @@ export default function Home() {
             </div>
             <span className="art-korean">대한민국</span>
             <div className="art-caption">
-              <span>LEARN. CONNECT. EXPLORE.</span>
-              <b>One trek. Many perspectives.</b>
+              <span>SEOUL · PAJU · BUSAN · GYEONGJU</span>
+              <b>One trek. Four Korean cities.</b>
             </div>
-            <span className="art-number">01 / KOREA</span>
+            <span className="art-number">JANUARY 2027</span>
           </div>
         </section>
         <div className="notice">
-          <span className="notice-label">TREK UPDATE</span>
+          <span className="notice-label">BEFORE YOU TRAVEL</span>
           <p>
-            Planning is underway. Confirmed dates, program details, and
-            registration information will be posted here.
+            The dates are January 3–11, 2027. The daily program below is a
+            working draft; visits and travel arrangements may change.
           </p>
-          <a href="#updates">
-            Latest updates <ArrowRight size={15} />
+          <a href="#contacts">
+            Contact the team <ArrowRight size={15} />
           </a>
         </div>
         <section id="experience" className="section">
           <div className="section-heading">
             <div>
-              <span className="eyebrow">YOUR TREK, AT A GLANCE</span>
-              <h2>More than a destination.</h2>
+              <span className="eyebrow">ONE TREK, FOUR CITIES</span>
+              <h2>A closer look at Korea.</h2>
             </div>
             <p>
-              A space to prepare, stay connected, and make the most of the
-              journey together.
+              Policy conversations, industry visits, historic places, and time
+              together.
             </p>
           </div>
-          <div className="cards">
-            <a href="#itinerary" className="card">
-              <CalendarDays />
-              <span className="card-number">01</span>
-              <h3>The itinerary</h3>
-              <p>
-                Follow the journey, from policy conversations to cultural
-                experiences.
-              </p>
-              <span className="card-link">
-                Explore the program <ArrowUpRight size={17} />
-              </span>
-            </a>
-            <a href="#essentials" className="card">
-              <Backpack />
-              <span className="card-number">02</span>
-              <h3>Before you go</h3>
-              <p>
-                Your starting point for travel preparation, packing, and arrival
-                details.
-              </p>
-              <span className="card-link">
-                View essentials <ArrowUpRight size={17} />
-              </span>
-            </a>
-            <a href="#faq" className="card">
-              <MessagesSquare />
-              <span className="card-number">03</span>
-              <h3>Stay in the loop</h3>
-              <p>
-                Find answers to common questions and the latest organizer
-                updates.
-              </p>
-              <span className="card-link">
-                Find your answers <ArrowUpRight size={17} />
-              </span>
-            </a>
+          <div className="city-grid">
+            {cities.map((city, i) => (
+              <article className="card" key={city.name}>
+                <span className="city-korean">{city.korean}</span>
+                <span className="card-number">0{i + 1}</span>
+                <h3>{city.name}</h3>
+                <p>{city.description}</p>
+              </article>
+            ))}
           </div>
         </section>
-        <section id="itinerary" className="section itinerary">
-          <div>
-            <span className="eyebrow">THE JOURNEY AHEAD</span>
-            <h2>A closer look at Korea.</h2>
-            <p>
-              The program is being developed. Locations, visits, and timings
-              will appear here once confirmed.
-            </p>
-            <span className="tag">PROGRAM IN DEVELOPMENT</span>
+        <section id="itinerary" className="section schedule-section">
+          <div className="section-heading">
+            <div>
+              <span className="eyebrow">JANUARY 3–11, 2027</span>
+              <h2>Your day-by-day guide.</h2>
+            </div>
+            <span className="tag">DRAFT PROGRAM · KOREA LOCAL TIME</span>
           </div>
-          <div className="program-list">
-            {[
-              [
-                "01",
-                "Policy & public leadership",
-                "Conversations about governance and Korea’s place in the world.",
-              ],
-              [
-                "02",
-                "Innovation & industry",
-                "Perspectives on the ideas and institutions shaping the future.",
-              ],
-              [
-                "03",
-                "Culture & connection",
-                "Shared experiences that bring us closer to Korea and each other.",
-              ],
-            ].map(([n, t, d]) => (
-              <div key={n}>
-                <span>{n}</span>
-                <div>
-                  <h3>{t}</h3>
-                  <p>{d}</p>
+          <p className="schedule-intro">
+            Based on the organizing team’s working logistics plan. Named visits
+            and speakers are planned, not confirmed appointments. Exact meeting
+            times will be shared separately.
+          </p>
+          <div className="schedule">
+            {itinerary.map((day, i) => (
+              <details className="schedule-day" key={day.date} open={i === 0}>
+                <summary>
+                  <time dateTime={day.date}>{day.day}</time>
+                  <span className="day-heading">
+                    <b>{day.title}</b>
+                    <small>{day.city}</small>
+                  </span>
+                  <span className="expand">+</span>
+                </summary>
+                <div className="day-program">
+                  <div>
+                    <span>Morning</span>
+                    <p>{day.morning}</p>
+                  </div>
+                  <div>
+                    <span>Afternoon</span>
+                    <p>{day.afternoon}</p>
+                  </div>
+                  <div>
+                    <span>Evening</span>
+                    <p>{day.evening}</p>
+                  </div>
                 </div>
-                <Compass size={20} />
-              </div>
+              </details>
             ))}
-            <small>
-              Program themes are illustrative; visits are not yet confirmed.
-            </small>
           </div>
         </section>
         <section id="essentials" className="section">
           <div className="section-heading">
             <div>
-              <span className="eyebrow">BEFORE YOU TAKE OFF</span>
-              <h2>A little preparation goes a long way.</h2>
+              <span className="eyebrow">BEFORE YOU GO</span>
+              <h2>The essentials.</h2>
             </div>
             <Backpack size={32} />
           </div>
           <div className="essentials-grid">
             <div className="checklist">
-              {preparations.map((p, i) => (
-                <div key={p}>
+              {[
+                [
+                  "Participation",
+                  "Full participation is required. Students from Cambridge-area schools and significant others are welcome, subject to registration availability.",
+                ],
+                [
+                  "Arrival & departure",
+                  "The trek runs January 3–11. The working plan also contains January 2 pre-arrival arrangements; confirm your arrival, first hotel night, and departure timing before booking.",
+                ],
+                [
+                  "Accommodation",
+                  "Seoul, Haeundae in Busan, and a Bulguksa temple stay feature in the plan. The team will confirm hotel details and share room assignments privately.",
+                ],
+                [
+                  "Intercity transport",
+                  "Round-trip intercity travel is included according to the info session. Train versus bus arrangements remain to be finalized.",
+                ],
+                [
+                  "Entry & dietary needs",
+                  "Arrange your own entry requirements; visa sponsorship is not available. Share dietary restrictions with the team in advance.",
+                ],
+              ].map(([title, description], i) => (
+                <div key={title}>
                   <span>0{i + 1}</span>
-                  {p}
+                  <div>
+                    <strong>{title}</strong>
+                    <p>{description}</p>
+                  </div>
                 </div>
               ))}
             </div>
             <aside id="updates">
-              <span className="eyebrow">ANNOUNCEMENTS</span>
-              <h3>Welcome to your trek hub.</h3>
+              <span className="eyebrow">PARTICIPATION FEE</span>
+              <h2>{trek.fee}</h2>
               <p>
-                This is where the organizing team will share confirmed plans and
-                important updates.
+                The fee published in the info-session deck. Confirm the complete
+                inclusions and payment instructions with the team.
               </p>
               <hr />
-              <span className="tag">COMING SOON</span>
+              <h3>Single-room option</h3>
               <p>
-                Registration • Trip dates • Payment instructions • Organizer
-                contacts
+                The logistics budget lists a $500 USD supplement. Availability
+                and the final charge require organizer confirmation.
               </p>
+              <hr />
+              <h3>Registration & payments</h3>
+              <p>
+                Contact the team for current availability, deposit deadlines, or
+                confirmation of your participant payment.
+              </p>
+              <a className="button" href="#contacts">
+                Contact an organizer <ArrowRight size={15} />
+              </a>
             </aside>
           </div>
         </section>
         <section id="faq" className="section faq">
           <div>
-            <span className="eyebrow">GOOD TO KNOW</span>
-            <h2>A few common questions.</h2>
+            <span className="eyebrow">FROM THE INFO SESSION</span>
+            <h2>Your questions, answered.</h2>
+            <MessagesSquare size={28} />
           </div>
           <div>
-            {[
-              [
-                "When is the trek?",
-                "Dates are being finalized. Please wait for a confirmed announcement before making bookings.",
-              ],
-              [
-                "How do I register and pay?",
-                "Registration, costs, and payment instructions will be published by the organizing team. This site does not currently collect payments.",
-              ],
-              [
-                "Where will trip updates appear?",
-                "Check the announcements section of this hub. The team will add the official communication channel when it is confirmed.",
-              ],
-              [
-                "Who can access the organizer portal?",
-                "Only approved organizers can access the portal and its payment records. Participant-facing information is available on this page.",
-              ],
-            ].map(([q, a]) => (
+            {faqs.map(([q, a]) => (
               <details key={q}>
                 <summary>
                   {q}
@@ -258,6 +241,29 @@ export default function Home() {
                 </summary>
                 <p>{a}</p>
               </details>
+            ))}
+          </div>
+        </section>
+        <section id="contacts" className="section contacts">
+          <div className="section-heading">
+            <div>
+              <span className="eyebrow">MEET THE ORGANIZING TEAM</span>
+              <h2>We’re here to help.</h2>
+            </div>
+            <p>
+              Questions about the program, registration, or logistics? Reach out
+              using the contacts from the info session.
+            </p>
+          </div>
+          <div className="city-grid">
+            {team.map((person) => (
+              <article key={person.email}>
+                <span className="eyebrow">{person.program}</span>
+                <h3>{person.name}</h3>
+                <a href={`mailto:${person.email}`}>
+                  {person.email} <ArrowUpRight size={13} />
+                </a>
+              </article>
             ))}
           </div>
         </section>

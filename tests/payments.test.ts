@@ -4,35 +4,120 @@ import {
   paymentSchema,
   paymentToRow,
   rowToPayment,
+  TEMPLATE_HEADERS,
+  AUDIT_HEADERS,
+  isRequestRow,
+  summarizePayments,
+  type Cell,
+  type Payment,
 } from "../lib/payment-schema";
+import { createPaymentStore, type SheetTransport } from "../lib/payment-store";
 import { isOrganizer } from "../lib/access";
 const valid = {
-  participant: "Test Participant",
-  email: "test@example.com",
-  amount: "100.50",
-  currency: "USD",
-  paidOn: "2026-12-13",
-  method: "Bank transfer",
-  reference: "test-ref",
-  notes: "",
+  requester: "Test Organizer",
+  recipient: "Test Vendor",
+  accountType: "Test Bank",
+  accountNumber: "0012-3456",
+  depositorName: "Korea Trek",
+  amountUSD: "100.50",
+  amountKRW: "",
+  purpose: "Transport reimbursement",
+  dueDate: "2027-01-05",
+  notes: "Test only",
+  reference: "receipt-test",
 };
-test("only exact allowlisted emails may access organizer data", () => {
-  assert.equal(isOrganizer("User@Example.com", " user@example.com "), true);
-  assert.equal(isOrganizer("attacker@example.com", "user@example.com"), false);
-  assert.equal(isOrganizer("user@example.com", ""), false);
-  assert.equal(isOrganizer(null, "user@example.com"), false);
+const makePayment = (overrides: Partial<Payment> = {}): Payment => ({
+  ...paymentSchema.parse(valid),
+  id: crypto.randomUUID(),
+  status: "Requested",
+  completedOn: "",
+  recordedBy: "organizer@example.com",
+  createdAt: "2026-12-13T12:00:00Z",
+  completedBy: "",
+  verifiedBy: "",
+  verifiedAt: "",
+  ...overrides,
 });
-test("reject invalid amounts, dates, currencies and participant identities", () => {
+function memory(initial: Cell[][]) {
+  const rows = structuredClone(initial);
+  const writes: { range: string; values: Cell[][] }[] = [];
+  const transport: SheetTransport = {
+    async read() {
+      return structuredClone(rows);
+    },
+    async append(row) {
+      rows.push(structuredClone(row));
+    },
+    async write(updates) {
+      for (const update of updates) {
+        writes.push(update);
+        const m = /^([A-Z]+)(\d+)/.exec(update.range)!;
+        const column =
+          [...m[1]].reduce((n, c) => n * 26 + c.charCodeAt(0) - 64, 0) - 1;
+        const row = Number(m[2]) - 1;
+        for (let r = 0; r < update.values.length; r++) {
+          rows[row + r] ??= [];
+          for (let c = 0; c < update.values[r].length; c++)
+            rows[row + r][column + c] = update.values[r][c];
+        }
+      }
+    },
+  };
+  return {
+    rows,
+    writes,
+    transport,
+    store: createPaymentStore(
+      transport,
+      "organizer@example.com",
+      () => "2026-12-13T12:00:00Z",
+    ),
+  };
+}
+const readyHeader = () => [
+  ...TEMPLATE_HEADERS,
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  ...AUDIT_HEADERS,
+];
+test("only exact allowlisted accounts may access organizer data", () => {
+  assert.equal(isOrganizer("USER@example.com", " user@example.com "), true);
+  for (const email of ["attacker@example.com", "user@example.com.evil", null])
+    assert.equal(isOrganizer(email, "user@example.com"), false);
+  assert.equal(isOrganizer("user@example.com", ""), false);
+});
+test("template columns match all eleven original headers", () => {
+  assert.deepEqual(TEMPLATE_HEADERS, [
+    "요청자",
+    "수취인 (받는사람)",
+    "계좌종류",
+    "계좌번호",
+    "입금자명 (요청시)",
+    "Amount(USD)",
+    "Amount(WON)",
+    "사유",
+    "기한",
+    "완료일",
+    "비고",
+  ]);
+});
+test("reject missing payment details, invalid currency amounts and dates", () => {
   for (const patch of [
-    { amount: 0 },
-    { amount: -1 },
-    { amount: "NaN" },
-    { amount: 1.001 },
-    { amount: 1.5, currency: "KRW" },
-    { paidOn: "2026-02-30" },
-    { email: "not-an-email" },
-    { currency: "EUR" },
-    { participant: " " },
+    { requester: " " },
+    { recipient: "" },
+    { accountNumber: "" },
+    { purpose: "" },
+    { amountUSD: "", amountKRW: "" },
+    { amountUSD: "-1" },
+    { amountUSD: "0" },
+    { amountUSD: "NaN" },
+    { amountUSD: "0.001" },
+    { amountKRW: "1.5" },
+    { dueDate: "2027-02-30" },
   ])
     assert.equal(
       paymentSchema.safeParse({ ...valid, ...patch }).success,
@@ -40,16 +125,145 @@ test("reject invalid amounts, dates, currencies and participant identities", () 
       JSON.stringify(patch),
     );
   assert.equal(paymentSchema.safeParse(valid).success, true);
+  assert.equal(
+    paymentSchema.safeParse({
+      ...valid,
+      amountUSD: "",
+      amountKRW: "2590000",
+      dueDate: "",
+    }).success,
+    true,
+  );
 });
-test("sheet conversion preserves payment and audit data", () => {
-  const payment = {
-    ...paymentSchema.parse(valid),
-    id: "test-id",
-    status: "Pending" as const,
-    recordedBy: "organizer@example.com",
-    createdAt: "2026-12-13T12:00:00Z",
-    verifiedBy: "",
-    verifiedAt: "",
-  };
-  assert.deepEqual(rowToPayment(paymentToRow(payment).map(String)), payment);
+test("mapping preserves account identifiers and reserves summary columns", () => {
+  const p = makePayment();
+  const row = paymentToRow(p);
+  assert.equal(row[3], "0012-3456");
+  assert.equal(row[5], 100.5);
+  assert.equal(row[6], "");
+  assert.deepEqual(row.slice(11, 17), ["", "", "", "", "", ""]);
+  assert.equal(row[17], p.id);
+  assert.deepEqual(rowToPayment(row, 2), { ...p, rowNumber: 2 });
+});
+test("exclude source examples, orphan completion markers and summary-only rows", () => {
+  assert.equal(
+    isRequestRow(["(예시)Example", "Sample", "", "", "", 1800]),
+    false,
+  );
+  const marker: Cell[] = [];
+  marker[10] = "완료";
+  assert.equal(isRequestRow(marker), false);
+  const summary: Cell[] = [];
+  summary[12] = 1494.78;
+  summary[13] = 2590000;
+  assert.equal(isRequestRow(summary), false);
+});
+test("read imported completion dates and legacy completion notes", () => {
+  const row = paymentToRow(makePayment());
+  row[17] = "";
+  row[18] = "";
+  row[9] = 46300;
+  const p = rowToPayment(row, 3);
+  assert.match(p.completedOn, /^\d{4}-\d{2}-\d{2}$/);
+  assert.equal(p.status, "Completed");
+  row[9] = "";
+  row[10] = "완료";
+  assert.equal(rowToPayment(row, 3).status, "Completed");
+});
+test("initialization preserves A:Q and excludes example rows", async () => {
+  const actual = paymentToRow(makePayment());
+  actual[17] = "";
+  actual[18] = "";
+  actual[12] = "summary";
+  actual[13] = 999;
+  const m = memory([TEMPLATE_HEADERS, ["(예시)Example", "Sample"], actual]);
+  const before = m.rows.map((r) =>
+    Array.from({ length: 17 }, (_, i) => r[i] ?? null),
+  );
+  assert.equal((await m.store.inspect()).ready, false);
+  await m.store.initialize();
+  assert.deepEqual(
+    m.rows.map((r) => Array.from({ length: 17 }, (_, i) => r[i] ?? null)),
+    before,
+  );
+  assert.equal(m.rows[1][17], undefined);
+  const result = await m.store.inspect();
+  assert.equal(result.ready, true);
+  assert.equal(result.payments.length, 1);
+  assert.ok(result.payments[0].id);
+  assert.ok(m.writes.every((w) => w.range.startsWith("R")));
+});
+test("new requests require initialization and survive retries without duplicate append", async () => {
+  const m = memory([TEMPLATE_HEADERS]);
+  const id = crypto.randomUUID();
+  await assert.rejects(
+    m.store.create(paymentSchema.parse(valid), id),
+    /Initialize/,
+  );
+  await m.store.initialize();
+  await m.store.create(paymentSchema.parse(valid), id);
+  await m.store.create(paymentSchema.parse(valid), id);
+  const s = await m.store.inspect();
+  assert.equal(s.payments.length, 1);
+  assert.equal(s.payments[0].accountNumber, "0012-3456");
+  assert.equal(s.payments[0].status, "Requested");
+});
+test("completion precedes verification and audit writes never alter template summaries", async () => {
+  const p = makePayment();
+  const row = paymentToRow(p);
+  row[12] = "=SUM(G2:G100)";
+  const m = memory([readyHeader(), row]);
+  await assert.rejects(m.store.verify(p.id), /completion date/);
+  await assert.rejects(
+    m.store.complete(p.id, "2027-02-30", ""),
+    /valid completion/,
+  );
+  await m.store.complete(p.id, "2027-01-04", "receipt-123");
+  await m.store.verify(p.id);
+  const result = (await m.store.inspect()).payments[0];
+  assert.equal(result.status, "Verified");
+  assert.equal(result.completedOn, "2027-01-04");
+  assert.equal(result.completedBy, "organizer@example.com");
+  assert.equal(result.verifiedBy, "organizer@example.com");
+  assert.equal(result.reference, "receipt-123");
+  assert.equal(m.rows[1][12], "=SUM(G2:G100)");
+  await assert.rejects(
+    m.store.complete(p.id, "2027-01-05", "new"),
+    /cannot be changed/,
+  );
+});
+test("existing incompatible metadata and duplicate IDs block mutations", async () => {
+  const bad = readyHeader();
+  bad[17] = "Unrelated data";
+  await assert.rejects(memory([bad]).store.initialize(), /other data/);
+  const p = makePayment();
+  await assert.rejects(
+    memory([readyHeader(), paymentToRow(p), paymentToRow(p)]).store.inspect(),
+    /Duplicate/,
+  );
+});
+test("currency totals distinguish requested, completed, and verified amounts", () => {
+  const p = [
+    makePayment(),
+    makePayment({
+      amountUSD: null,
+      amountKRW: 200000,
+      status: "Completed",
+      completedOn: "2027-01-03",
+    }),
+    makePayment({
+      amountUSD: 50,
+      amountKRW: null,
+      status: "Verified",
+      completedOn: "2027-01-03",
+      verifiedBy: "reviewer@example.com",
+      verifiedAt: "2027-01-03T10:00:00Z",
+    }),
+  ];
+  assert.deepEqual(summarizePayments(p), {
+    all: { usd: 150.5, krw: 200000 },
+    requested: { usd: 100.5, krw: 0 },
+    completed: { usd: 50, krw: 200000 },
+    verified: { usd: 50, krw: 0 },
+  });
 });

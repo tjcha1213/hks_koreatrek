@@ -1,0 +1,39 @@
+# Source mapping and content decisions
+
+The user confirmed January 3–11, 2027 as the active trek. The supplied documents are references, not files for public distribution. No source workbook, private roster, room allocation, or sample account detail is committed.
+
+## Participant hub
+
+| Site content                                                                                  | Source                                            | Decision                                                                                                                                                                             |
+| --------------------------------------------------------------------------------------------- | ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| January 3–11, 2027                                                                            | Info-session deck slide 4; logistics `plan` D2:L3 | Use dates from the slide body and the user's confirmation, not the filename or “2026” cover label.                                                                                   |
+| Seoul, Paju, Busan, Gyeongju                                                                  | Deck slides 5–10                                  | Correct “Gyoengju” spelling to Gyeongju.                                                                                                                                             |
+| Politics/economy, nature, culture                                                             | Deck slide 6                                      | Use as trek themes.                                                                                                                                                                  |
+| January 3–10 daily activities                                                                 | Logistics `plan` D6:K32                           | Translate the working Korean schedule. All visits and speakers remain planned, not confirmed. Do not merge the historical Jeju itinerary into this plan.                             |
+| January 11                                                                                    | Deck slide 4; `plan` L2:L3                        | Date is the published end. The working plan contains no detailed events for that day; do not invent them.                                                                            |
+| January 2 pre-arrival uncertainty                                                             | Logistics `plan` C2:C37                           | Ask participants to confirm arrival and first-night coverage.                                                                                                                        |
+| $1,800 participation fee                                                                      | Deck slide 28; logistics `budget` B4              | Both sources support the fee. Do not invent a deposit amount or complete list of inclusions.                                                                                         |
+| $500 single-room supplement                                                                   | Logistics `budget` A5:B5                          | Mark subject to confirmation and availability.                                                                                                                                       |
+| Intercity travel included                                                                     | Deck slide 28                                     | Preserve inclusion but disclose train-versus-bus disagreement with `plan` H9:H17, J8:J10, K16:K23.                                                                                   |
+| Full participation, significant others, other schools, visa sponsorship, dietary restrictions | Deck slide 28                                     | Use FAQ statements. Refer visa applicants to official sources without asserting current immigration rules.                                                                           |
+| Organizing team and professional email addresses                                              | Deck slide 2                                      | Use listed names, programs, and professional contacts. Contact listing does not confer organizer access.                                                                             |
+| Registration status                                                                           | Deck slide 29                                     | Do not present the historical application window as currently open. The slide's weekday labels are inconsistent and no deadline time zone is given. Direct people to the organizers. |
+
+## Conflicts deliberately left unresolved
+
+- `eng.plan`, `plan_cleaned`, and `plan_cleaned_eng` describe the March/Jeju route and are excluded from the current program.
+- The January `plan` and `hotels` tabs disagree on the Busan property. The participant hub does not promise a particular hotel.
+- The deck advertises round-trip train tickets, while the January working plan uses bus transfers. The hub labels the final mode as pending.
+- Detailed institutional and speaker visits are plans, not confirmed invitations. Broader aspirational deck visits are not inserted as fixed appointments.
+- Meals and transport coverage have unresolved notes in the budget. Do not describe all meals or all local transportation as included.
+- The room-assignment tabs, `personal information`, `Visitor Information (eng)`, and actual payment rows are not public content.
+
+## Organizer payment system
+
+Authoritative structure: **Paymet_Log_Template.xlsx → Payment Request!A1:K1**. The logistics workbook contains a similarly named tab, but the user explicitly selected the standalone template as the payment-system reference.
+
+The A–K headers are preserved verbatim in code and tested. These fields describe **outgoing payment requests / reimbursements**, not participant receipts. The app adds workflow and audit fields in R:Y, leaving L:Q intact.
+
+Source template examples in rows 2–3 are marked `(예시)` and do not become real requests. Standalone `완료` markers without transaction details are not counted.
+
+The template's M10 rate is a sample, not a verified current exchange rate. N10 and O10 use different fixed ranges, so appending rows cannot be assumed to update all original summaries. N11 converts KRW to USD; P12 combines USD and converted KRW. P13/P14 use an unexplained sample budget and four-way allocation. The website reproduces only the meaningful conversion relationship using an explicitly entered rate. It does not adopt the sample budget, allocation, or rate as current trek settings. Original cells are preserved and marked as legacy references in the setup guide.

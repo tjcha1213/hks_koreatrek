@@ -1,11 +1,7 @@
 import { GoogleAuth } from "google-auth-library";
 import { requireOrganizer } from "./organizer";
-import {
-  HEADERS,
-  paymentToRow,
-  rowToPayment,
-  type PaymentInput,
-} from "./payment-schema";
+import { createPaymentStore, type CellWrite } from "./payment-store";
+import type { Cell, PaymentInput } from "./payment-schema";
 export function sheetsConfigured() {
   return !!(
     process.env.GOOGLE_SHEET_ID &&
@@ -13,13 +9,13 @@ export function sheetsConfigured() {
     process.env.GOOGLE_PRIVATE_KEY
   );
 }
-const range = () =>
-  `'${(process.env.GOOGLE_SHEET_TAB || "Payments").replaceAll("'", "''")}'`;
-async function request(
+const tabName = () => process.env.GOOGLE_SHEET_TAB || "Payment Request";
+const quotedTab = () => `'${tabName().replaceAll("'", "''")}'`;
+async function request<T>(
   path: string,
-  method: "GET" | "POST" | "PUT" = "GET",
+  method: "GET" | "POST" = "GET",
   data?: unknown,
-) {
+): Promise<T> {
   if (!sheetsConfigured()) throw new Error("Google Sheets is not configured.");
   const auth = new GoogleAuth({
     credentials: {
@@ -29,65 +25,87 @@ async function request(
     scopes: ["https://www.googleapis.com/auth/spreadsheets"],
   });
   const client = await auth.getClient();
-  const result = await client.request<{ values?: string[][] }>({
-    url: `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(process.env.GOOGLE_SHEET_ID!)}/${path}`,
-    method,
-    data,
-  });
-  return result.data;
+  return (
+    await client.request<T>({
+      url: `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(process.env.GOOGLE_SHEET_ID!)}${path}`,
+      method,
+      data,
+    })
+  ).data;
 }
-async function readRows() {
-  const result = await request(
-    `values/${encodeURIComponent(range() + "!A:N")}`,
+async function store() {
+  const actor = await requireOrganizer();
+  return createPaymentStore(
+    {
+      async read() {
+        return (
+          (
+            await request<{ values?: Cell[][] }>(
+              `/values/${encodeURIComponent(quotedTab() + "!A:Y")}?valueRenderOption=UNFORMATTED_VALUE&dateTimeRenderOption=SERIAL_NUMBER`,
+            )
+          ).values || []
+        );
+      },
+      async append(row: Cell[]) {
+        const metadata = await request<{
+          sheets: { properties: { sheetId: number; title: string } }[];
+        }>(`?fields=sheets.properties(sheetId,title)`);
+        const sheet = metadata.sheets.find(
+          (s) => s.properties.title === tabName(),
+        );
+        if (!sheet) throw new Error("Payment Request tab not found.");
+        // appendCells appends after existing content, including the template summary.
+        // Explicit stringValue preserves account IDs and prevents formula execution.
+        await request(":batchUpdate", "POST", {
+          requests: [
+            {
+              appendCells: {
+                sheetId: sheet.properties.sheetId,
+                rows: [
+                  {
+                    values: row.map((v) => ({
+                      userEnteredValue:
+                        typeof v === "number"
+                          ? { numberValue: v }
+                          : { stringValue: String(v ?? "") },
+                    })),
+                  },
+                ],
+                fields: "userEnteredValue",
+              },
+            },
+          ],
+        });
+      },
+      async write(updates: CellWrite[]) {
+        await request("/values:batchUpdate", "POST", {
+          valueInputOption: "RAW",
+          data: updates.map((u) => ({
+            ...u,
+            range: `${quotedTab()}!${u.range}`,
+          })),
+        });
+      },
+    },
+    actor,
   );
-  const rows = result.values || [];
-  if (!HEADERS.every((h, i) => rows[0]?.[i] === h))
-    throw new Error(
-      "Payment sheet headers do not match. Follow the setup guide.",
-    );
-  return rows;
 }
-export async function getPayments() {
-  await requireOrganizer();
-  return (await readRows())
-    .slice(1)
-    .filter((r) => r[0])
-    .map(rowToPayment)
-    .reverse();
+export async function getPaymentLog() {
+  return (await store()).inspect();
 }
-export async function appendPayment(input: PaymentInput) {
-  const email = await requireOrganizer();
-  await readRows();
-  const payment = {
-    ...input,
-    id: crypto.randomUUID(),
-    status: "Pending" as const,
-    recordedBy: email,
-    createdAt: new Date().toISOString(),
-    verifiedBy: "",
-    verifiedAt: "",
-  };
-  await request(
-    `values/${encodeURIComponent(range() + "!A:N")}:append?valueInputOption=RAW&insertDataOption=INSERT_ROWS`,
-    "POST",
-    { values: [paymentToRow(payment)] },
-  );
+export async function initializePaymentLog() {
+  return (await store()).initialize();
+}
+export async function appendPayment(input: PaymentInput, id: string) {
+  return (await store()).create(input, id);
+}
+export async function completePayment(
+  id: string,
+  date: string,
+  reference: string,
+) {
+  return (await store()).complete(id, date, reference);
 }
 export async function verifyPayment(id: string) {
-  const email = await requireOrganizer();
-  const rows = await readRows();
-  const index = rows.findIndex((r, i) => i > 0 && r[0] === id);
-  if (index < 1) throw new Error("Payment not found.");
-  if (rows[index][9] === "Verified") return;
-  // The data tab must remain append-only and unsorted; use a filter view for analysis.
-  await request("values:batchUpdate", "POST", {
-    valueInputOption: "RAW",
-    data: [
-      { range: `${range()}!J${index + 1}`, values: [["Verified"]] },
-      {
-        range: `${range()}!M${index + 1}:N${index + 1}`,
-        values: [[email, new Date().toISOString()]],
-      },
-    ],
-  });
+  return (await store()).verify(id);
 }

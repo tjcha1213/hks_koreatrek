@@ -736,3 +736,279 @@ td small {
     margin: 20px auto;
   }
 }
+.city-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+.city-korean {
+  font-size: 28px;
+  color: var(--red);
+  font-family: Georgia, serif;
+}
+.city-grid .card p {
+  min-height: 110px;
+}
+.schedule-section {
+  background: #edf0e7;
+}
+.schedule-intro {
+  max-width: 750px;
+  margin-bottom: 28px;
+}
+.schedule-day {
+  border-top: 1px solid #d1d8ca;
+  border-bottom: 0;
+  padding: 0;
+}
+.schedule-day:last-child {
+  border-bottom: 1px solid #d1d8ca;
+}
+.schedule-day summary {
+  align-items: center;
+  padding: 22px 0;
+}
+.schedule-day time {
+  width: 110px;
+  flex-shrink: 0;
+  font-size: 13px;
+  color: var(--red);
+}
+.day-heading {
+  flex: 1;
+  color: var(--ink);
+}
+.day-heading b {
+  font-size: 18px;
+  font-weight: 500;
+}
+.day-heading small {
+  display: block;
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 6px;
+}
+.expand {
+  font-size: 22px;
+}
+.day-program {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+  padding: 5px 0 23px 110px;
+}
+.day-program > div > span {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--red);
+}
+.day-program p {
+  font-size: 12px;
+}
+.checklist p {
+  margin-bottom: 0;
+  font-size: 12px;
+}
+.checklist strong {
+  font-weight: 500;
+}
+.contacts {
+  background: #efebe3;
+}
+.contacts article {
+  border-top: 1px solid #c9cbbf;
+  padding-top: 24px;
+}
+.contacts h3 {
+  font-size: 17px;
+}
+.contacts a {
+  font-size: 10px;
+  overflow-wrap: anywhere;
+}
+.contacts a svg {
+  vertical-align: middle;
+}
+.ledger-toolbar {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+.ledger-toolbar input,
+.ledger-toolbar select,
+.fx-input {
+  padding: 10px;
+  border: 1px solid var(--line);
+  background: white;
+  color: var(--ink);
+}
+.ledger-toolbar input {
+  flex: 1;
+  min-width: 170px;
+}
+.ledger-stats {
+  grid-template-columns: repeat(4, 1fr);
+}
+.ledger-stats strong {
+  font-size: 23px;
+}
+.money-pair {
+  display: flex;
+  gap: 12px;
+}
+.money-pair > label {
+  width: 50%;
+}
+.ledger-table {
+  white-space: normal;
+  min-width: 720px;
+}
+.ledger-table td {
+  vertical-align: top;
+}
+.ledger-table details {
+  padding: 8px 0;
+  border: 0;
+}
+.ledger-table summary {
+  font-size: 10px;
+  text-decoration: underline;
+}
+.ledger-table .button {
+  padding: 8px 10px;
+  font-size: 10px;
+}
+.ledger-table input {
+  max-width: 150px;
+  padding: 6px;
+  border: 1px solid var(--line);
+}
+.ledger-table .status {
+  white-space: nowrap;
+}
+.payment-actions {
+  display: grid;
+  gap: 8px;
+}
+.row-details {
+  font-size: 11px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+  max-width: 240px;
+}
+.template-note {
+  border-left: 3px solid var(--red);
+  padding: 4px 18px;
+  margin: 22px 0;
+}
+.template-note p {
+  margin: 7px 0;
+  font-size: 12px;
+}
+.fx-summary {
+  padding: 20px;
+  border: 1px solid var(--line);
+  margin: 24px 0;
+}
+.fx-summary label {
+  font-size: 12px;
+}
+.fx-summary p {
+  font-size: 12px;
+}
+.portal-tabs {
+  display: flex;
+  gap: 20px;
+  border-bottom: 1px solid var(--line);
+  margin: 22px 0;
+}
+.portal-tabs a {
+  padding: 12px 0;
+  font-size: 12px;
+}
+.portal-tabs a[aria-current="page"] {
+  border-bottom: 2px solid var(--red);
+  color: var(--red);
+}
+.ops-list {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: repeat(2, 1fr);
+}
+.ops-list article {
+  padding: 25px;
+  border: 1px solid var(--line);
+}
+.ops-list p {
+  font-size: 12px;
+}
+.ops-list h3 {
+  margin-top: 0;
+}
+.form-hint {
+  font-size: 10px !important;
+  line-height: 1.5 !important;
+}
+.status.completed {
+  background: #e3e9ef;
+}
+.overdue {
+  color: var(--red);
+}
+@media (max-width: 900px) {
+  .city-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ledger-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .day-program {
+    padding-left: 0;
+  }
+  .city-grid .card p {
+    min-height: 60px;
+  }
+}
+@media (max-width: 600px) {
+  .city-grid,
+  .ops-list {
+    grid-template-columns: 1fr;
+  }
+  .city-grid .card p {
+    min-height: 0;
+  }
+  .day-program {
+    grid-template-columns: 1fr;
+    gap: 5px;
+  }
+  .schedule-day time {
+    width: 78px;
+    font-size: 11px;
+  }
+  .day-heading b {
+    font-size: 15px;
+  }
+  .schedule-day summary {
+    gap: 10px;
+  }
+  .ledger-stats strong {
+    font-size: 20px;
+  }
+  .contacts a {
+    font-size: 12px;
+  }
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

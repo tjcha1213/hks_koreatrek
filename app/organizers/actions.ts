@@ -1,19 +1,37 @@
 "use server";
 import { revalidatePath } from "next/cache";
 import { signIn, signOut } from "@/auth";
-import { paymentSchema } from "@/lib/payment-schema";
-import { appendPayment, verifyPayment } from "@/lib/sheets";
+import { paymentSchema, validDate } from "@/lib/payment-schema";
+import {
+  appendPayment,
+  completePayment,
+  initializePaymentLog,
+  verifyPayment,
+} from "@/lib/sheets";
 import { requireOrganizer } from "@/lib/organizer";
+export type ActionState = { error?: string; success?: string };
 export async function login() {
   await signIn("google", { redirectTo: "/organizers" });
 }
 export async function logout() {
   await signOut({ redirectTo: "/" });
 }
+export async function initialize(_state: ActionState): Promise<ActionState> {
+  try {
+    await initializePaymentLog();
+  } catch {
+    return {
+      error:
+        "Could not initialize the template. Check the headers and confirm R:Y is empty. No source data should be moved.",
+    };
+  }
+  revalidatePath("/organizers");
+  return { success: "Template connected. Payment requests are ready." };
+}
 export async function addPayment(
-  _state: { error?: string; success?: string },
+  _state: ActionState,
   form: FormData,
-): Promise<{ error?: string; success?: string }> {
+): Promise<ActionState> {
   try {
     await requireOrganizer();
   } catch {
@@ -21,31 +39,52 @@ export async function addPayment(
   }
   const parsed = paymentSchema.safeParse(Object.fromEntries(form));
   if (!parsed.success) return { error: parsed.error.issues[0].message };
+  const id = String(form.get("requestId") || "");
   try {
-    await appendPayment(parsed.data);
+    await appendPayment(parsed.data, id);
   } catch {
     return {
       error:
-        "Could not confirm the save. Check the sheet before retrying to avoid a duplicate entry.",
+        "Save could not be confirmed. Check the sheet, then retry this same form if needed. Do not start a second request.",
     };
   }
   revalidatePath("/organizers");
-  return { success: "Payment saved to Google Sheets. Awaiting verification." };
+  return { success: "Payment request saved to Google Sheets." };
+}
+export async function complete(
+  _state: ActionState,
+  form: FormData,
+): Promise<ActionState> {
+  const id = String(form.get("id") || ""),
+    date = String(form.get("completedOn") || ""),
+    reference = String(form.get("reference") || "").trim();
+  if (!id || !validDate(date))
+    return { error: "Enter a valid completion date." };
+  try {
+    await completePayment(id, date, reference);
+  } catch {
+    return {
+      error:
+        "Completion could not be confirmed. Refresh and check the sheet before retrying.",
+    };
+  }
+  revalidatePath("/organizers");
+  return { success: "Payment marked completed. It is ready for verification." };
 }
 export async function verify(
-  _state: { error?: string; success?: string },
+  _state: ActionState,
   form: FormData,
-): Promise<{ error?: string; success?: string }> {
-  const id = form.get("id");
-  if (typeof id !== "string" || !id) return { error: "Invalid payment." };
+): Promise<ActionState> {
+  const id = String(form.get("id") || "");
+  if (!id) return { error: "Invalid request." };
   try {
     await verifyPayment(id);
   } catch {
     return {
       error:
-        "Verification could not be confirmed. Refresh and check the sheet.",
+        "Verification failed. A completed payment and completion date are required. Refresh and check the sheet.",
     };
   }
   revalidatePath("/organizers");
-  return { success: "Verified" };
+  return { success: "Payment verified." };
 }
