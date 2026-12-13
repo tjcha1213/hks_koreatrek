@@ -38,7 +38,7 @@ export function PaymentDashboard({
   const [status, setStatus] = useState<DashboardFilter>("All");
   const [query, setQuery] = useState("");
   const [currency, setCurrency] = useState("All");
-  const [sort, setSort] = useState<PaymentSort>("newest");
+  const [sort, setSort] = useState<PaymentSort>("sheet");
   const [rate, setRate] = useState("");
   const [notice, setNotice] = useState("");
   const dialog = useRef<HTMLDialogElement>(null);
@@ -65,7 +65,7 @@ export function PaymentDashboard({
     setStatus("All");
     setQuery("");
     setCurrency("All");
-    setSort("newest");
+    setSort("sheet");
   }
   const cards = [
     {
@@ -225,6 +225,7 @@ export function PaymentDashboard({
               value={sort}
               onChange={(e) => setSort(e.target.value as PaymentSort)}
             >
+              <option value="sheet">Sheet order (top to bottom)</option>
               <option value="newest">Newest first</option>
               <option value="due">Due date</option>
               <option value="usd">USD amount</option>

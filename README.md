@@ -56,7 +56,7 @@ Additional fields in R:Y: Record ID, Workflow status, Recorded by, Created at, C
 
 ### Organizer dashboard
 
-The organizer landing page opens directly to the payment dashboard. Four clickable cards show all requests, awaiting payment, needs verification, and verified records, with separate USD/KRW totals. Cards and status/currency/search filters narrow the full-width payment log. Sort by newest, due date, or currency amount. Overdue detection uses the date in Korea and applies only to unpaid requests.
+The organizer landing page opens directly to the payment dashboard. Four clickable cards show all requests, awaiting payment, needs verification, and verified records, with separate USD/KRW totals. Cards and status/currency/search filters narrow the full-width payment log. The default order matches sheet rows from top to bottom. You can also sort by newest, due date, or currency amount. Overdue detection uses the date in Korea and applies only to unpaid requests.
 
 Choose **New request** (or **Add first request**) to open the form. Closing the dialog retains the draft while the page remains mounted. Saving closes the form, refreshes the log, and shows a confirmation. Each row's **View** control exposes payment instructions, audit history, and the next completion/verification action. The mobile layout presents table rows as labeled cards.
 
@@ -82,7 +82,7 @@ The organizer ledger reloads from Google Sheets when opened, after a portal writ
 
 ### Operational limits
 
-Keep the data tab append-only while the app is in use. Use filter views or a separate reporting tab instead of sorting, inserting, or deleting rows. Requests append after existing populated rows, including the original summary and stray completion markers. Updates locate an ID and then address its row; Sheets does not provide transactional row locking. Concurrent edits or verification of the same request can race. Coordinate initialization and edits among organizers.
+Keep existing request rows in place while the app is in use. Use filter views or a separate reporting tab instead of sorting, inserting, or deleting rows. New requests use the first available request row from row 2 downward, skipping example rows, existing requests, and other notes. A standalone template `완료` marker can be replaced. Only A:K and R:Y are written; L:Q summary cells are preserved. Writers within one server process are serialized to avoid selecting the same available row. Multiple server instances and direct spreadsheet edits still require coordination. Updates locate an ID and then address its row; Sheets does not provide transactional row locking. Concurrent edits or verification of the same request can race. Coordinate initialization and edits among organizers.
 
 The form retains a request UUID when a save fails. A retry after an already-confirmed append does not add another row. Truly simultaneous requests and ambiguous network failures still require checking the sheet before retrying. This is not a transactional ledger or immutable audit trail. Direct sheet editors can change data and metadata. For stronger guarantees, use a database as the primary ledger and export to Sheets.
 

@@ -124,3 +124,15 @@ test("sorting preserves input data and handles missing due dates and currencies"
   );
   assert.equal(payments[0].id, "unpaid");
 });
+
+test("sheet order displays records from top to bottom regardless of creation date", () => {
+  const rows = [
+    make("bottom", { rowNumber: 7, createdAt: "2027-01-01T00:00:00Z" }),
+    make("top", { rowNumber: 4, createdAt: "2027-01-03T00:00:00Z" }),
+    make("middle", { rowNumber: 5, createdAt: "2027-01-02T00:00:00Z" }),
+  ];
+  assert.deepEqual(
+    filterPayments(rows, { ...options, sort: "sheet" }).map((p) => p.id),
+    ["top", "middle", "bottom"],
+  );
+});

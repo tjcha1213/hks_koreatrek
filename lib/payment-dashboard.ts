@@ -4,7 +4,7 @@ import {
   summarizePayments,
 } from "./payment-schema";
 export type DashboardFilter = "All" | PaymentStatus | "Overdue";
-export type PaymentSort = "newest" | "due" | "usd" | "krw";
+export type PaymentSort = "sheet" | "newest" | "due" | "usd" | "krw";
 export function koreaDate(now: Date) {
   const parts = new Intl.DateTimeFormat("en-US", {
     timeZone: "Asia/Seoul",
@@ -62,6 +62,12 @@ export function filterPayments(
           .includes(query),
     )
     .sort((a, b) => {
+      if (options.sort === "sheet")
+        return (
+          (a.rowNumber ?? Number.MAX_SAFE_INTEGER) -
+            (b.rowNumber ?? Number.MAX_SAFE_INTEGER) ||
+          a.createdAt.localeCompare(b.createdAt)
+        );
       if (options.sort === "due")
         return (a.dueDate || "9999-12-31").localeCompare(
           b.dueDate || "9999-12-31",

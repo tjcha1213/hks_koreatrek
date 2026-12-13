@@ -2,6 +2,11 @@ import { GoogleAuth } from "google-auth-library";
 import { requireOrganizer } from "./organizer";
 import { createPaymentStore, type CellWrite } from "./payment-store";
 import type { Cell, PaymentInput } from "./payment-schema";
+import {
+  firstAvailablePaymentRow,
+  paymentRowWrites,
+  withPaymentWriteLock,
+} from "./payment-placement";
 export function sheetsConfigured() {
   return !!(
     process.env.GOOGLE_SHEET_ID &&
@@ -47,35 +52,38 @@ async function store() {
         );
       },
       async append(row: Cell[]) {
-        const metadata = await request<{
-          sheets: { properties: { sheetId: number; title: string } }[];
-        }>(`?fields=sheets.properties(sheetId,title)`);
-        const sheet = metadata.sheets.find(
-          (s) => s.properties.title === tabName(),
+        await withPaymentWriteLock(
+          `${process.env.GOOGLE_SHEET_ID}:${tabName()}`,
+          async () => {
+            // Read formulas too so an apparently blank formula cell is not reused.
+            const rows =
+              (
+                await request<{ values?: Cell[][] }>(
+                  `/values/${encodeURIComponent(quotedTab() + "!A:Y")}?valueRenderOption=FORMULA`,
+                )
+              ).values || [];
+            const existing = rows.find((r) => r[17] === row[17]);
+            if (existing) {
+              if (
+                [0, 1, 2, 3, 4, 5, 6, 7, 8, 10, 24].some(
+                  (i) => String(existing[i] ?? "") !== String(row[i] ?? ""),
+                )
+              )
+                throw new Error(
+                  "Request ID already saved with different data.",
+                );
+              return;
+            }
+            const rowNumber = firstAvailablePaymentRow(rows);
+            await request("/values:batchUpdate", "POST", {
+              valueInputOption: "RAW",
+              data: paymentRowWrites(rowNumber, row).map((u) => ({
+                ...u,
+                range: `${quotedTab()}!${u.range}`,
+              })),
+            });
+          },
         );
-        if (!sheet) throw new Error("Payment Request tab not found.");
-        // appendCells appends after existing content, including the template summary.
-        // Explicit stringValue preserves account IDs and prevents formula execution.
-        await request(":batchUpdate", "POST", {
-          requests: [
-            {
-              appendCells: {
-                sheetId: sheet.properties.sheetId,
-                rows: [
-                  {
-                    values: row.map((v) => ({
-                      userEnteredValue:
-                        typeof v === "number"
-                          ? { numberValue: v }
-                          : { stringValue: String(v ?? "") },
-                    })),
-                  },
-                ],
-                fields: "userEnteredValue",
-              },
-            },
-          ],
-        });
       },
       async write(updates: CellWrite[]) {
         await request("/values:batchUpdate", "POST", {
