@@ -10,7 +10,24 @@ export const metadata: Metadata = {
 };
 export default function PeoplePage() {
   return (
-    <ExploreLayout section="people">
+    <ExploreLayout
+      section="people"
+      bottomSection={
+        <section id="organizing-team" className="section contacts">
+          <div className="section-heading">
+            <div>
+              <span className="eyebrow">YOUR FIRST POINT OF CONTACT</span>
+              <h2>The organizing team.</h2>
+            </div>
+            <p>
+              For registration, dietary needs, or details about the program,
+              reach out to the team.
+            </p>
+          </div>
+          <OrganizerCards />
+        </section>
+      }
+    >
       <div className="guide-notice">
         Guest meetings and institutional visits are planned, not confirmed
         appointments. The team will share final speakers and venues.
@@ -103,19 +120,6 @@ export default function PeoplePage() {
             </article>
           ))}
         </div>
-      </section>
-      <section id="organizing-team" className="section contacts">
-        <div className="section-heading">
-          <div>
-            <span className="eyebrow">YOUR FIRST POINT OF CONTACT</span>
-            <h2>The organizing team.</h2>
-          </div>
-          <p>
-            For registration, dietary needs, or details about the program, reach
-            out to the team.
-          </p>
-        </div>
-        <OrganizerCards />
       </section>
     </ExploreLayout>
   );

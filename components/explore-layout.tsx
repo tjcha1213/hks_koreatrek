@@ -7,9 +7,11 @@ import { ExploreLinks } from "./explore-links";
 export function ExploreLayout({
   section,
   children,
+  bottomSection,
 }: {
   section: ExploreSlug;
   children: React.ReactNode;
+  bottomSection?: React.ReactNode;
 }) {
   const info = exploreSections.find((s) => s.slug === section)!;
   return (
@@ -46,6 +48,7 @@ export function ExploreLayout({
         </section>
         {children}
         <ExploreLinks current={section} />
+        {bottomSection}
       </main>
       <SiteFooter />
     </>
