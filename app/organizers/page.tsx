@@ -2,7 +2,7 @@ import { LogisticsDashboard } from "@/components/logistics-dashboard";
 import { getLogisticsLog } from "@/lib/logistics-store";
 import { getTranslator } from "@/lib/i18n-server";
 import Link from "next/link";
-import { LockKeyhole } from "lucide-react";
+import { LockKeyhole, ExternalLink } from "lucide-react";
 import { auth } from "@/auth";
 import { SiteHeader } from "@/components/site-header";
 import { authConfigured, isOrganizer } from "@/lib/access";
@@ -80,9 +80,22 @@ export default async function Organizers({
                   {session!.user!.email}
                 </span>
               </div>
-              <form action={logout}>
-                <button className="button secondary">{t("Sign out")}</button>
-              </form>
+              <div className="ledger-actions">
+                {process.env.GOOGLE_SHEET_ID && (
+                  <a
+                    className="button"
+                    href={`https://docs.google.com/spreadsheets/d/${encodeURIComponent(process.env.GOOGLE_SHEET_ID)}/edit`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {t("Open Google Sheet")}{" "}
+                    <ExternalLink size={16} aria-hidden="true" />
+                  </a>
+                )}
+                <form action={logout}>
+                  <button className="button secondary">{t("Sign out")}</button>
+                </form>
+              </div>
             </div>
             <nav className="portal-tabs">
               <Link
