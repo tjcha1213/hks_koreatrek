@@ -6,6 +6,10 @@
   --green: #243e32;
   --line: #dedfd5;
   --red: #a13c38;
+  --trek-navy: #202d65;
+  --trek-blue: #2d5da8;
+  --trek-red: #c74735;
+  --trek-gold: #e7b52c;
 }
 * {
   box-sizing: border-box;
@@ -87,13 +91,19 @@ footer {
   letter-spacing: 1.6px;
   margin-top: 6px;
 }
-.brand-mark {
-  font:
-    30px "Korea Myeongjo",
-    Georgia;
-  background: var(--red);
-  color: white;
-  padding: 6px 10px;
+.site-header .brand {
+  color: var(--trek-red);
+}
+.site-header .brand b,
+.site-header .brand small {
+  color: var(--trek-navy);
+}
+.brand-logo {
+  display: block;
+  width: 72px;
+  height: 72px;
+  flex-shrink: 0;
+  object-fit: contain;
 }
 .header nav {
   display: flex;
@@ -2463,8 +2473,9 @@ html {
     font-size: 7px;
     letter-spacing: 1px;
   }
-  .site-header .brand-mark {
-    font-size: 26px;
+  .site-header .brand-logo {
+    width: 54px;
+    height: 54px;
   }
   .mobile-menu-toggle {
     font-size: 12px;
@@ -2796,10 +2807,10 @@ body {
   gap: 12px;
   max-width: 290px;
   padding: 9px 20px 9px 9px;
-  border: 1px solid #c9cfbf;
+  border: 1px solid var(--trek-blue);
   border-radius: 48px;
-  background: #fffef9;
-  color: var(--ink);
+  background: var(--trek-navy);
+  color: #fffef9;
   box-shadow: 0 5px 24px #172e2826;
   cursor: pointer;
   text-align: left;
@@ -2812,14 +2823,15 @@ body {
   height: 54px;
   padding: 3px;
   border-radius: 50%;
-  background: conic-gradient(var(--red) var(--dial-progress), #e4e7dc 0);
+  background: conic-gradient(var(--trek-gold) var(--dial-progress), #6875a5 0);
 }
 .dial-ring > span {
   display: grid;
   place-items: center;
   width: 100%;
   height: 100%;
-  background: var(--paper);
+  background: var(--trek-blue);
+  color: #fffef9;
   border-radius: 50%;
 }
 .dial-location {
@@ -2831,7 +2843,7 @@ body {
 .dial-location small {
   font-size: 9px;
   letter-spacing: 1.4px;
-  color: var(--muted);
+  color: #e1e5f3;
 }
 .dial-location strong {
   font-size: 14px;
@@ -2841,7 +2853,7 @@ body {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  color: var(--muted);
+  color: #e1e5f3;
   font-size: 11px;
 }
 .dial-panel {
@@ -2876,7 +2888,7 @@ body {
   place-items: center;
   background: transparent;
   border: 1px solid var(--line);
-  color: var(--ink);
+  color: var(--trek-navy);
   border-radius: 50%;
   width: 44px;
   height: 44px;
@@ -2900,9 +2912,9 @@ body {
   font-size: 12px;
 }
 .dial-pages a[aria-current] {
-  background: var(--green);
+  background: var(--trek-navy);
   color: white;
-  border-color: var(--green);
+  border-color: var(--trek-navy);
 }
 .dial-stops {
   border-top: 1px solid var(--line);
@@ -2921,8 +2933,8 @@ body {
 }
 .dial-stops a[aria-current] {
   background: #f5eae6;
-  color: #8e302d;
-  border-left-color: var(--red);
+  color: #993326;
+  border-left-color: var(--trek-red);
   font-weight: 600;
 }
 .dial-shortcuts {
@@ -3231,4 +3243,20 @@ section[tabindex="-1"]:focus {
   background: white;
   color: var(--ink);
   font: inherit;
+}
+
+.dial-location small {
+  color: #f3cd67;
+}
+.dial-panel {
+  color: var(--trek-navy);
+  border-top: 4px solid var(--trek-gold);
+}
+.dial-panel .eyebrow {
+  color: #993326;
+}
+.dial-toggle:focus-visible,
+.dial-panel a:focus-visible,
+.dial-panel button:focus-visible {
+  outline: 3px solid var(--trek-blue);
 }

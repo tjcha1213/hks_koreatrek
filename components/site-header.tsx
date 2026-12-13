@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
@@ -14,7 +15,15 @@ export function SiteHeader() {
   return (
     <header className="header site-header">
       <Link className="brand" href="/" onClick={close}>
-        <span className="brand-mark">韓</span>
+        <Image
+          className="brand-logo"
+          src="/images/brand/korea-trek-gat.png"
+          alt=""
+          width={72}
+          height={72}
+          sizes="(max-width: 700px) 54px, 72px"
+          priority
+        />
         <span>
           HKS <b>KOREA TREK</b>
           <small>
