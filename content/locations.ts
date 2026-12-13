@@ -147,7 +147,7 @@ export function filterLocations(city: string, day: string) {
   );
 }
 export function mapsLink(place: TrekLocation) {
-  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(place.coordinates.join(","))}`;
+  return `https://www.google.com/maps/search/?api=1&hl=en&query=${encodeURIComponent(place.coordinates.join(","))}`;
 }
 export function locationDates(place: TrekLocation) {
   return place.days.map((d) => `Jan ${Number(d.slice(-2))}`).join("–");

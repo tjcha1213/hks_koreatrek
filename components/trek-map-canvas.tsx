@@ -1,5 +1,6 @@
 "use client";
 import L from "leaflet";
+import { routeFrame, type DayRoute } from "@/content/routes";
 import { useEffect, useRef, useState } from "react";
 import {
   CITY_COLORS,
@@ -13,18 +14,32 @@ export default function TrekMapCanvas({
   onSelect,
   resetKey,
   selectionKey,
+  route,
+  progress,
+  routeFocusKey,
+  onRouteSelect,
 }: {
   places: TrekLocation[];
   selectedId: string | null;
   onSelect: (id: string) => void;
   resetKey: number;
   selectionKey: number;
+  route: DayRoute | null;
+  progress: number;
+  routeFocusKey: number;
+  onRouteSelect: (index: number) => void;
 }) {
   const container = useRef<HTMLDivElement>(null);
   const map = useRef<L.Map | null>(null);
   const markers = useRef(new Map<string, L.Marker>());
   const select = useRef(onSelect);
   const selected = useRef(selectedId);
+  const routeLayer = useRef<L.LayerGroup | null>(null);
+  const routeLine = useRef<L.Polyline | null>(null);
+  const routeMarkers = useRef<L.Marker[]>([]);
+  const routeCursor = useRef<L.CircleMarker | null>(null);
+  const routeSelect = useRef(onRouteSelect);
+  routeSelect.current = onRouteSelect;
   useEffect(() => {
     selected.current = selectedId;
   }, [selectedId]);
@@ -38,14 +53,22 @@ export default function TrekMapCanvas({
       scrollWheelZoom: false,
     }).setView([36.5, 127.8], 7);
     map.current = instance;
-    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-      maxZoom: 19,
-      attribution:
-        '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
-    })
-      .on("tileerror", () => setTileError(true))
-      .on("tileload", () => setTileError(false))
-      .addTo(instance);
+    const attribution =
+      'Tiles &copy; <a href="https://www.esri.com/">Esri</a>, HERE, Garmin, &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, GIS user community';
+    for (const layer of ["Base", "Reference"]) {
+      L.tileLayer(
+        `https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_${layer}/MapServer/tile/{z}/{y}/{x}`,
+        {
+          maxZoom: 19,
+          maxNativeZoom: 16,
+          attribution: layer === "Base" ? attribution : "",
+          pane: layer === "Reference" ? "overlayPane" : "tilePane",
+        },
+      )
+        .on("tileerror", () => setTileError(true))
+        .on("tileload", () => setTileError(false))
+        .addTo(instance);
+    }
     const observer = new ResizeObserver(() => {
       instance.invalidateSize({ pan: false });
       const marker = selected.current
@@ -130,6 +153,94 @@ export default function TrekMapCanvas({
     instance.setView(marker.getLatLng(), 14, { animate: false });
     marker.openPopup();
   }, [selectedId, selectionKey, places]);
+  useEffect(() => {
+    const instance = map.current;
+    if (!instance) return;
+    routeLayer.current?.remove();
+    routeLayer.current = null;
+    routeMarkers.current = [];
+    routeLine.current = null;
+    routeCursor.current = null;
+    if (!route?.points.length) return;
+    instance.closePopup();
+    const layer = L.layerGroup().addTo(instance);
+    routeLayer.current = layer;
+    const coordinates = route.points.map((p) => p.coordinates);
+    L.polyline(coordinates, {
+      color: "#243e32",
+      weight: 4,
+      opacity: 0.28,
+      dashArray: "7 9",
+      interactive: false,
+    }).addTo(layer);
+    routeLine.current = L.polyline([], {
+      color: "#a13c38",
+      weight: 5,
+      opacity: 0.95,
+      interactive: false,
+    }).addTo(layer);
+    route.points.forEach((point, index) => {
+      const icon = L.divIcon({
+        className: "route-stop-marker",
+        html: `<span style="--route-city:${CITY_COLORS[point.city].color}">${index + 1}</span>`,
+        iconSize: [30, 30],
+        iconAnchor: [15, 15],
+      });
+      const marker = L.marker(point.coordinates, {
+        icon,
+        title: `${index + 1}. ${point.name}`,
+        alt: point.name,
+        zIndexOffset: 1500,
+        autoPanOnFocus: false,
+      }).addTo(layer);
+      const label = document.createElement("span");
+      label.textContent = point.name;
+      marker.bindTooltip(label, {
+        direction: "top",
+        offset: [0, -16],
+        permanent: false,
+        className: "route-stop-label",
+      });
+      marker.on("click", () => routeSelect.current(index));
+      routeMarkers.current.push(marker);
+    });
+    routeCursor.current = L.circleMarker(coordinates[0], {
+      radius: 8,
+      color: "#fff",
+      weight: 3,
+      fillColor: "#a13c38",
+      fillOpacity: 1,
+      interactive: false,
+    }).addTo(layer);
+    instance.fitBounds(L.latLngBounds(coordinates), {
+      padding: [60, 60],
+      maxZoom: coordinates.length === 1 ? 14 : 13,
+      animate: false,
+    });
+    return () => {
+      layer.remove();
+    };
+  }, [route, resetKey]);
+  useEffect(() => {
+    if (!route) return;
+    const frame = routeFrame(route.points, progress);
+    routeLine.current?.setLatLngs(frame.path);
+    routeMarkers.current.forEach((marker, index) => {
+      if (index === frame.index) {
+        if (!marker.isTooltipOpen()) marker.openTooltip();
+      } else marker.closeTooltip();
+    });
+    if (frame.cursor) routeCursor.current?.setLatLng(frame.cursor);
+  }, [route, progress, resetKey]);
+  useEffect(() => {
+    if (!route || !routeFocusKey || !map.current) return;
+    const point =
+      route.points[Math.min(route.points.length - 1, Math.floor(progress))];
+    if (point) {
+      map.current.closePopup();
+      map.current.setView(point.coordinates, 14, { animate: false });
+    }
+  }, [routeFocusKey]);
   return (
     <div className="map-canvas-wrap">
       <div

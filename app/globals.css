@@ -3098,3 +3098,158 @@ section[tabindex="-1"]:focus {
 .organizer-access > span {
   font-size: 12px;
 }
+
+.route-controls {
+  padding: 24px;
+  background: #eef2eb;
+  border: 1px solid var(--line);
+  border-bottom: 0;
+}
+.route-controls h3 {
+  margin: 8px 0 18px;
+  font-size: 23px;
+  line-height: 1.4;
+}
+.route-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.route-actions button,
+.route-day-nav button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 15px;
+  background: white;
+  border: 1px solid #bbc7ba;
+  border-radius: 6px;
+  color: var(--ink);
+  cursor: pointer;
+}
+.route-actions button:first-child {
+  background: var(--green);
+  color: white;
+  border-color: var(--green);
+}
+.route-controls button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.route-day-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 18px;
+}
+.route-day-nav > span {
+  white-space: nowrap;
+  font-size: 12px;
+}
+.route-stops {
+  display: flex;
+  gap: 8px;
+  list-style: none;
+  padding: 18px 0 8px;
+  margin: 0;
+  overflow-x: auto;
+}
+.route-stops li {
+  flex: 0 0 auto;
+  max-width: 230px;
+}
+.route-stops button {
+  display: flex;
+  align-items: center;
+  text-align: left;
+  gap: 10px;
+  min-height: 52px;
+  height: 100%;
+  padding: 10px 14px;
+  border: 1px solid #c7cfc0;
+  border-radius: 6px;
+  background: white;
+  color: var(--ink);
+  font-size: 12px;
+  cursor: pointer;
+}
+.route-stops button > span {
+  display: grid;
+  place-items: center;
+  flex: 0 0 24px;
+  height: 24px;
+  background: #e8ece3;
+  border-radius: 50%;
+}
+.route-stops button[aria-current] {
+  border-color: var(--red);
+  box-shadow: inset 0 0 0 1px var(--red);
+}
+.route-stops button[aria-current] > span {
+  background: var(--red);
+  color: white;
+}
+.route-status {
+  font-size: 13px;
+  color: var(--ink);
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+.route-note {
+  font-size: 13px;
+  margin-block: 8px;
+}
+.route-disclaimer {
+  font-size: 11px;
+  line-height: 1.65;
+  margin: 14px 0 0;
+}
+.route-stop-marker > span {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  background: var(--route-city);
+  color: white;
+  border: 2px solid white;
+  border-radius: 50%;
+  box-shadow: 0 2px 8px #24382f50;
+  font:
+    600 13px "DM Sans",
+    sans-serif;
+}
+.route-stop-label {
+  max-width: 190px;
+  white-space: normal;
+  border: 0;
+  color: var(--ink);
+  padding: 8px 12px;
+  font-size: 12px;
+  box-shadow: 0 2px 12px #24382f20;
+}
+@media (max-width: 700px) {
+  .route-controls {
+    padding: 18px 16px;
+  }
+  .route-controls h3 {
+    font-size: 20px;
+  }
+  .route-actions {
+    gap: 7px;
+  }
+  .route-actions button {
+    flex: 1 1 auto;
+    font-size: 12px;
+    padding-inline: 10px;
+  }
+  .route-day-nav button {
+    padding-inline: 9px;
+    font-size: 12px;
+  }
+  .route-stop-label {
+    max-width: 150px;
+  }
+}
