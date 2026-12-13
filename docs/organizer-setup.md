@@ -2,7 +2,7 @@
 
 Local portal: http://localhost:3000/organizers. On a deployed site, use `/organizers` on its domain. Localhost works only on the computer running the site; it is not a shared address for the other organizers.
 
-The supplied spreadsheet ID is saved in this computer's ignored `.env.local`. The sheet itself has not been modified. An authorization check returned HTTP 401, so its tab names and headers still need confirmation after Google access is configured.
+The supplied spreadsheet ID is saved in this computer's ignored `.env.local`. The sheet itself has not been modified. Service-account access and the Payment Request template have now been verified, and tracking headers have been initialized. Credentials remain local and are not committed to the repository.
 
 ## One-time Google setup
 

@@ -54,6 +54,12 @@ Additional fields in R:Y: Record ID, Workflow status, Recorded by, Created at, C
 
 **Migration from the initial prototype:** the earlier `Payments` tab used a different participant-payment schema. Do not rename that tab and assume compatibility. Connect a separate imported copy of the supplied Payment Request template. No automatic conversion of the earlier log is performed.
 
+### Organizer dashboard
+
+The organizer landing page opens directly to the payment dashboard. Four clickable cards show all requests, awaiting payment, needs verification, and verified records, with separate USD/KRW totals. Cards and status/currency/search filters narrow the full-width payment log. Sort by newest, due date, or currency amount. Overdue detection uses the date in Korea and applies only to unpaid requests.
+
+Choose **New request** (or **Add first request**) to open the form. Closing the dialog retains the draft while the page remains mounted. Saving closes the form, refreshes the log, and shows a confirmation. Each row's **View** control exposes payment instructions, audit history, and the next completion/verification action. The mobile layout presents table rows as labeled cards.
+
 ### Payment behavior
 
 - This tracks outgoing trek expenses and reimbursements. It does not collect participant fees or transfer money.
@@ -87,6 +93,12 @@ The portal does not edit or delete verified requests. Corrections require contro
 Edit `content/trek.ts` for dates, city descriptions, itinerary, team contacts, and FAQs. `app/page.tsx` contains the arrival, accommodation, and fee sections. Current content distinguishes the confirmed trip dates from draft visits, disputed hotel choices, and unresolved train/bus arrangements. The public hub does not expose rosters, room allocations, or private financial records.
 
 The restricted Logistics review tab lists source discrepancies for organizers to resolve. The historical March 2026/Jeju tabs are not part of the current itinerary.
+
+## Interactive participant map
+
+The landing page includes a Leaflet map with OpenStreetMap tiles. `content/locations.ts` contains ten sourced public-place coordinates, planned visit dates, and links to the geographic references. Users can pan/zoom, choose a city/day, select a marker or location-list entry, and open the point in Google Maps. **Show all** resets filters and map bounds.
+
+Every visit remains labeled planned. The Imjingak marker is explicitly a reference point for the Paju/DMZ day, not a confirmed meeting location. Unspecified private meeting venues and hotel locations are excluded. No routing line is drawn because actual transport routes are unconfirmed. Internet access is required for map tiles; location lists and external map links remain available if tile loading fails. Visible OpenStreetMap attribution is retained. Before substantial public traffic, review the [OpenStreetMap tile usage policy](https://operations.osmfoundation.org/policies/tiles/) and provision an appropriate tile provider if needed.
 
 ## Deployment and verification
 

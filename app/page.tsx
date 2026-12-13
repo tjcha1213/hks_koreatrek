@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { TrekMap } from "@/components/trek-map";
 import {
   ArrowUpRight,
   ArrowRight,
@@ -24,6 +25,7 @@ export default function Home() {
         <nav>
           <a href="#experience">The trek</a>
           <a href="#itinerary">Itinerary</a>
+          <a href="#map">Map</a>
           <a href="#essentials">Essentials</a>
           <Link className="nav-portal" href="/organizers">
             <LockKeyhole size={14} /> Organizer portal{" "}
@@ -118,6 +120,7 @@ export default function Home() {
             ))}
           </div>
         </section>
+        <TrekMap />
         <section id="itinerary" className="section schedule-section">
           <div className="section-heading">
             <div>
@@ -133,7 +136,12 @@ export default function Home() {
           </p>
           <div className="schedule">
             {itinerary.map((day, i) => (
-              <details className="schedule-day" key={day.date} open={i === 0}>
+              <details
+                id={`day-${day.date}`}
+                className="schedule-day"
+                key={day.date}
+                open={i === 0}
+              >
                 <summary>
                   <time dateTime={day.date}>{day.day}</time>
                   <span className="day-heading">

@@ -4,10 +4,9 @@ import { auth } from "@/auth";
 import { authConfigured, isOrganizer } from "@/lib/access";
 import { getPaymentLog, sheetsConfigured } from "@/lib/sheets";
 import { login, logout } from "./actions";
-import { InitializeButton, PaymentForm } from "@/components/payment-form";
-import { PaymentLedger } from "@/components/payment-ledger";
-import { RefreshLog } from "@/components/refresh-log";
-import { TEMPLATE_SOURCE } from "@/lib/payment-schema";
+import { InitializeButton } from "@/components/payment-form";
+import { PaymentDashboard } from "@/components/payment-dashboard";
+import { koreaDate } from "@/lib/payment-dashboard";
 export const dynamic = "force-dynamic";
 export default async function Organizers({
   searchParams,
@@ -74,7 +73,7 @@ export default async function Organizers({
                 <h2>
                   {view === "logistics"
                     ? "Logistics review"
-                    : "Payment requests"}
+                    : "Payment dashboard"}
                 </h2>
                 <span className="subtle">
                   Signed in as {session!.user!.email}
@@ -89,7 +88,7 @@ export default async function Organizers({
                 href="/organizers"
                 aria-current={view !== "logistics" ? "page" : undefined}
               >
-                Payment log
+                Payment dashboard
               </Link>
               <Link
                 href="/organizers?view=logistics"
@@ -106,107 +105,56 @@ export default async function Organizers({
   );
 }
 async function Dashboard() {
-  let log: Awaited<ReturnType<typeof getPaymentLog>> | null = null;
-  let loadError = "";
-  if (sheetsConfigured()) {
-    try {
-      log = await getPaymentLog();
-    } catch {
-      loadError =
-        "Unable to load the template. Check access, the Payment Request tab, A1:K1 headers, R:Y metadata, and required fields on populated rows.";
-    }
+  if (!sheetsConfigured())
+    return (
+      <div className="alert">
+        Connect the payment spreadsheet to see the dashboard. The connection
+        setup is documented in the repository README.
+      </div>
+    );
+  let log: Awaited<ReturnType<typeof getPaymentLog>>;
+  try {
+    log = await getPaymentLog();
+  } catch {
+    return (
+      <div className="alert" role="alert">
+        The payment log could not be loaded. Refresh to try again, or check the
+        Google Sheets connection and template fields. No payment totals are
+        shown because the data is unavailable.
+      </div>
+    );
   }
+  const loadedAt = new Date();
   return (
     <>
-      <div className="template-note">
-        <strong>Based on your payment spreadsheet</strong>
-        <p>{TEMPLATE_SOURCE}</p>
-        <p>
-          Requester → recipient → bank / account → depositor name → USD and WON
-          amounts → purpose → due date → completion date → notes.
-        </p>
-        <p>
-          Workflow: requested → completed → verified. Recording a request or
-          completion does not transfer money.
-        </p>
-      </div>
-      {!sheetsConfigured() ? (
+      {!log.ready && (
         <div className="alert">
-          Connect a Google Sheets copy of Paymet_Log_Template.xlsx to enable the
-          log. Use the Payment Request tab and keep the original A–K headers.
-          Setup instructions are in the repository README.
+          <h3>Enable payment tracking</h3>
+          <p>
+            Prepare the spreadsheet’s audit columns to add requests and record
+            completion or verification. Original template fields remain
+            unchanged.
+          </p>
+          <InitializeButton />
         </div>
-      ) : loadError ? (
-        <div className="alert" role="alert">
-          {loadError}
-        </div>
-      ) : (
-        log && (
-          <>
-            {!log.ready && (
-              <div className="alert">
-                <h3>Prepare the imported template</h3>
-                <p>
-                  This adds tracking columns in R:Y and IDs for existing real
-                  requests. A:K and the original L:Q summary area are preserved.
-                  Rows labeled “(예시)” and empty completion markers are
-                  excluded.
-                </p>
-                <InitializeButton />
-              </div>
-            )}
-            <div className="portal-top">
-              <p className="subtle">
-                Saved requests go directly to Google Sheets. This view refreshes
-                every minute while visible.
-              </p>
-              <div className="ledger-toolbar">
-                <RefreshLog />
-                <a className="button secondary" href="/organizers/export">
-                  Download all logs (.csv)
-                </a>
-                <a
-                  className="button secondary"
-                  href={`https://docs.google.com/spreadsheets/d/${encodeURIComponent(process.env.GOOGLE_SHEET_ID!)}/export?format=xlsx`}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  Download workbook (.xlsx)
-                </a>
-                <a
-                  className="button secondary"
-                  href={`https://docs.google.com/spreadsheets/d/${encodeURIComponent(process.env.GOOGLE_SHEET_ID!)}/edit`}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  Open Google Sheet ↗
-                </a>
-              </div>
-            </div>
-            <p className="subtle">
-              CSV includes every real request and its audit fields, regardless
-              of filters. Full-workbook Excel downloads use your Google
-              account’s access to the sheet.
-            </p>
-            <div className="payment-layout">
-              {log.ready ? (
-                <PaymentForm />
-              ) : (
-                <aside>
-                  <h3>Template fields preserved</h3>
-                  <p>
-                    Enable tracking above to add requests and record completion
-                    or verification.
-                  </p>
-                </aside>
-              )}
-              <div>
-                <PaymentLedger payments={log.payments} ready={log.ready} />
-              </div>
-            </div>
-          </>
-        )
       )}
+      <PaymentDashboard
+        payments={log.payments}
+        ready={log.ready}
+        sheetUrl={`https://docs.google.com/spreadsheets/d/${encodeURIComponent(process.env.GOOGLE_SHEET_ID!)}/edit`}
+        today={koreaDate(loadedAt)}
+        loadedAt={loadedAt.toISOString()}
+      />
+      <details className="dashboard-template">
+        <summary>About this payment log</summary>
+        <p>
+          Based on Paymet_Log_Template.xlsx, Payment Request columns A–K. The
+          original fields remain intact, with tracking metadata in R:Y. Template
+          examples are excluded. Original sheet summary formulas may use fixed
+          ranges; the dashboard totals include all real requests. Recording a
+          payment does not transfer money.
+        </p>
+      </details>
     </>
   );
 }

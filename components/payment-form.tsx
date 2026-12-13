@@ -19,7 +19,7 @@ const blank = {
   notes: "",
   reference: "",
 };
-export function PaymentForm() {
+export function PaymentForm({ onSaved }: { onSaved?: () => void }) {
   const [state, action, pending] = useActionState(addPayment, {});
   const [draft, setDraft] = useState(blank);
   const [id, setId] = useState("");
@@ -30,8 +30,9 @@ export function PaymentForm() {
     if (state.success) {
       setDraft(blank);
       setId(crypto.randomUUID());
+      onSaved?.();
     }
-  }, [state]);
+  }, [state, onSaved]);
   function field(name: keyof typeof blank) {
     return {
       name,

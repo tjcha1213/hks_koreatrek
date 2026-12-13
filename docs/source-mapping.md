@@ -37,3 +37,7 @@ The A–K headers are preserved verbatim in code and tested. These fields descri
 Source template examples in rows 2–3 are marked `(예시)` and do not become real requests. Standalone `완료` markers without transaction details are not counted.
 
 The template's M10 rate is a sample, not a verified current exchange rate. N10 and O10 use different fixed ranges, so appending rows cannot be assumed to update all original summaries. N11 converts KRW to USD; P12 combines USD and converted KRW. P13/P14 use an unexplained sample budget and four-way allocation. The website reproduces only the meaningful conversion relationship using an explicitly entered rate. It does not adopt the sample budget, allocation, or rate as current trek settings. Original cells are preserved and marked as legacy references in the setup guide.
+
+## Interactive map
+
+Public-place pins and their individual geographic source URLs are maintained in `content/locations.ts` and available in the landing page's Location sources disclosure. Map dates follow the same January draft used by the itinerary. Coordinates do not imply that a visit is confirmed. Imjingak represents the Paju/DMZ area only; the source plan does not specify the exact DMZ meeting point. Samsung Innovation Museum is correctly located in Suwon and grouped with Seoul-area activities. Hotels and unspecified meeting venues are not mapped.
