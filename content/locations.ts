@@ -145,3 +145,13 @@ export function mapsLink(place: TrekLocation) {
 export function locationDates(place: TrekLocation) {
   return place.days.map((d) => `Jan ${Number(d.slice(-2))}`).join("–");
 }
+
+export const CITY_COLORS: Record<
+  TrekLocation["city"],
+  { color: string; tint: string }
+> = {
+  "Seoul area": { color: "#b4233c", tint: "#fff0f2" },
+  Paju: { color: "#7441b7", tint: "#f4edff" },
+  Busan: { color: "#1663c7", tint: "#edf4ff" },
+  Gyeongju: { color: "#b15c00", tint: "#fff3e2" },
+};

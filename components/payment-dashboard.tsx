@@ -141,7 +141,7 @@ export function PaymentDashboard({
       <div className="dashboard-cards">
         {cards.map((card) => (
           <button
-            className={`dashboard-card ${status === card.filter ? "active" : ""}`}
+            className={`dashboard-card dashboard-card-${card.filter.toLowerCase()} ${status === card.filter ? "active" : ""}`}
             aria-pressed={status === card.filter}
             key={card.filter}
             onClick={() => setStatus(card.filter)}

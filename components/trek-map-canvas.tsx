@@ -2,6 +2,7 @@
 import L from "leaflet";
 import { useEffect, useRef, useState } from "react";
 import {
+  CITY_COLORS,
   locationDates,
   mapsLink,
   type TrekLocation,
@@ -11,16 +12,22 @@ export default function TrekMapCanvas({
   selectedId,
   onSelect,
   resetKey,
+  selectionKey,
 }: {
   places: TrekLocation[];
   selectedId: string | null;
   onSelect: (id: string) => void;
   resetKey: number;
+  selectionKey: number;
 }) {
   const container = useRef<HTMLDivElement>(null);
   const map = useRef<L.Map | null>(null);
   const markers = useRef(new Map<string, L.Marker>());
   const select = useRef(onSelect);
+  const selected = useRef(selectedId);
+  useEffect(() => {
+    selected.current = selectedId;
+  }, [selectedId]);
   const [tileError, setTileError] = useState(false);
   useEffect(() => {
     select.current = onSelect;
@@ -39,7 +46,16 @@ export default function TrekMapCanvas({
       .on("tileerror", () => setTileError(true))
       .on("tileload", () => setTileError(false))
       .addTo(instance);
-    const observer = new ResizeObserver(() => instance.invalidateSize());
+    const observer = new ResizeObserver(() => {
+      instance.invalidateSize({ pan: false });
+      const marker = selected.current
+        ? markers.current.get(selected.current)
+        : null;
+      if (marker)
+        instance.setView(marker.getLatLng(), instance.getZoom(), {
+          animate: false,
+        });
+    });
     observer.observe(container.current);
     return () => {
       observer.disconnect();
@@ -53,25 +69,20 @@ export default function TrekMapCanvas({
     if (!instance) return;
     markers.current.forEach((m) => m.remove());
     markers.current.clear();
-    const colors: Record<string, string> = {
-      "Seoul area": "#a13c38",
-      Paju: "#87672f",
-      Busan: "#276b82",
-      Gyeongju: "#3b7151",
-    };
     places.forEach((p) => {
       const icon = L.divIcon({
         className: "trek-marker",
-        html: `<span style="background:${colors[p.city]}"></span>`,
-        iconSize: [24, 24],
-        iconAnchor: [12, 12],
-        popupAnchor: [0, -14],
+        html: `<span style="--pin-color:${CITY_COLORS[p.city].color}"></span>`,
+        iconSize: [30, 30],
+        iconAnchor: [15, 15],
+        popupAnchor: [0, -19],
       });
       const marker = L.marker(p.coordinates, {
         icon,
         title: p.name,
         alt: p.name,
         keyboard: true,
+        autoPanOnFocus: false,
       }).addTo(instance);
       const popup = document.createElement("div");
       popup.className = "map-popup";
@@ -79,17 +90,19 @@ export default function TrekMapCanvas({
       title.textContent = p.name;
       const meta = document.createElement("small");
       meta.textContent = `${p.city} · ${locationDates(p)} · Planned`;
-      const description = document.createElement("p");
-      description.textContent = p.pinNote || p.description;
       const link = document.createElement("a");
       link.href = mapsLink(p);
       link.target = "_blank";
       link.rel = "noreferrer";
       link.textContent = "Open in Google Maps ↗";
-      popup.append(title, meta, description, link);
-      marker.bindPopup(popup, { maxWidth: 280 });
+      // Keep the popup compact, with full descriptions in the detail panel.
+      popup.append(title, meta, link);
+      marker.bindPopup(popup, {
+        maxWidth: 250,
+        autoPan: false,
+        keepInView: false,
+      });
       marker.on("click", () => select.current(p.id));
-      marker.on("popupopen", () => select.current(p.id));
       markers.current.set(p.id, marker);
     });
     if (places.length)
@@ -101,14 +114,22 @@ export default function TrekMapCanvas({
     else instance.closePopup();
   }, [places, resetKey]);
   useEffect(() => {
-    const instance = map.current,
-      marker = selectedId ? markers.current.get(selectedId) : null;
-    if (!instance || !marker) return;
-    instance.setView(marker.getLatLng(), 14, {
-      animate: !window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+    const instance = map.current;
+    markers.current.forEach((marker, id) => {
+      marker.getElement()?.classList.toggle("is-selected", id === selectedId);
+      marker
+        .getElement()
+        ?.classList.toggle("is-muted", !!selectedId && id !== selectedId);
+      marker.setZIndexOffset(id === selectedId ? 1000 : 0);
     });
+    const marker = selectedId ? markers.current.get(selectedId) : null;
+    if (!instance || !marker) return;
+    // Popup auto-pan must stay off: it otherwise shifts the selected pin away
+    // from the center on smaller maps. Repeated selection also recenters it.
+    instance.stop();
+    instance.setView(marker.getLatLng(), 14, { animate: false });
     marker.openPopup();
-  }, [selectedId, places]);
+  }, [selectedId, selectionKey, places]);
   return (
     <div className="map-canvas-wrap">
       <div

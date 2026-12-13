@@ -1,8 +1,10 @@
 "use client";
 import dynamic from "next/dynamic";
-import { useMemo, useState } from "react";
+import { useCallback, useMemo, useState, type CSSProperties } from "react";
 import { MapPin, Maximize2, ArrowUpRight } from "lucide-react";
 import {
+  CITY_COLORS,
+  type TrekLocation,
   filterLocations,
   locations,
   locationDates,
@@ -21,6 +23,20 @@ export function TrekMap() {
   const [day, setDay] = useState("All");
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [resetKey, setResetKey] = useState(0);
+  const [selectionKey, setSelectionKey] = useState(0);
+  const selectLocation = useCallback((id: string) => {
+    setSelectedId(id);
+    setSelectionKey((key) => key + 1);
+  }, []);
+  const cityStyle = (name: string) => {
+    const palette = CITY_COLORS[name as TrekLocation["city"]];
+    return palette
+      ? ({
+          "--city-color": palette.color,
+          "--city-tint": palette.tint,
+        } as CSSProperties)
+      : undefined;
+  };
   const visible = useMemo(() => filterLocations(city, day), [city, day]);
   const selected = locations.find((p) => p.id === selectedId);
   function reset() {
@@ -50,12 +66,17 @@ export function TrekMap() {
           {["All", "Seoul area", "Paju", "Busan", "Gyeongju"].map((c) => (
             <button
               key={c}
+              style={cityStyle(c)}
+              data-city={c}
               aria-pressed={city === c}
               onClick={() => {
                 setCity(c);
                 setSelectedId(null);
               }}
             >
+              {c !== "All" && (
+                <span className="filter-city-dot" aria-hidden="true" />
+              )}
               {c === "All" ? "All locations" : c}
             </button>
           ))}
@@ -97,11 +118,12 @@ export function TrekMap() {
             visible.map((p) => (
               <div
                 key={p.id}
+                style={cityStyle(p.city)}
                 className={`map-place ${selectedId === p.id ? "selected" : ""}`}
               >
                 <button
                   aria-pressed={selectedId === p.id}
-                  onClick={() => setSelectedId(p.id)}
+                  onClick={() => selectLocation(p.id)}
                 >
                   <span
                     className={`city-dot city-${p.city.split(" ")[0].toLowerCase()}`}
@@ -141,11 +163,16 @@ export function TrekMap() {
         <MapCanvas
           places={visible}
           selectedId={selectedId}
-          onSelect={setSelectedId}
+          onSelect={selectLocation}
+          selectionKey={selectionKey}
           resetKey={resetKey}
         />
       </div>
-      <div className="map-selected" aria-live="polite">
+      <div
+        className={`map-selected ${selected ? "has-selection" : ""}`}
+        style={selected ? cityStyle(selected.city) : undefined}
+        aria-live="polite"
+      >
         {selected ? (
           <>
             <strong>{selected.name}</strong>

@@ -1939,3 +1939,154 @@ td small {
     padding: 22px;
   }
 }
+/* Deliberate color keys: city colors remain consistent across every map control. */
+.map-city-filters button[data-city]:not([data-city="All"]) {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: var(--city-tint);
+  border-color: var(--city-color);
+  color: var(--city-color);
+  font-weight: 600;
+}
+.map-city-filters
+  button[data-city]:not([data-city="All"])[aria-pressed="true"] {
+  background: var(--city-color);
+  color: #fff;
+  border-color: var(--city-color);
+  box-shadow:
+    0 0 0 2px white,
+    0 0 0 4px var(--city-color);
+}
+.filter-city-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+  flex-shrink: 0;
+}
+.map-place .city-dot {
+  width: 10px;
+  height: 10px;
+  background: var(--city-color);
+  box-shadow: 0 0 0 3px var(--city-tint);
+}
+.map-place.selected {
+  background: var(--city-tint);
+  box-shadow: inset 5px 0 var(--city-color);
+}
+.map-place.selected strong,
+.map-place.selected .map-category {
+  color: var(--city-color);
+}
+.map-place.selected > button:hover {
+  background: var(--city-tint);
+}
+.map-selected.has-selection {
+  background: var(--city-tint);
+  border-left: 5px solid var(--city-color);
+}
+.map-selected.has-selection > strong,
+.map-selected.has-selection > a {
+  color: var(--city-color);
+}
+.trek-marker > span {
+  width: 30px;
+  height: 30px;
+  background: var(--pin-color);
+  border: 3px solid #fff;
+  box-shadow:
+    0 2px 6px #172a3855,
+    0 0 0 1px var(--pin-color);
+  transition:
+    opacity 0.15s,
+    box-shadow 0.15s;
+}
+.trek-marker.is-selected > span {
+  box-shadow:
+    0 0 0 4px #fff,
+    0 0 0 7px var(--pin-color),
+    0 5px 15px #152a3855;
+}
+.trek-marker.is-selected > span:after {
+  content: "";
+  display: block;
+  width: 8px;
+  height: 8px;
+  background: white;
+  border-radius: 50%;
+  margin: 8px;
+}
+.trek-marker.is-muted {
+  opacity: 0.55;
+}
+.map-popup a {
+  display: inline-block;
+  margin-top: 12px;
+}
+/* Workflow colors: slate overview, amber unpaid, blue review, green verified. */
+.dashboard-card-all {
+  --stage-color: #34465e;
+  --stage-tint: #eef2f7;
+}
+.dashboard-card-requested {
+  --stage-color: #985600;
+  --stage-tint: #fff3da;
+}
+.dashboard-card-completed {
+  --stage-color: #185cbd;
+  --stage-tint: #eaf2ff;
+}
+.dashboard-card-verified {
+  --stage-color: #197044;
+  --stage-tint: #e5f5eb;
+}
+.dashboard-card {
+  border-top: 4px solid var(--stage-color);
+  background: var(--stage-tint);
+}
+.dashboard-card:hover {
+  border-color: var(--stage-color);
+}
+.dashboard-card.active {
+  border-color: var(--stage-color);
+  background: var(--stage-tint);
+  box-shadow: 0 0 0 2px var(--stage-color);
+}
+.dashboard-card-label,
+.dashboard-card-label svg,
+.dashboard-card > strong {
+  color: var(--stage-color);
+}
+.dashboard-card-label {
+  font-weight: 600;
+}
+.dashboard-card-amounts {
+  color: var(--stage-color);
+}
+.dashboard-card-amounts > span {
+  color: var(--stage-color);
+  opacity: 0.9;
+}
+.dashboard-table .status {
+  border: 1px solid currentColor;
+  font-weight: 600;
+  padding: 6px 9px;
+}
+.status.requested {
+  background: #fff0cf;
+  color: #8b4d00;
+}
+.status.completed {
+  background: #e7efff;
+  color: #1856ad;
+}
+.status.verified {
+  background: #def3e5;
+  color: #17643d;
+}
+.overdue-banner {
+  background: #fff0f0;
+  border-color: #d57575;
+  color: #a12626;
+}
