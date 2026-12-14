@@ -1191,5 +1191,7 @@
   "Records today's completion date in Korea time.": "오늘의 완료일을 한국 시간으로 기록합니다.",
   "payment-completed": "결제완료",
   "requestedOn": "요청됨",
-  "Based on Paymet_Log_Template.xlsx, Payment Request columns A–L. Request date is in J, completion date in K, and notes in L, with tracking metadata in R:Y. Template examples are excluded. Original sheet summary formulas may use fixed ranges; the dashboard totals include all real requests. Recording a payment does not transfer money.": "Paymet_Log_Template.xlsx를 기준으로 결제 요청 열 A~L. 요청 날짜는 J, 완료 날짜는 K, 메모는 L로, 추적 메타데이터는 R:Y로 되어 있습니다. 템플릿 예시는 제외됩니다. 원본 시트 요약 수식은 고정 범위를 사용할 수 있습니다. 대시보드 합계에는 모든 실제 요청이 포함됩니다. 결제 기록을 한다고 해서 돈이 이체되는 것은 아닙니다."
+  "Based on Paymet_Log_Template.xlsx, Payment Request columns A–L. Request date is in J, completion date in K, and notes in L, with tracking metadata in R:Y. Template examples are excluded. Original sheet summary formulas may use fixed ranges; the dashboard totals include all real requests. Recording a payment does not transfer money.": "Paymet_Log_Template.xlsx를 기준으로 결제 요청 열 A~L. 요청 날짜는 J, 완료 날짜는 K, 메모는 L로, 추적 메타데이터는 R:Y로 되어 있습니다. 템플릿 예시는 제외됩니다. 원본 시트 요약 수식은 고정 범위를 사용할 수 있습니다. 대시보드 합계에는 모든 실제 요청이 포함됩니다. 결제 기록을 한다고 해서 돈이 이체되는 것은 아닙니다.",
+  "Mark Complete": "마크완료",
+  "After paying the recipient, press Mark Complete to record today’s completion date.": "수취인 결제 후 완료 표시를 누르면 오늘 완료 날짜가 기록됩니다."
 }

@@ -120,7 +120,7 @@ export function createPaymentStore(
       id: string,
       version: string,
       input: PaymentInput,
-      completedOn: string,
+      completedOn?: string,
     ) {
       const parsed = paymentSchema.parse(input);
       if (completedOn && !validDate(completedOn))
@@ -129,6 +129,7 @@ export function createPaymentStore(
       const p = s.payments.find((p) => p.id === id);
       if (!p || paymentVersion(p) !== version)
         throw new Error("Payment changed. Refresh before editing.");
+      completedOn ??= p.completedOn;
       const updated: Payment = {
         ...p,
         ...parsed,

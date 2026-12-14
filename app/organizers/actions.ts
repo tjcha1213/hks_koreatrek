@@ -7,7 +7,6 @@ import {
   appendPayment,
   editPayment,
   deletePayment,
-  completePayment,
   completePaymentToday,
   initializePaymentLog,
   verifyPayment,
@@ -49,14 +48,11 @@ export async function addPayment(
   });
   if (!parsed.success) return { error: parsed.error.issues[0].message };
   const id = String(form.get("requestId") || "");
-  const completedOn = String(form.get("completedOn") || "");
-  if (completedOn && !validDate(completedOn))
-    return { error: "Enter a valid completion date." };
   if (!validDate(parsed.data.requestedOn))
     return { error: "Enter a valid request date." };
   let created = false;
   try {
-    created = await appendPayment(parsed.data, id, completedOn);
+    created = await appendPayment(parsed.data, id);
   } catch {
     return {
       error:
@@ -68,26 +64,6 @@ export async function addPayment(
     await notifyNewRequest(created, "payment", id),
   );
   return { success: "Payment request saved to Google Sheets.", notice };
-}
-export async function complete(
-  _state: ActionState,
-  form: FormData,
-): Promise<ActionState> {
-  const id = String(form.get("id") || ""),
-    date = String(form.get("completedOn") || ""),
-    reference = String(form.get("reference") || "").trim();
-  if (!id || !validDate(date))
-    return { error: "Enter a valid completion date." };
-  try {
-    await completePayment(id, date, reference);
-  } catch {
-    return {
-      error:
-        "Completion could not be confirmed. Refresh and check the sheet before retrying.",
-    };
-  }
-  revalidatePath("/organizers");
-  return { success: "Payment marked completed. It is ready for verification." };
 }
 export async function verify(
   _state: ActionState,
@@ -119,7 +95,6 @@ export async function edit(
       String(form.get("requestId") || ""),
       String(form.get("version") || ""),
       parsed.data,
-      String(form.get("completedOn") || ""),
     );
   } catch {
     return {

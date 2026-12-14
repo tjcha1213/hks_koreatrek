@@ -377,3 +377,22 @@ test("amount-only template rows are preserved and excluded from requests", async
   await m.store.initialize();
   assert.deepEqual(m.rows[1], totals);
 });
+
+test("editing payment details without a completion field preserves completion", async () => {
+  const p = makePayment({
+    status: "Completed",
+    completedOn: "2026-12-14",
+    completedBy: "organizer@example.com",
+  });
+  const m = memory([readyHeader(), paymentToRow(p)]);
+  await m.store.edit(
+    p.id,
+    paymentVersion(p),
+    paymentSchema.parse({ ...valid, notes: "Updated note" }),
+  );
+  const updated = (await m.store.inspect()).payments[0];
+  assert.equal(updated.completedOn, p.completedOn);
+  assert.equal(updated.completedBy, p.completedBy);
+  assert.equal(updated.status, "Completed");
+  assert.equal(updated.notes, "Updated note");
+});

@@ -139,7 +139,7 @@ export async function editPayment(
   id: string,
   version: string,
   input: PaymentInput,
-  completedOn: string,
+  completedOn?: string,
 ) {
   const paymentStore = await store();
   return withPaymentWriteLock(

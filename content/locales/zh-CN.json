@@ -1191,5 +1191,7 @@
   "button secondary {0}": "辅助按钮 {0}",
   "payment-completed": "付款-完成",
   "requestedOn": "已请求",
-  "Based on Paymet_Log_Template.xlsx, Payment Request columns A–L. Request date is in J, completion date in K, and notes in L, with tracking metadata in R:Y. Template examples are excluded. Original sheet summary formulas may use fixed ranges; the dashboard totals include all real requests. Recording a payment does not transfer money.": "基于 Paymet_Log_Template.xlsx，付款请求列 A–L。请求日期在 J 中，完成日期在 K 中，注释在 L 中，跟踪元数据在 R:Y 中。模板示例被排除在外。原始表汇总公式可以使用固定范围；仪表板总计包括所有实际请求。记录付款并不转移资金。"
+  "Based on Paymet_Log_Template.xlsx, Payment Request columns A–L. Request date is in J, completion date in K, and notes in L, with tracking metadata in R:Y. Template examples are excluded. Original sheet summary formulas may use fixed ranges; the dashboard totals include all real requests. Recording a payment does not transfer money.": "基于 Paymet_Log_Template.xlsx，付款请求列 A–L。请求日期在 J 中，完成日期在 K 中，注释在 L 中，跟踪元数据在 R:Y 中。模板示例被排除在外。原始表汇总公式可以使用固定范围；仪表板总计包括所有实际请求。记录付款并不转移资金。",
+  "After paying the recipient, press Mark Complete to record today’s completion date.": "向收件人付款后，按标记完成以记录今天的完成日期。",
+  "Mark Complete": "标记完成"
 }

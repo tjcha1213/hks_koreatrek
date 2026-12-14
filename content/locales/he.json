@@ -1191,5 +1191,7 @@
   "button secondary {0}": "משני {0}",
   "payment-completed": "התשלום הושלם",
   "requestedOn": "requestedOn",
-  "Based on Paymet_Log_Template.xlsx, Payment Request columns A–L. Request date is in J, completion date in K, and notes in L, with tracking metadata in R:Y. Template examples are excluded. Original sheet summary formulas may use fixed ranges; the dashboard totals include all real requests. Recording a payment does not transfer money.": "מבוסס על Paymet_Log_Template.xlsx, עמודות בקשת תשלום A–L. תאריך הבקשה הוא ב-J, תאריך ההשלמה ב-K, והערות ב-L, עם מטא-נתונים למעקב ב-R:Y. דוגמאות לתבניות אינן נכללות. נוסחאות סיכום גיליון מקוריות עשויות להשתמש בטווחים קבועים; הסכומים של לוח המחוונים כוללים את כל הבקשות האמיתיות. הקלטת תשלום אינה מעבירה כסף."
+  "Based on Paymet_Log_Template.xlsx, Payment Request columns A–L. Request date is in J, completion date in K, and notes in L, with tracking metadata in R:Y. Template examples are excluded. Original sheet summary formulas may use fixed ranges; the dashboard totals include all real requests. Recording a payment does not transfer money.": "מבוסס על Paymet_Log_Template.xlsx, עמודות בקשת תשלום A–L. תאריך הבקשה הוא ב-J, תאריך ההשלמה ב-K, והערות ב-L, עם מטא-נתונים למעקב ב-R:Y. דוגמאות לתבניות אינן נכללות. נוסחאות סיכום גיליון מקוריות עשויות להשתמש בטווחים קבועים; הסכומים של לוח המחוונים כוללים את כל הבקשות האמיתיות. הקלטת תשלום אינה מעבירה כסף.",
+  "Mark Complete": "סימן הושלם",
+  "After paying the recipient, press Mark Complete to record today’s completion date.": "לאחר התשלום למקבל, הקש על סמן הושלם כדי לתעד את תאריך ההשלמה של היום."
 }

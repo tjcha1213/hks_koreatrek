@@ -5,7 +5,6 @@ import {
   addPayment,
   edit,
   remove,
-  complete,
   completeToday,
   initialize,
   verify,
@@ -48,7 +47,6 @@ export function PaymentForm({
         ) as typeof blank)
       : blank,
   );
-  const [completedOn, setCompletedOn] = useState(payment?.completedOn || "");
   const [id, setId] = useState(payment?.id || "");
   useEffect(() => {
     if (!payment) {
@@ -60,7 +58,6 @@ export function PaymentForm({
     if (state.success) {
       if (!payment) {
         setDraft({ ...blank, requestedOn: koreaDate(new Date()) });
-        setCompletedOn("");
         setId(crypto.randomUUID());
       }
       onSaved?.(state.notice);
@@ -165,21 +162,10 @@ export function PaymentForm({
         {t("Due date · 기한")}
         <input {...field("dueDate")} type="date" />
       </label>
-      <div className="money-pair">
-        <label>
-          {t("Date requested · 요청일")}
-          <input {...field("requestedOn")} type="date" required={!payment} />
-        </label>
-        <label>
-          {t("Completion date · 완료일")}
-          <input
-            type="date"
-            name="completedOn"
-            value={completedOn}
-            onChange={(e) => setCompletedOn(e.target.value)}
-          />
-        </label>
-      </div>
+      <label>
+        {t("Date requested · 요청일")}
+        <input {...field("requestedOn")} type="date" required={!payment} />
+      </label>
       <label>
         {t("Notes · 비고")}
         <textarea {...field("notes")} maxLength={2000} />
@@ -219,54 +205,6 @@ export function InitializeButton() {
         {t(state.error || state.success)}
       </p>
     </form>
-  );
-}
-export function CompleteButton({
-  id,
-  reference,
-}: {
-  id: string;
-  reference: string;
-}) {
-  const t = useT();
-  const [state, action, pending] = useActionState(complete, {});
-  const [date, setDate] = useState("");
-  const [ref, setRef] = useState(reference);
-  return (
-    <details>
-      <summary>{t("Record completion")}</summary>
-      <form action={action} className="payment-actions">
-        <input type="hidden" name="id" value={id} />
-        <label>
-          {t("Completion date")}
-          <input
-            type="date"
-            name="completedOn"
-            value={date}
-            onChange={(e) => setDate(e.target.value)}
-            required
-          />
-        </label>
-        <label>
-          {t("Receipt / reference")}
-          <input
-            name="reference"
-            value={ref}
-            onChange={(e) => setRef(e.target.value)}
-            maxLength={500}
-          />
-        </label>
-        <span className="subtle">
-          {t("Use after the actual payment has been made.")}
-        </span>
-        <button disabled={pending} className="button secondary">
-          {t(pending ? "Saving…" : "Mark completed")}
-        </button>
-        <span role="status" className={state.error ? "error" : "success"}>
-          {t(state.error || state.success)}
-        </span>
-      </form>
-    </details>
   );
 }
 export function VerifyButton({ id }: { id: string }) {
@@ -331,7 +269,9 @@ export function DeletePaymentForm({
 export function QuickCompleteButton({ payment }: { payment: Payment }) {
   const t = useT();
   const [state, action, pending] = useActionState(completeToday, {});
-  const done = payment.status !== "Requested" || !!state.success;
+  const done =
+    (payment.status !== "Requested" && !!payment.completedOn) ||
+    !!state.success;
   return (
     <form action={action}>
       <input type="hidden" name="id" value={payment.id} />
@@ -340,7 +280,7 @@ export function QuickCompleteButton({ payment }: { payment: Payment }) {
         disabled={pending || done}
         title={t("Records today's completion date in Korea time.")}
       >
-        {t(done ? "Completed" : pending ? "Saving…" : "Complete")}
+        {t(done ? "Completed" : pending ? "Saving…" : "Mark Complete")}
       </button>
       {state.error && (
         <p role="alert" className="error">

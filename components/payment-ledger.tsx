@@ -3,7 +3,6 @@ import { useT } from "@/components/language-provider";
 import { Fragment, useState } from "react";
 import { ChevronDown, ChevronUp, FileText, Plus } from "lucide-react";
 import {
-  CompleteButton,
   QuickCompleteButton,
   VerifyButton,
   PaymentForm,
@@ -252,13 +251,10 @@ export function PaymentLedger({
                               <>
                                 <p>
                                   {t(
-                                    "After paying the recipient, record the date and transfer reference.",
+                                    "After paying the recipient, press Mark Complete to record today’s completion date.",
                                   )}
                                 </p>
-                                <CompleteButton
-                                  id={p.id}
-                                  reference={p.reference}
-                                />
+                                <QuickCompleteButton payment={p} />
                               </>
                             ) : (
                               <>

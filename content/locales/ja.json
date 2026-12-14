@@ -1191,5 +1191,7 @@
   "Records today's completion date in Korea time.": "今日の完了日を韓国時間で記録します。",
   "requestedOn": "リクエストオン",
   "payment-completed": "支払い完了",
-  "Based on Paymet_Log_Template.xlsx, Payment Request columns A–L. Request date is in J, completion date in K, and notes in L, with tracking metadata in R:Y. Template examples are excluded. Original sheet summary formulas may use fixed ranges; the dashboard totals include all real requests. Recording a payment does not transfer money.": "Paymet_Log_Template.xlsx に基づく、支払いリクエスト列 A ～ L。リクエスト日は J、完了日は K、メモは L で、追跡メタデータは R:Y です。テンプレート例は除きます。元のシートの集計式では固定範囲を使用する場合があります。ダッシュボードの合計には、すべての実際のリクエストが含まれます。支払いを記録してもお金は送金されません。"
+  "Based on Paymet_Log_Template.xlsx, Payment Request columns A–L. Request date is in J, completion date in K, and notes in L, with tracking metadata in R:Y. Template examples are excluded. Original sheet summary formulas may use fixed ranges; the dashboard totals include all real requests. Recording a payment does not transfer money.": "Paymet_Log_Template.xlsx に基づく、支払いリクエスト列 A ～ L。リクエスト日は J、完了日は K、メモは L で、追跡メタデータは R:Y です。テンプレート例は除きます。元のシートの集計式では固定範囲を使用する場合があります。ダッシュボードの合計には、すべての実際のリクエストが含まれます。支払いを記録してもお金は送金されません。",
+  "Mark Complete": "完了マークを付ける",
+  "After paying the recipient, press Mark Complete to record today’s completion date.": "受取人に支払いを行った後、「完了としてマーク」を押して、今日の完了日を記録します。"
 }
