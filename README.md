@@ -57,7 +57,7 @@ Additional fields in R:Y: Record ID, Workflow status, Recorded by, Created at, C
 
 ### Organizer dashboard
 
-The organizer landing page opens directly to the payment dashboard. Three clickable cards show all requests, awaiting payment, and completed records, with separate USD/KRW totals. Cards and status/currency/search filters narrow the full-width payment log. The default order matches sheet rows from top to bottom. You can also sort by newest, due date, or currency amount. Overdue detection uses the date in Korea and applies only to unpaid requests.
+The organizer landing page opens directly to the payment dashboard. Two amount bars show total requests and the awaiting-payment/completed split, using navy, amber, and green. The USD/KRW switch keeps currencies separate and shows both currency totals. Status legend buttons and status/currency/search filters narrow the full-width payment log. The default order matches sheet rows from top to bottom. You can also sort by newest, due date, or currency amount. Overdue detection uses the date in Korea and applies only to unpaid requests.
 
 Choose **New request** (or **Add first request**) to open the form. Closing the dialog retains the draft while the page remains mounted. Saving closes the form, refreshes the log, and shows a confirmation. Each row's **View** control exposes payment instructions, audit history, and the completion action. The mobile layout presents table rows as labeled cards.
 

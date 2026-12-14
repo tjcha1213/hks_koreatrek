@@ -3546,3 +3546,209 @@ input[inputmode="decimal"] {
   color: #197044;
   background: #e5f5eb;
 }
+
+/* Amount overview: common scale, separate currencies, explicit status labels. */
+.payment-overview {
+  margin: 26px 0;
+  padding: 26px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fffefa;
+  font-variant-numeric: tabular-nums;
+}
+.payment-overview-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 28px;
+}
+.payment-overview-heading h3 {
+  margin: 0 0 6px;
+  font-size: 21px;
+}
+.payment-overview-heading p,
+.payment-overview-hint,
+.payment-empty-chart {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+.payment-currency-switch {
+  display: flex;
+  gap: 6px;
+  padding: 5px;
+  background: #f0eee7;
+  border-radius: 9px;
+}
+.payment-currency-switch button {
+  display: grid;
+  gap: 4px;
+  min-width: 120px;
+  min-height: 55px;
+  padding: 8px 14px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: #5d625c;
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+}
+.payment-currency-switch button span {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+.payment-currency-switch button strong {
+  font-size: 14px;
+}
+.payment-currency-switch button[aria-pressed="true"] {
+  background: #fff;
+  border-color: #c5cabf;
+  color: #26382e;
+  box-shadow: 0 1px 4px #17271c12;
+}
+.payment-total-control {
+  display: block;
+  width: 100%;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  border-radius: 6px;
+}
+.payment-bar-label {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+.payment-bar-label strong {
+  font-size: 22px;
+  font-weight: 600;
+}
+.payment-bar-label small,
+.payment-stage-legend small {
+  font-size: 12px;
+  font-weight: 400;
+}
+.payment-amount-track {
+  display: flex;
+  overflow: hidden;
+  width: 100%;
+  height: 30px;
+  border-radius: 6px;
+  background: #eeeee8;
+}
+.payment-amount-track > span {
+  display: block;
+  height: 100%;
+  flex-shrink: 0;
+}
+.payment-total-fill {
+  background: #34465e;
+}
+.payment-progress-block {
+  margin-top: 24px;
+}
+.payment-awaiting-fill {
+  background: #e6ae39;
+}
+.payment-completed-fill {
+  background: #27764f;
+}
+.payment-stacked-track > span + span {
+  box-shadow: inset 2px 0 #fffefa;
+}
+.payment-empty-chart {
+  margin-top: 8px;
+}
+.payment-stage-legend {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 18px;
+}
+.payment-stage-legend button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  min-height: 64px;
+  padding: 14px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+}
+.payment-stage-legend button > span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+.payment-stage-legend button > strong {
+  font-size: 18px;
+}
+.payment-stage-requested {
+  color: #784900;
+  background: #fff3d8;
+}
+.payment-stage-completed {
+  color: #1e603e;
+  background: #e8f3eb;
+}
+.payment-stage-legend button[aria-pressed="true"] {
+  border-color: currentColor;
+  box-shadow: inset 0 -2px currentColor;
+}
+.payment-total-control:focus-visible,
+.payment-stage-legend button:focus-visible,
+.payment-currency-switch button:focus-visible {
+  outline: 2px solid #34465e;
+  outline-offset: 4px;
+}
+.payment-total-control:hover .payment-total-fill {
+  background: #24374f;
+}
+.payment-overview-hint {
+  margin-top: 16px;
+}
+@media (max-width: 700px) {
+  .payment-overview {
+    padding: 18px 14px;
+  }
+  .payment-overview-heading {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 22px;
+  }
+  .payment-currency-switch button {
+    flex: 1;
+    min-width: 0;
+  }
+  .payment-bar-label {
+    font-size: 12px;
+    flex-wrap: wrap;
+  }
+  .payment-bar-label strong {
+    font-size: 18px;
+  }
+  .payment-stage-legend {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .payment-stage-legend button {
+    min-height: 58px;
+  }
+}

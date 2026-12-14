@@ -8,8 +8,6 @@ import {
   X,
   Search,
   CircleCheck,
-  Clock3,
-  ClipboardList,
   AlertCircle,
 } from "lucide-react";
 import {
@@ -22,6 +20,7 @@ import { summarizePayments, type Payment } from "@/lib/payment-schema";
 import { PaymentLedger, formatMoney } from "./payment-ledger";
 import { PaymentForm } from "./payment-form";
 import { RefreshLog } from "./refresh-log";
+import { PaymentOverview } from "./payment-overview";
 export function PaymentDashboard({
   payments,
   ready,
@@ -69,29 +68,6 @@ export function PaymentDashboard({
     setCurrency("All");
     setSort("sheet");
   }
-  const cards = [
-    {
-      filter: "All" as const,
-      label: "All requests",
-      count: summary.total,
-      amounts: summary.allAmounts,
-      icon: ClipboardList,
-    },
-    {
-      filter: "Requested" as const,
-      label: "Awaiting payment",
-      count: summary.requested,
-      amounts: summary.requestedAmounts,
-      icon: Clock3,
-    },
-    {
-      filter: "Completed" as const,
-      label: "Completed",
-      count: summary.completed,
-      amounts: summary.completedAmounts,
-      icon: CircleCheck,
-    },
-  ];
   return (
     <div className="payment-dashboard">
       <div className="dashboard-actions">
@@ -139,29 +115,7 @@ export function PaymentDashboard({
           </button>
         </div>
       )}
-      <div className="dashboard-cards">
-        {cards.map((card) => (
-          <button
-            className={`dashboard-card dashboard-card-${card.filter.toLowerCase()} ${status === card.filter ? "active" : ""}`}
-            aria-pressed={status === card.filter}
-            key={card.filter}
-            onClick={() => setStatus(card.filter)}
-          >
-            <span className="dashboard-card-label">
-              {t(card.label)}
-              <card.icon size={19} />
-            </span>
-            <strong>
-              {t(card.count)}
-              <span>{t(card.count === 1 ? "request" : "requests")}</span>
-            </strong>
-            <span className="dashboard-card-amounts">
-              {t(formatMoney(card.amounts.usd, "USD"))}
-              <span>{t(formatMoney(card.amounts.krw, "KRW"))}</span>
-            </span>
-          </button>
-        ))}
-      </div>
+      <PaymentOverview summary={summary} status={status} onFilter={setStatus} />
       {summary.overdue > 0 && (
         <button className="overdue-banner" onClick={() => setStatus("Overdue")}>
           <AlertCircle size={17} />
