@@ -27,7 +27,7 @@ export function PaymentForm({
   onSaved,
   payment,
 }: {
-  onSaved?: () => void;
+  onSaved?: (notice?: string) => void;
   payment?: Payment;
 }) {
   const t = useT();
@@ -55,7 +55,7 @@ export function PaymentForm({
         setDraft(blank);
         setId(crypto.randomUUID());
       }
-      onSaved?.();
+      onSaved?.(state.notice);
     }
   }, [state, onSaved, payment]);
   function field(name: keyof typeof blank) {

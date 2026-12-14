@@ -52,7 +52,7 @@ export async function saveLogistics(
         actor,
         new Date().toISOString(),
       );
-      if (!update) return;
+      if (!update) return false;
       if (!exists) {
         const sheetId = Math.floor(Math.random() * 2_000_000_000);
         try {
@@ -97,6 +97,7 @@ export async function saveLogistics(
         "POST",
         { values: [logisticsRow(update)] },
       );
+      return version === "";
     },
   );
 }

@@ -52,7 +52,7 @@ async function store() {
         );
       },
       async append(row: Cell[]) {
-        await withPaymentWriteLock(
+        return withPaymentWriteLock(
           `${process.env.GOOGLE_SHEET_ID}:${tabName()}`,
           async () => {
             // Read formulas too so an apparently blank formula cell is not reused.
@@ -72,7 +72,7 @@ async function store() {
                 throw new Error(
                   "Request ID already saved with different data.",
                 );
-              return;
+              return false;
             }
             const rowNumber = firstAvailablePaymentRow(rows);
             await sheetRequest("/values:batchUpdate", "POST", {
@@ -82,6 +82,7 @@ async function store() {
                 range: `${quotedTab()}!${u.range}`,
               })),
             });
+            return true;
           },
         );
       },

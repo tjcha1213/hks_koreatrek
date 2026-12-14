@@ -15,7 +15,7 @@ import {
 export type CellWrite = { range: string; values: Cell[][] };
 export type SheetTransport = {
   read: () => Promise<Cell[][]>;
-  append: (row: Cell[]) => Promise<void>;
+  append: (row: Cell[]) => Promise<void | boolean>;
   write: (updates: CellWrite[]) => Promise<void>;
 };
 export function createPaymentStore(
@@ -96,9 +96,9 @@ export function createPaymentStore(
           throw new Error(
             "This request ID was already saved with different details.",
           );
-        return;
+        return false;
       } // A confirmed retry does not append a second row.
-      await transport.append(
+      const appended = await transport.append(
         paymentToRow({
           ...parsed,
           id,
@@ -111,6 +111,7 @@ export function createPaymentStore(
           verifiedAt: "",
         }),
       );
+      return appended !== false;
     },
     async edit(
       id: string,

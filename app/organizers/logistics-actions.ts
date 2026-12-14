@@ -1,4 +1,5 @@
 "use server";
+import { notifyNewRequest, notificationNotice } from "@/lib/notifications";
 import { revalidatePath } from "next/cache";
 import { requireOrganizer } from "@/lib/organizer";
 import { logisticsSchema } from "@/lib/logistics";
@@ -8,11 +9,13 @@ export async function saveLogisticsAction(
   _state: ActionState,
   form: FormData,
 ): Promise<ActionState> {
+  let created = false;
+  const id = String(form.get("id") || "");
   try {
     await requireOrganizer();
     const parsed = logisticsSchema.safeParse(Object.fromEntries(form));
     if (!parsed.success) return { error: parsed.error.issues[0].message };
-    await saveLogistics(
+    created = await saveLogistics(
       parsed.data,
       String(form.get("id") || ""),
       String(form.get("updateId") || ""),
@@ -25,7 +28,10 @@ export async function saveLogisticsAction(
     };
   }
   revalidatePath("/organizers");
-  return { success: "Logistics saved." };
+  const notice = notificationNotice(
+    await notifyNewRequest(created, "logistics", id),
+  );
+  return { success: "Logistics saved.", notice };
 }
 
 export async function editLogisticsAction(

@@ -1,3 +1,5 @@
+import { NotificationSettings } from "@/components/notification-settings";
+import { notificationConfig } from "@/lib/notifications";
 import { LogisticsDashboard } from "@/components/logistics-dashboard";
 import { getLogisticsLog } from "@/lib/logistics-store";
 import { getTranslator } from "@/lib/i18n-server";
@@ -25,6 +27,13 @@ export default async function Organizers({
     session = configured ? await auth() : null,
     allowed = isOrganizer(session?.user?.email);
   const { error, view } = await searchParams;
+  let notificationsConfigured = false;
+  if (allowed) {
+    try {
+      notificationConfig();
+      notificationsConfigured = true;
+    } catch {}
+  }
   return (
     <>
       <SiteHeader />
@@ -111,6 +120,7 @@ export default async function Organizers({
                 {t("Logistics")}
               </Link>
             </nav>
+            <NotificationSettings configured={notificationsConfigured} />
             {view === "logistics" ? <LogisticsReview /> : <Dashboard />}
           </>
         )}

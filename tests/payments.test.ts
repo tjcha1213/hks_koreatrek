@@ -202,8 +202,8 @@ test("new requests require initialization and survive retries without duplicate 
     /Initialize/,
   );
   await m.store.initialize();
-  await m.store.create(paymentSchema.parse(valid), id);
-  await m.store.create(paymentSchema.parse(valid), id);
+  assert.equal(await m.store.create(paymentSchema.parse(valid), id), true);
+  assert.equal(await m.store.create(paymentSchema.parse(valid), id), false);
   const s = await m.store.inspect();
   assert.equal(s.payments.length, 1);
   assert.equal(s.payments[0].accountNumber, "0012-3456");

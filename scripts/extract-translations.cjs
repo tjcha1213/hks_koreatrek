@@ -16,6 +16,8 @@ const files = [
   "app/organizers/actions.ts",
   "lib/payment-schema.ts",
   "lib/logistics.ts",
+  "lib/notifications.ts",
+  "app/organizers/notification-actions.ts",
   "app/organizers/logistics-actions.ts",
 ];
 const source = new Set(

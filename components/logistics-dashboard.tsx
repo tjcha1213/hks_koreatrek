@@ -33,6 +33,7 @@ export function LogisticsDashboard({
     log: LogisticsUpdate;
     mode: "edit" | "delete";
   } | null>(null);
+  const [notice, setNotice] = useState("");
   const items = currentLogistics(updates);
   const visible = items
     .filter(
@@ -54,7 +55,8 @@ export function LogisticsDashboard({
     window.addEventListener("focus", refresh);
     return () => window.removeEventListener("focus", refresh);
   }, [router]);
-  function saved() {
+  function saved(notificationNotice?: string) {
+    setNotice(notificationNotice || "");
     setLogEditor(null);
     setAdding(false);
     setEditing(null);
@@ -83,6 +85,11 @@ export function LogisticsDashboard({
           </button>
         </div>
       </div>
+      {notice && (
+        <p className="dashboard-notice" role="status">
+          {t(notice)}
+        </p>
+      )}
       <p className="subtle">
         {t("Open items")}: {items.filter((p) => p.status !== "Done").length} ·{" "}
         {t("Done")}: {items.filter((p) => p.status === "Done").length}
@@ -326,7 +333,7 @@ function LogisticsForm({
   editExisting = false,
 }: {
   item?: LogisticsUpdate;
-  onSaved: () => void;
+  onSaved: (notice?: string) => void;
   editExisting?: boolean;
 }) {
   const t = useT();
@@ -354,7 +361,7 @@ function LogisticsForm({
     [item, editExisting],
   );
   useEffect(() => {
-    if (state.success) onSaved();
+    if (state.success) onSaved(state.notice);
   }, [state, onSaved]);
   function field(name: keyof LogisticsInput) {
     return {
@@ -489,12 +496,12 @@ function DeleteLogForm({
 }: {
   log: LogisticsUpdate;
   onCancel: () => void;
-  onSaved: () => void;
+  onSaved: (notice?: string) => void;
 }) {
   const t = useT();
   const [state, action, pending] = useActionState(deleteLogisticsAction, {});
   useEffect(() => {
-    if (state.success) onSaved();
+    if (state.success) onSaved(state.notice);
   }, [state, onSaved]);
   return (
     <form action={action} className="payment-form logistics-form">

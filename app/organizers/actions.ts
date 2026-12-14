@@ -10,8 +10,9 @@ import {
   initializePaymentLog,
   verifyPayment,
 } from "@/lib/sheets";
+import { notifyNewRequest, notificationNotice } from "@/lib/notifications";
 import { requireOrganizer } from "@/lib/organizer";
-export type ActionState = { error?: string; success?: string };
+export type ActionState = { error?: string; success?: string; notice?: string };
 export async function login() {
   await signIn("google", { redirectTo: "/organizers" });
 }
@@ -42,8 +43,9 @@ export async function addPayment(
   const parsed = paymentSchema.safeParse(Object.fromEntries(form));
   if (!parsed.success) return { error: parsed.error.issues[0].message };
   const id = String(form.get("requestId") || "");
+  let created = false;
   try {
-    await appendPayment(parsed.data, id);
+    created = await appendPayment(parsed.data, id);
   } catch {
     return {
       error:
@@ -51,7 +53,10 @@ export async function addPayment(
     };
   }
   revalidatePath("/organizers");
-  return { success: "Payment request saved to Google Sheets." };
+  const notice = notificationNotice(
+    await notifyNewRequest(created, "payment", id),
+  );
+  return { success: "Payment request saved to Google Sheets.", notice };
 }
 export async function complete(
   _state: ActionState,

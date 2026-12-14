@@ -57,10 +57,11 @@ export function PaymentDashboard({
     setNotice("");
     dialog.current?.showModal();
   };
-  const saved = useCallback(() => {
+  const saved = useCallback((notificationNotice?: string) => {
     dialog.current?.close();
     setNotice(
-      "Payment request saved. Your dashboard and Google Sheet are up to date.",
+      notificationNotice ||
+        "Payment request saved. Your dashboard and Google Sheet are up to date.",
     );
   }, []);
   function clear() {
