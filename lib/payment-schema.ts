@@ -1,5 +1,5 @@
 import { z } from "zod";
-// Paymet_Log_Template.xlsx / Payment Request!A1:K1, unchanged and in order.
+// Payment Request: J=request date, K=completion date, L=notes.
 export const TEMPLATE_HEADERS = [
   "요청자",
   "수취인 (받는사람)",
@@ -10,10 +10,11 @@ export const TEMPLATE_HEADERS = [
   "Amount(WON)",
   "사유",
   "기한",
+  "요청일",
   "완료일",
   "비고",
 ];
-// R:Y leaves the source template's L:Q summary area intact.
+// R:Y leaves the template's M:Q summary area intact.
 export const AUDIT_HEADERS = [
   "Record ID",
   "Workflow status",
@@ -24,7 +25,7 @@ export const AUDIT_HEADERS = [
   "Verified at",
   "Receipt / reference",
 ];
-export const TEMPLATE_SOURCE = "Paymet_Log_Template.xlsx · Payment Request!A:K";
+export const TEMPLATE_SOURCE = "Paymet_Log_Template.xlsx · Payment Request!A:L";
 export type Cell = string | number | boolean | null;
 export function validDate(value: string) {
   const d = new Date(value);
@@ -76,6 +77,7 @@ export const paymentSchema = z
     amountKRW: amount(true),
     purpose: z.string().trim().min(1, "Payment purpose is required.").max(500),
     dueDate: optionalDate,
+    requestedOn: optionalDate.default(""),
     notes: z.string().trim().max(2000),
     reference: z.string().trim().max(500),
   })
@@ -112,7 +114,8 @@ export function isExampleRow(row: Cell[]) {
 export function isRequestRow(row: Cell[]) {
   return (
     !isExampleRow(row) &&
-    [0, 1, 5, 6, 7].some(
+    // Amount-only rows are template currency labels or totals, not requests.
+    [0, 1, 7, 17].some(
       (i) => row[i] !== undefined && row[i] !== null && row[i] !== "",
     )
   );
@@ -128,9 +131,9 @@ export function paymentToRow(p: Payment): Cell[] {
     p.amountKRW ?? "",
     p.purpose,
     p.dueDate,
+    p.requestedOn,
     p.completedOn,
     p.notes,
-    "",
     "",
     "",
     "",
@@ -157,21 +160,22 @@ export function rowToPayment(row: Cell[], rowNumber: number): Payment {
     amountKRW: row[6],
     purpose: text(row[7]),
     dueDate: sheetDate(row[8]),
-    notes: text(row[10]),
+    requestedOn: sheetDate(row[9]),
+    notes: text(row[11]),
     reference: text(row[24]),
   });
   if (!input.success)
     throw new Error(
       `Payment Request row ${rowNumber}: ${input.error.issues[0].message}`,
     );
-  const completedOn = sheetDate(row[9]);
+  const completedOn = sheetDate(row[10]);
   if (completedOn && !validDate(completedOn))
     throw new Error(`Invalid completion date on row ${rowNumber}.`);
   const rawStatus = text(row[18]);
   if (rawStatus && !["Requested", "Completed", "Verified"].includes(rawStatus))
     throw new Error(`Invalid workflow status on row ${rowNumber}.`);
   const status = (rawStatus ||
-    (completedOn || text(row[10]).trim() === "완료"
+    (completedOn || text(row[11]).trim() === "완료"
       ? "Completed"
       : "Requested")) as PaymentStatus;
   if (status === "Verified" && (!completedOn || !row[22] || !row[23]))

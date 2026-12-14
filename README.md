@@ -47,8 +47,9 @@ Only verified Google accounts on the list may sign in. Every sheet operation che
 | G      | Amount(WON)       | KRW amount                                          |
 | H      | 사유              | Purpose                                             |
 | I      | 기한              | Due date, optional                                  |
-| J      | 완료일            | Completion date                                     |
-| K      | 비고              | Notes                                               |
+| J      | 요청일            | Request date                                        |
+| K      | 완료일            | Completion date                                     |
+| L      | 비고              | Notes                                               |
 
 Additional fields in R:Y: Record ID, Workflow status, Recorded by, Created at, Completed by, Verified by, Verified at, Receipt / reference.
 
@@ -82,7 +83,7 @@ The organizer ledger reloads from Google Sheets when opened, after a portal writ
 
 ### Operational limits
 
-Keep existing request rows in place while the app is in use. Use filter views or a separate reporting tab instead of sorting, inserting, or deleting rows. New requests use the first available request row from row 2 downward, skipping example rows, existing requests, and other notes. A standalone template `완료` marker can be replaced. Only A:K and R:Y are written; L:Q summary cells are preserved. Writers within one server process are serialized to avoid selecting the same available row. Multiple server instances and direct spreadsheet edits still require coordination. Updates locate an ID and then address its row; Sheets does not provide transactional row locking. Concurrent edits or verification of the same request can race. Coordinate initialization and edits among organizers.
+Keep existing request rows in place while the app is in use. Use filter views or a separate reporting tab instead of sorting, inserting, or deleting rows. New requests use the first available request row from row 2 downward, skipping example rows, existing requests, and other notes. A standalone template `완료` marker can be replaced. Only A:L and R:Y are written; M:Q summary cells are preserved. Writers within one server process are serialized to avoid selecting the same available row. Multiple server instances and direct spreadsheet edits still require coordination. Updates locate an ID and then address its row; Sheets does not provide transactional row locking. Concurrent edits or verification of the same request can race. Coordinate initialization and edits among organizers.
 
 The form retains a request UUID when a save fails. A retry after an already-confirmed append does not add another row. Truly simultaneous requests and ambiguous network failures still require checking the sheet before retrying. This is not a transactional ledger or immutable audit trail. Direct sheet editors can change data and metadata. For stronger guarantees, use a database as the primary ledger and export to Sheets.
 

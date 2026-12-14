@@ -4,6 +4,7 @@ import { Fragment, useState } from "react";
 import { ChevronDown, ChevronUp, FileText, Plus } from "lucide-react";
 import {
   CompleteButton,
+  QuickCompleteButton,
   VerifyButton,
   PaymentForm,
   DeletePaymentForm,
@@ -113,13 +114,22 @@ export function PaymentLedger({
                         p.status === "Requested"
                           ? "Awaiting payment"
                           : p.status === "Completed"
-                            ? "Needs verification"
+                            ? "Completed"
                             : "Verified",
                       )}
                     </span>
+                    {p.status === "Completed" && (
+                      <small>{t("Needs verification")}</small>
+                    )}
                   </td>
                   <td>
                     <div className="ledger-actions">
+                      {ready && (
+                        <QuickCompleteButton
+                          key={`${p.id}-${p.status}`}
+                          payment={p}
+                        />
+                      )}
                       <button
                         className="table-detail-button"
                         aria-expanded={open}

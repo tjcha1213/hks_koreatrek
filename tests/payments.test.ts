@@ -82,7 +82,6 @@ const readyHeader = () => [
   "",
   "",
   "",
-  "",
   ...AUDIT_HEADERS,
 ];
 test("only exact allowlisted accounts may access organizer data", () => {
@@ -91,7 +90,7 @@ test("only exact allowlisted accounts may access organizer data", () => {
     assert.equal(isOrganizer(email, "user@example.com"), false);
   assert.equal(isOrganizer("user@example.com", ""), false);
 });
-test("template columns match all eleven original headers", () => {
+test("template columns match all twelve payment headers", () => {
   assert.deepEqual(TEMPLATE_HEADERS, [
     "요청자",
     "수취인 (받는사람)",
@@ -102,6 +101,7 @@ test("template columns match all eleven original headers", () => {
     "Amount(WON)",
     "사유",
     "기한",
+    "요청일",
     "완료일",
     "비고",
   ]);
@@ -142,7 +142,7 @@ test("mapping preserves account identifiers and reserves summary columns", () =>
   assert.equal(row[3], "0012-3456");
   assert.equal(row[5], 100.5);
   assert.equal(row[6], "");
-  assert.deepEqual(row.slice(11, 17), ["", "", "", "", "", ""]);
+  assert.deepEqual(row.slice(12, 17), ["", "", "", "", ""]);
   assert.equal(row[17], p.id);
   assert.deepEqual(rowToPayment(row, 2), { ...p, rowNumber: 2 });
 });
@@ -152,31 +152,31 @@ test("exclude source examples, orphan completion markers and summary-only rows",
     false,
   );
   const marker: Cell[] = [];
-  marker[10] = "완료";
+  marker[11] = "완료";
   assert.equal(isRequestRow(marker), false);
   const summary: Cell[] = [];
-  summary[12] = 1494.78;
-  summary[13] = 2590000;
+  summary[13] = 1494.78;
+  summary[14] = 2590000;
   assert.equal(isRequestRow(summary), false);
 });
 test("read imported completion dates and legacy completion notes", () => {
   const row = paymentToRow(makePayment());
   row[17] = "";
   row[18] = "";
-  row[9] = 46300;
+  row[10] = 46300;
   const p = rowToPayment(row, 3);
   assert.match(p.completedOn, /^\d{4}-\d{2}-\d{2}$/);
   assert.equal(p.status, "Completed");
-  row[9] = "";
-  row[10] = "완료";
+  row[10] = "";
+  row[11] = "완료";
   assert.equal(rowToPayment(row, 3).status, "Completed");
 });
 test("initialization preserves A:Q and excludes example rows", async () => {
   const actual = paymentToRow(makePayment());
   actual[17] = "";
   actual[18] = "";
-  actual[12] = "summary";
-  actual[13] = 999;
+  actual[13] = "summary";
+  actual[14] = 999;
   const m = memory([TEMPLATE_HEADERS, ["(예시)Example", "Sample"], actual]);
   const before = m.rows.map((r) =>
     Array.from({ length: 17 }, (_, i) => r[i] ?? null),
@@ -212,7 +212,7 @@ test("new requests require initialization and survive retries without duplicate 
 test("completion precedes verification and audit writes never alter template summaries", async () => {
   const p = makePayment();
   const row = paymentToRow(p);
-  row[12] = "=SUM(G2:G100)";
+  row[13] = "=SUM(G2:G100)";
   const m = memory([readyHeader(), row]);
   await assert.rejects(m.store.verify(p.id), /completion date/);
   await assert.rejects(
@@ -227,7 +227,7 @@ test("completion precedes verification and audit writes never alter template sum
   assert.equal(result.completedBy, "organizer@example.com");
   assert.equal(result.verifiedBy, "organizer@example.com");
   assert.equal(result.reference, "receipt-123");
-  assert.equal(m.rows[1][12], "=SUM(G2:G100)");
+  assert.equal(m.rows[1][13], "=SUM(G2:G100)");
   await assert.rejects(
     m.store.complete(p.id, "2027-01-05", "new"),
     /cannot be changed/,
@@ -278,7 +278,7 @@ test("editing a verified payment preserves identity and summaries but requires v
     verifiedAt: "2027-01-05T00:00:00Z",
   });
   const row = paymentToRow(p);
-  row[12] = "=SUM(F2:F99)";
+  row[13] = "=SUM(F2:F99)";
   const m = memory([readyHeader(), row]);
   await m.store.edit(
     p.id,
@@ -298,7 +298,7 @@ test("editing a verified payment preserves identity and summaries but requires v
   assert.equal(updated.status, "Completed");
   assert.equal(updated.verifiedBy, "");
   assert.equal(updated.verifiedAt, "");
-  assert.equal(m.rows[1][12], "=SUM(F2:F99)");
+  assert.equal(m.rows[1][13], "=SUM(F2:F99)");
   await assert.rejects(
     m.store.edit(p.id, paymentVersion(p), paymentSchema.parse(valid), ""),
     /changed/,
@@ -309,14 +309,14 @@ test("delete resolves the current row by ID and preserves summaries and adjacent
   const p = makePayment(),
     other = makePayment();
   const row = paymentToRow(p);
-  row[12] = "=SUM(F2:F99)";
+  row[13] = "=SUM(F2:F99)";
   const m = memory([readyHeader(), paymentToRow(other), row]);
   await m.store.remove(p.id, paymentVersion(p));
   assert.deepEqual(
     (await m.store.inspect()).payments.map((p) => p.id),
     [other.id],
   );
-  assert.equal(m.rows[2][12], "=SUM(F2:F99)");
+  assert.equal(m.rows[2][13], "=SUM(F2:F99)");
   assert.equal(m.rows[2][17], "");
   await m.store.remove(p.id, paymentVersion(p));
 });
@@ -335,4 +335,45 @@ test("invalid edits cannot write and clearing completion returns a payment to re
   assert.equal(m.writes.length, 0);
   await m.store.edit(p.id, paymentVersion(p), paymentSchema.parse(valid), "");
   assert.equal((await m.store.inspect()).payments[0].status, "Requested");
+});
+
+test("request and completion dates occupy J and K while notes remain in L", async () => {
+  const p = makePayment({ requestedOn: "2026-12-14", notes: "Keep this note" });
+  const m = memory([readyHeader(), paymentToRow(p)]);
+  await m.store.complete(p.id, "2026-12-15", "reference");
+  assert.deepEqual(m.rows[1].slice(9, 12), [
+    "2026-12-14",
+    "2026-12-15",
+    "Keep this note",
+  ]);
+  const count = m.writes.length;
+  await m.store.complete(p.id, "2026-12-16", "reference");
+  assert.equal(m.writes.length, count);
+  assert.equal((await m.store.inspect()).payments[0].status, "Completed");
+});
+
+test("new payments accept separate request and completion dates", async () => {
+  const m = memory([readyHeader()]);
+  const input = paymentSchema.parse({ ...valid, requestedOn: "2026-12-14" });
+  await m.store.create(input, crypto.randomUUID(), "2026-12-15");
+  const p = (await m.store.inspect()).payments[0];
+  assert.equal(p.requestedOn, "2026-12-14");
+  assert.equal(p.completedOn, "2026-12-15");
+  assert.equal(p.status, "Completed");
+  assert.ok(p.completedBy);
+  assert.equal(
+    paymentSchema.safeParse({ ...valid, requestedOn: "2026-02-30" }).success,
+    false,
+  );
+});
+
+test("amount-only template rows are preserved and excluded from requests", async () => {
+  const totals: Cell[] = [];
+  totals[5] = 123;
+  totals[6] = 456;
+  totals[8] = "-";
+  const m = memory([readyHeader(), totals, paymentToRow(makePayment())]);
+  assert.equal((await m.store.inspect()).payments.length, 1);
+  await m.store.initialize();
+  assert.deepEqual(m.rows[1], totals);
 });

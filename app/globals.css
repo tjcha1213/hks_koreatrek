@@ -3538,3 +3538,10 @@ input[inputmode="decimal"] {
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
+
+.ledger-actions .button.payment-completed:disabled {
+  opacity: 1;
+  color: #236044;
+  background: #edf5ee;
+  border-color: #aacbb4;
+}

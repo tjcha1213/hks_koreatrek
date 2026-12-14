@@ -22,7 +22,7 @@ export function exportPaymentCsv(payments: Payment[]): string {
   const headers = [...TEMPLATE_HEADERS, ...AUDIT_HEADERS];
   const rows = payments.map((p) => {
     const row = paymentToRow(p);
-    return [...row.slice(0, 11), ...row.slice(17, 25)];
+    return [...row.slice(0, 12), ...row.slice(17, 25)];
   });
   return (
     "\uFEFF" +

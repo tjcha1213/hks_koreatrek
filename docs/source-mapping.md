@@ -32,7 +32,7 @@ The user confirmed January 3–11, 2027 as the active trek. The supplied documen
 
 Authoritative structure: **Paymet_Log_Template.xlsx → Payment Request!A1:K1**. The logistics workbook contains a similarly named tab, but the user explicitly selected the standalone template as the payment-system reference.
 
-The A–K headers are preserved verbatim in code and tested. These fields describe **outgoing payment requests / reimbursements**, not participant receipts. The app adds workflow and audit fields in R:Y, leaving L:Q intact.
+The updated A–L headers are tested; J holds request date, K completion date, and L notes. These fields describe **outgoing payment requests / reimbursements**, not participant receipts. The app adds workflow and audit fields in R:Y, leaving M:Q intact.
 
 Source template examples in rows 2–3 are marked `(예시)` and do not become real requests. Standalone `완료` markers without transaction details are not counted.
 

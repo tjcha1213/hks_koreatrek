@@ -1179,5 +1179,17 @@
   "Date requested": "Data solicitada",
   "Dates shown in Korea Standard Time.": "Datas mostradas no horário padrão da Coreia.",
   "Imported by": "Importado por",
-  "recordedBy": "gravadoPor"
+  "recordedBy": "gravadoPor",
+  "Could not initialize the template. Check the headers and confirm S:Z is empty. No source data should be moved.": "Não foi possível inicializar o modelo. Verifique os cabeçalhos e confirme se S:Z está vazio. Nenhum dado de origem deve ser movido.",
+  "Date requested · 요청일": "Data solicitada · 요청일",
+  "Based on Paymet_Log_Template.xlsx, Payment Request columns A–L. Request date is in J, completion date in K, and notes in L, with tracking metadata in S:Z. Template examples are excluded. Original sheet summary formulas may use fixed ranges; the dashboard totals include all real requests. Recording a payment does not transfer money.": "Com base em Paymet_Log_Template.xlsx, colunas A–L de solicitação de pagamento. A data da solicitação está em J, a data de conclusão em K e as notas em L, com metadados de rastreamento em S:Z. Exemplos de modelos são excluídos. As fórmulas de resumo da planilha original podem usar intervalos fixos; os totais do painel incluem todas as solicitações reais. Registrar um pagamento não transfere dinheiro.",
+  "Complete": "Concluído",
+  "Completion date · 완료일": "Data de conclusão · 완료일",
+  "Enter a valid request date.": "Insira uma data de solicitação válida.",
+  "Paymet_Log_Template.xlsx · Payment Request!A:L": "Paymet_Log_Template.xlsx · Solicitação de pagamento!A:L",
+  "Records today's completion date in Korea time.": "Registra a data de conclusão de hoje no horário da Coreia.",
+  "button secondary {0}": "botão secundário {0}",
+  "payment-completed": "pagamento concluído",
+  "requestedOn": "solicitadoAtivado",
+  "Based on Paymet_Log_Template.xlsx, Payment Request columns A–L. Request date is in J, completion date in K, and notes in L, with tracking metadata in R:Y. Template examples are excluded. Original sheet summary formulas may use fixed ranges; the dashboard totals include all real requests. Recording a payment does not transfer money.": "Com base em Paymet_Log_Template.xlsx, colunas A–L de solicitação de pagamento. A data da solicitação está em J, a data de conclusão em K e as notas em L, com metadados de rastreamento em R:Y. Exemplos de modelos são excluídos. As fórmulas de resumo da planilha original podem usar intervalos fixos; os totais do painel incluem todas as solicitações reais. Registrar um pagamento não transfere dinheiro."
 }

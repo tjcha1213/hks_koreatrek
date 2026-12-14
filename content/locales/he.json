@@ -1179,5 +1179,17 @@
   "Date requested": "התאריך המבוקש",
   "Dates shown in Korea Standard Time.": "התאריכים מוצגים בשעון רגיל של קוריאה.",
   "recordedBy": "recordedBy",
-  "createdAt": "נוצר ב"
+  "createdAt": "נוצר ב",
+  "Based on Paymet_Log_Template.xlsx, Payment Request columns A–L. Request date is in J, completion date in K, and notes in L, with tracking metadata in S:Z. Template examples are excluded. Original sheet summary formulas may use fixed ranges; the dashboard totals include all real requests. Recording a payment does not transfer money.": "מבוסס על Paymet_Log_Template.xlsx, עמודות בקשת תשלום A–L. תאריך הבקשה הוא ב-J, תאריך ההשלמה ב-K, והערות ב-L, עם מטא-נתונים למעקב ב-S:Z. דוגמאות לתבניות אינן נכללות. נוסחאות סיכום גיליון מקוריות עשויות להשתמש בטווחים קבועים; הסכומים של לוח המחוונים כוללים את כל הבקשות האמיתיות. הקלטת תשלום אינה מעבירה כסף.",
+  "Could not initialize the template. Check the headers and confirm S:Z is empty. No source data should be moved.": "לא ניתן לאתחל את התבנית. בדוק את הכותרות ואשר ש-S:Z ריק. אין להעביר נתוני מקור.",
+  "Date requested · 요청일": "התאריך המבוקש · 요청일",
+  "Complete": "השלם",
+  "Completion date · 완료일": "תאריך סיום · 완료일",
+  "Enter a valid request date.": "הזן תאריך בקשה חוקי.",
+  "Paymet_Log_Template.xlsx · Payment Request!A:L": "Paymet_Log_Template.xlsx · בקשת תשלום!A:L",
+  "Records today's completion date in Korea time.": "מתעד את תאריך ההשלמה של היום בשעון קוריאה.",
+  "button secondary {0}": "משני {0}",
+  "payment-completed": "התשלום הושלם",
+  "requestedOn": "requestedOn",
+  "Based on Paymet_Log_Template.xlsx, Payment Request columns A–L. Request date is in J, completion date in K, and notes in L, with tracking metadata in R:Y. Template examples are excluded. Original sheet summary formulas may use fixed ranges; the dashboard totals include all real requests. Recording a payment does not transfer money.": "מבוסס על Paymet_Log_Template.xlsx, עמודות בקשת תשלום A–L. תאריך הבקשה הוא ב-J, תאריך ההשלמה ב-K, והערות ב-L, עם מטא-נתונים למעקב ב-R:Y. דוגמאות לתבניות אינן נכללות. נוסחאות סיכום גיליון מקוריות עשויות להשתמש בטווחים קבועים; הסכומים של לוח המחוונים כוללים את כל הבקשות האמיתיות. הקלטת תשלום אינה מעבירה כסף."
 }

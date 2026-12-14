@@ -27,7 +27,7 @@ export function createPaymentStore(
     const rows = await transport.read();
     if (!TEMPLATE_HEADERS.every((h, i) => rows[0]?.[i] === h))
       throw new Error(
-        "Expected the Payment Request template headers in A1:K1.",
+        "Expected the Payment Request template headers in A1:L1.",
       );
     const audit = rows[0]?.slice(17, 25) || [];
     const ready = AUDIT_HEADERS.every((h, i) => audit[i] === h);
@@ -77,7 +77,9 @@ export function createPaymentStore(
           });
       await transport.write(updates);
     },
-    async create(input: PaymentInput, id: string) {
+    async create(input: PaymentInput, id: string, completedOn = "") {
+      if (completedOn && !validDate(completedOn))
+        throw new Error("Invalid completion date.");
       if (
         !/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(
           id,
@@ -89,6 +91,7 @@ export function createPaymentStore(
       const existing = s.payments.find((p) => p.id === id);
       if (existing) {
         if (
+          existing.completedOn !== completedOn ||
           Object.entries(parsed).some(
             ([key, value]) => existing[key as keyof PaymentInput] !== value,
           )
@@ -102,11 +105,11 @@ export function createPaymentStore(
         paymentToRow({
           ...parsed,
           id,
-          status: "Requested",
-          completedOn: "",
+          status: completedOn ? "Completed" : "Requested",
+          completedOn,
           recordedBy: actor,
           createdAt: now(),
-          completedBy: "",
+          completedBy: completedOn ? actor : "",
           verifiedBy: "",
           verifiedAt: "",
         }),
@@ -163,7 +166,7 @@ export function createPaymentStore(
         throw new Error("Verified payments cannot be changed.");
       if (p.status === "Completed" && p.completedOn) return;
       await transport.write([
-        { range: `J${p.rowNumber}`, values: [[date]] },
+        { range: `K${p.rowNumber}`, values: [[date]] },
         { range: `S${p.rowNumber}`, values: [["Completed"]] },
         { range: `V${p.rowNumber}`, values: [[actor]] },
         { range: `Y${p.rowNumber}`, values: [[reference]] },

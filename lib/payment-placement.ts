@@ -2,11 +2,11 @@ import type { Cell } from "./payment-schema";
 import type { CellWrite } from "./payment-store";
 const blank = (value: Cell | undefined) => value == null || value === "";
 export function availablePaymentRow(row: Cell[]) {
-  // Ignore L:Q: they contain the template's independent summaries.
+  // Ignore M:Q: they contain the template's independent summaries.
   // A standalone 완료 marker is template filler, not a transaction.
   return (
-    Array.from({ length: 10 }, (_, i) => row[i]).every(blank) &&
-    (blank(row[10]) || row[10] === "완료") &&
+    Array.from({ length: 11 }, (_, i) => row[i]).every(blank) &&
+    (blank(row[11]) || row[11] === "완료") &&
     Array.from({ length: 8 }, (_, i) => row[17 + i]).every(blank)
   );
 }
@@ -18,8 +18,8 @@ export function firstAvailablePaymentRow(rows: Cell[][]) {
 export function paymentRowWrites(rowNumber: number, row: Cell[]): CellWrite[] {
   return [
     {
-      range: `A${rowNumber}:K${rowNumber}`,
-      values: [Array.from({ length: 11 }, (_, i) => row[i] ?? "")],
+      range: `A${rowNumber}:L${rowNumber}`,
+      values: [Array.from({ length: 12 }, (_, i) => row[i] ?? "")],
     },
     {
       range: `R${rowNumber}:Y${rowNumber}`,

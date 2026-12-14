@@ -138,20 +138,15 @@ test("sheet order displays records from top to bottom regardless of creation dat
   );
 });
 
-test("request dates use Korea time and never misrepresent import timestamps", () => {
-  assert.equal(
-    paymentRequestDate(make("new", { createdAt: "2026-12-14T16:00:00Z" })),
-    "2026-12-15",
-  );
+test("request date comes from the sheet instead of creation metadata", () => {
   assert.equal(
     paymentRequestDate(
-      make("import", { recordedBy: "Imported by test@example.com" }),
+      make("new", {
+        requestedOn: "2026-12-15",
+        createdAt: "2026-12-14T16:00:00Z",
+      }),
     ),
-    "",
+    "2026-12-15",
   );
-  assert.equal(paymentRequestDate(make("missing", { createdAt: "" })), "");
-  assert.equal(
-    paymentRequestDate(make("invalid", { createdAt: "not-a-date" })),
-    "",
-  );
+  assert.equal(paymentRequestDate(make("missing", { requestedOn: "" })), "");
 });

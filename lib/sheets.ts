@@ -1,3 +1,7 @@
+import { TEMPLATE_HEADERS } from "./payment-schema";
+const isCurrentPaymentLayout = (header: Cell[] = []) =>
+  TEMPLATE_HEADERS.every((value, i) => header[i] === value);
+import { koreaDate } from "./payment-dashboard";
 import { GoogleAuth } from "google-auth-library";
 import { requireOrganizer } from "./organizer";
 import { createPaymentStore, type CellWrite } from "./payment-store";
@@ -43,13 +47,10 @@ async function store() {
   return createPaymentStore(
     {
       async read() {
-        return (
-          (
-            await sheetRequest<{ values?: Cell[][] }>(
-              `/values/${encodeURIComponent(quotedTab() + "!A:Y")}?valueRenderOption=UNFORMATTED_VALUE&dateTimeRenderOption=SERIAL_NUMBER`,
-            )
-          ).values || []
+        const result = await sheetRequest<{ values?: Cell[][] }>(
+          `/values/${encodeURIComponent(quotedTab() + "!A:Y")}?valueRenderOption=UNFORMATTED_VALUE&dateTimeRenderOption=SERIAL_NUMBER`,
         );
+        return result.values || [];
       },
       async append(row: Cell[]) {
         return withPaymentWriteLock(
@@ -62,10 +63,14 @@ async function store() {
                   `/values/${encodeURIComponent(quotedTab() + "!A:Y")}?valueRenderOption=FORMULA`,
                 )
               ).values || [];
+            if (!isCurrentPaymentLayout(rows[0]))
+              throw new Error(
+                "Payment layout upgrade in progress. Please refresh shortly.",
+              );
             const existing = rows.find((r) => r[17] === row[17]);
             if (existing) {
               if (
-                [0, 1, 2, 3, 4, 5, 6, 7, 8, 10, 24].some(
+                [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 24].some(
                   (i) => String(existing[i] ?? "") !== String(row[i] ?? ""),
                 )
               )
@@ -87,6 +92,13 @@ async function store() {
         );
       },
       async write(updates: CellWrite[]) {
+        const headers = await sheetRequest<{ values?: Cell[][] }>(
+          `/values/${encodeURIComponent(quotedTab() + "!A1:L1")}`,
+        );
+        if (!isCurrentPaymentLayout(headers.values?.[0]))
+          throw new Error(
+            "Payment layout upgrade in progress. Please refresh shortly.",
+          );
         await sheetRequest("/values:batchUpdate", "POST", {
           valueInputOption: "RAW",
           data: updates.map((u) => ({
@@ -105,8 +117,12 @@ export async function getPaymentLog() {
 export async function initializePaymentLog() {
   return (await store()).initialize();
 }
-export async function appendPayment(input: PaymentInput, id: string) {
-  return (await store()).create(input, id);
+export async function appendPayment(
+  input: PaymentInput,
+  id: string,
+  completedOn = "",
+) {
+  return (await store()).create(input, id, completedOn);
 }
 export async function completePayment(
   id: string,
@@ -136,5 +152,28 @@ export async function deletePayment(id: string, version: string) {
   return withPaymentWriteLock(
     `${process.env.GOOGLE_SHEET_ID}:${tabName()}`,
     () => paymentStore.remove(id, version),
+  );
+}
+
+export async function completePaymentToday(id: string) {
+  const paymentStore = await store();
+  return withPaymentWriteLock(
+    `${process.env.GOOGLE_SHEET_ID}:${tabName()}`,
+    async () => {
+      const payment = (await paymentStore.inspect()).payments.find(
+        (p) => p.id === id,
+      );
+      if (!payment) throw new Error("Payment not found.");
+      if (
+        payment.status === "Verified" ||
+        (payment.status === "Completed" && payment.completedOn)
+      )
+        return;
+      return paymentStore.complete(
+        id,
+        koreaDate(new Date()),
+        payment.reference,
+      );
+    },
   );
 }

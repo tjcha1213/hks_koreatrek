@@ -175,7 +175,7 @@ async function Dashboard() {
         <summary>{t("About this payment log")}</summary>
         <p>
           {t(
-            "Based on Paymet_Log_Template.xlsx, Payment Request columns A–K. The original fields remain intact, with tracking metadata in R:Y. Template examples are excluded. Original sheet summary formulas may use fixed ranges; the dashboard totals include all real requests. Recording a payment does not transfer money.",
+            "Based on Paymet_Log_Template.xlsx, Payment Request columns A–L. Request date is in J, completion date in K, and notes in L, with tracking metadata in R:Y. Template examples are excluded. Original sheet summary formulas may use fixed ranges; the dashboard totals include all real requests. Recording a payment does not transfer money.",
           )}
         </p>
       </details>

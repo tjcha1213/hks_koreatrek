@@ -6,9 +6,11 @@ import {
   edit,
   remove,
   complete,
+  completeToday,
   initialize,
   verify,
 } from "@/app/organizers/actions";
+import { koreaDate } from "@/lib/payment-dashboard";
 import { paymentVersion, type Payment } from "@/lib/payment-schema";
 const blank = {
   requester: "",
@@ -20,6 +22,7 @@ const blank = {
   amountKRW: "",
   purpose: "",
   dueDate: "",
+  requestedOn: "",
   notes: "",
   reference: "",
 };
@@ -45,14 +48,19 @@ export function PaymentForm({
         ) as typeof blank)
       : blank,
   );
+  const [completedOn, setCompletedOn] = useState(payment?.completedOn || "");
   const [id, setId] = useState(payment?.id || "");
   useEffect(() => {
-    if (!payment) setId(crypto.randomUUID());
+    if (!payment) {
+      setId(crypto.randomUUID());
+      setDraft((d) => ({ ...d, requestedOn: koreaDate(new Date()) }));
+    }
   }, [payment]);
   useEffect(() => {
     if (state.success) {
       if (!payment) {
-        setDraft(blank);
+        setDraft({ ...blank, requestedOn: koreaDate(new Date()) });
+        setCompletedOn("");
         setId(crypto.randomUUID());
       }
       onSaved?.(state.notice);
@@ -84,14 +92,6 @@ export function PaymentForm({
               "Editing clears verification. Completed payments must be verified again.",
             )}
           </p>
-          <label>
-            {t("Completion date")}
-            <input
-              type="date"
-              name="completedOn"
-              defaultValue={payment.completedOn}
-            />
-          </label>
         </>
       )}
       <label>
@@ -165,6 +165,21 @@ export function PaymentForm({
         {t("Due date · 기한")}
         <input {...field("dueDate")} type="date" />
       </label>
+      <div className="money-pair">
+        <label>
+          {t("Date requested · 요청일")}
+          <input {...field("requestedOn")} type="date" required={!payment} />
+        </label>
+        <label>
+          {t("Completion date · 완료일")}
+          <input
+            type="date"
+            name="completedOn"
+            value={completedOn}
+            onChange={(e) => setCompletedOn(e.target.value)}
+          />
+        </label>
+      </div>
       <label>
         {t("Notes · 비고")}
         <textarea {...field("notes")} maxLength={2000} />
@@ -309,6 +324,29 @@ export function DeletePaymentForm({
       <p role="status" className={state.error ? "error" : "success"}>
         {t(state.error || state.success)}
       </p>
+    </form>
+  );
+}
+
+export function QuickCompleteButton({ payment }: { payment: Payment }) {
+  const t = useT();
+  const [state, action, pending] = useActionState(completeToday, {});
+  const done = payment.status !== "Requested" || !!state.success;
+  return (
+    <form action={action}>
+      <input type="hidden" name="id" value={payment.id} />
+      <button
+        className={`button secondary ${done ? "payment-completed" : ""}`}
+        disabled={pending || done}
+        title={t("Records today's completion date in Korea time.")}
+      >
+        {t(done ? "Completed" : pending ? "Saving…" : "Complete")}
+      </button>
+      {state.error && (
+        <p role="alert" className="error">
+          {t(state.error)}
+        </p>
+      )}
     </form>
   );
 }

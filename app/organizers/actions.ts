@@ -1,12 +1,14 @@
 "use server";
 import { revalidatePath } from "next/cache";
 import { signIn, signOut } from "@/auth";
+import { koreaDate } from "@/lib/payment-dashboard";
 import { paymentSchema, validDate } from "@/lib/payment-schema";
 import {
   appendPayment,
   editPayment,
   deletePayment,
   completePayment,
+  completePaymentToday,
   initializePaymentLog,
   verifyPayment,
 } from "@/lib/sheets";
@@ -40,12 +42,21 @@ export async function addPayment(
   } catch {
     return { error: "Organizer access required. Please sign in again." };
   }
-  const parsed = paymentSchema.safeParse(Object.fromEntries(form));
+  const values = Object.fromEntries(form);
+  const parsed = paymentSchema.safeParse({
+    ...values,
+    requestedOn: values.requestedOn ?? koreaDate(new Date()),
+  });
   if (!parsed.success) return { error: parsed.error.issues[0].message };
   const id = String(form.get("requestId") || "");
+  const completedOn = String(form.get("completedOn") || "");
+  if (completedOn && !validDate(completedOn))
+    return { error: "Enter a valid completion date." };
+  if (!validDate(parsed.data.requestedOn))
+    return { error: "Enter a valid request date." };
   let created = false;
   try {
-    created = await appendPayment(parsed.data, id);
+    created = await appendPayment(parsed.data, id, completedOn);
   } catch {
     return {
       error:
@@ -137,4 +148,20 @@ export async function remove(
   }
   revalidatePath("/organizers");
   return { success: "Payment deleted from Google Sheets." };
+}
+
+export async function completeToday(
+  _state: ActionState,
+  form: FormData,
+): Promise<ActionState> {
+  try {
+    await completePaymentToday(String(form.get("id") || ""));
+  } catch {
+    return {
+      error:
+        "Completion could not be confirmed. Refresh and check the sheet before retrying.",
+    };
+  }
+  revalidatePath("/organizers");
+  return { success: "Completed" };
 }
