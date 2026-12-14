@@ -158,7 +158,7 @@ async function Dashboard() {
           <h3>{t("Enable payment tracking")}</h3>
           <p>
             {t(
-              "Prepare the spreadsheet’s audit columns to add requests and record completion or verification. Original template fields remain unchanged.",
+              "Prepare the spreadsheet’s audit columns to add requests and record completion. Original template fields remain unchanged.",
             )}
           </p>
           <InitializeButton />
@@ -236,7 +236,7 @@ async function LogisticsReview() {
             ],
             [
               "Payment reconciliation",
-              "The payment template is for outgoing requests and reimbursements. Review transfer evidence before verifying. Its sample rate and budget formulas are not live trek settings.",
+              "The payment template is for outgoing requests and reimbursements. Mark a request complete after the payment has been made. Its sample rate and budget formulas are not live trek settings.",
             ],
           ].map(([title, body]) => (
             <article key={title}>

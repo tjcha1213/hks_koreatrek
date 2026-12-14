@@ -209,29 +209,26 @@ test("new requests require initialization and survive retries without duplicate 
   assert.equal(s.payments[0].accountNumber, "0012-3456");
   assert.equal(s.payments[0].status, "Requested");
 });
-test("completion precedes verification and audit writes never alter template summaries", async () => {
+test("completion is the final stage and never alters template summaries", async () => {
   const p = makePayment();
   const row = paymentToRow(p);
   row[13] = "=SUM(G2:G100)";
   const m = memory([readyHeader(), row]);
-  await assert.rejects(m.store.verify(p.id), /completion date/);
   await assert.rejects(
     m.store.complete(p.id, "2027-02-30", ""),
     /valid completion/,
   );
   await m.store.complete(p.id, "2027-01-04", "receipt-123");
-  await m.store.verify(p.id);
   const result = (await m.store.inspect()).payments[0];
-  assert.equal(result.status, "Verified");
+  assert.equal(result.status, "Completed");
   assert.equal(result.completedOn, "2027-01-04");
   assert.equal(result.completedBy, "organizer@example.com");
-  assert.equal(result.verifiedBy, "organizer@example.com");
+  assert.equal(result.verifiedBy, "");
   assert.equal(result.reference, "receipt-123");
   assert.equal(m.rows[1][13], "=SUM(G2:G100)");
-  await assert.rejects(
-    m.store.complete(p.id, "2027-01-05", "new"),
-    /cannot be changed/,
-  );
+  const writeCount = m.writes.length;
+  await m.store.complete(p.id, "2027-01-05", "new");
+  assert.equal(m.writes.length, writeCount);
 });
 test("existing incompatible metadata and duplicate IDs block mutations", async () => {
   const bad = readyHeader();
@@ -243,7 +240,7 @@ test("existing incompatible metadata and duplicate IDs block mutations", async (
     /Duplicate/,
   );
 });
-test("currency totals distinguish requested, completed, and verified amounts", () => {
+test("currency totals distinguish requested and completed amounts", () => {
   const p = [
     makePayment(),
     makePayment({
@@ -255,7 +252,7 @@ test("currency totals distinguish requested, completed, and verified amounts", (
     makePayment({
       amountUSD: 50,
       amountKRW: null,
-      status: "Verified",
+      status: "Completed",
       completedOn: "2027-01-03",
       verifiedBy: "reviewer@example.com",
       verifiedAt: "2027-01-03T10:00:00Z",
@@ -265,13 +262,12 @@ test("currency totals distinguish requested, completed, and verified amounts", (
     all: { usd: 150.5, krw: 200000 },
     requested: { usd: 100.5, krw: 0 },
     completed: { usd: 50, krw: 200000 },
-    verified: { usd: 50, krw: 0 },
   });
 });
 
-test("editing a verified payment preserves identity and summaries but requires verification again", async () => {
+test("editing a completed payment preserves identity, summaries, and historical audit data", async () => {
   const p = makePayment({
-    status: "Verified",
+    status: "Completed",
     completedOn: "2027-01-04",
     completedBy: "payer@example.com",
     verifiedBy: "reviewer@example.com",
@@ -296,8 +292,8 @@ test("editing a verified payment preserves identity and summaries but requires v
   assert.equal(updated.amountUSD, 200);
   assert.equal(updated.accountNumber, "000123");
   assert.equal(updated.status, "Completed");
-  assert.equal(updated.verifiedBy, "");
-  assert.equal(updated.verifiedAt, "");
+  assert.equal(updated.verifiedBy, p.verifiedBy);
+  assert.equal(updated.verifiedAt, p.verifiedAt);
   assert.equal(m.rows[1][13], "=SUM(F2:F99)");
   await assert.rejects(
     m.store.edit(p.id, paymentVersion(p), paymentSchema.parse(valid), ""),
@@ -395,4 +391,25 @@ test("editing payment details without a completion field preserves completion", 
   assert.equal(updated.completedBy, p.completedBy);
   assert.equal(updated.status, "Completed");
   assert.equal(updated.notes, "Updated note");
+});
+
+test("legacy verified rows become completed without losing historical audit data", async () => {
+  const p = makePayment({
+    completedOn: "2026-12-14",
+    verifiedBy: "reviewer@example.com",
+    verifiedAt: "2026-12-14T10:00:00Z",
+  });
+  const row = paymentToRow(p);
+  row[18] = "Verified";
+  const m = memory([readyHeader(), row]);
+  const parsed = (await m.store.inspect()).payments[0];
+  assert.equal(parsed.status, "Completed");
+  assert.equal(parsed.verifiedBy, p.verifiedBy);
+  await m.store.edit(
+    parsed.id,
+    paymentVersion(parsed),
+    paymentSchema.parse(valid),
+  );
+  assert.equal(m.rows[1][18], "Completed");
+  assert.equal(m.rows[1][22], p.verifiedBy);
 });

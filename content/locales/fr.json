@@ -1193,5 +1193,12 @@
   "requestedOn": "demandéOn",
   "Based on Paymet_Log_Template.xlsx, Payment Request columns A–L. Request date is in J, completion date in K, and notes in L, with tracking metadata in R:Y. Template examples are excluded. Original sheet summary formulas may use fixed ranges; the dashboard totals include all real requests. Recording a payment does not transfer money.": "Basé sur Paymet_Log_Template.xlsx, colonnes de demande de paiement A à L. La date de la demande est en J, la date d'achèvement en K et les notes en L, avec les métadonnées de suivi en R:Y. Les exemples de modèles sont exclus. Les formules récapitulatives des feuilles originales peuvent utiliser des plages fixes ; les totaux du tableau de bord incluent toutes les demandes réelles. L'enregistrement d'un paiement ne transfère pas d'argent.",
   "Mark Complete": "Marquer comme terminé",
-  "After paying the recipient, press Mark Complete to record today’s completion date.": "Après avoir payé le destinataire, appuyez sur Marquer comme terminé pour enregistrer la date d'achèvement d'aujourd'hui."
+  "After paying the recipient, press Mark Complete to record today’s completion date.": "Après avoir payé le destinataire, appuyez sur Marquer comme terminé pour enregistrer la date d'achèvement d'aujourd'hui.",
+  "Completed spending: {0} equivalent.": "Dépenses réalisées : équivalent {0}.",
+  "Prepare the spreadsheet’s audit columns to add requests and record completion. Original template fields remain unchanged.": "Préparez les colonnes d'audit de la feuille de calcul pour ajouter des demandes et enregistrer l'achèvement. Les champs du modèle d'origine restent inchangés.",
+  "Payment requests with recipient, amounts, deadlines, and completion status": "Demandes de paiement avec destinataire, montants, délais et état d'avancement",
+  "The payment template is for outgoing requests and reimbursements. Mark a request complete after the payment has been made. Its sample rate and budget formulas are not live trek settings.": "Le modèle de paiement est destiné aux demandes sortantes et aux remboursements. Marquez une demande comme terminée une fois le paiement effectué. Sa fréquence d'échantillonnage et ses formules budgétaires ne sont pas des paramètres de randonnée en direct.",
+  "This payment is completed.": "Ce paiement est terminé.",
+  "Track every request from submission to completion.": "Suivez chaque demande depuis sa soumission jusqu'à son achèvement.",
+  "USD and KRW are tracked separately. CSV downloads include all real requests, regardless of filters.": "USD et KRW sont suivis séparément. Les téléchargements CSV incluent toutes les requêtes réelles, quels que soient les filtres."
 }

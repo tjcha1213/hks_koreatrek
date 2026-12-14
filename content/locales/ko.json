@@ -1193,5 +1193,12 @@
   "requestedOn": "요청됨",
   "Based on Paymet_Log_Template.xlsx, Payment Request columns A–L. Request date is in J, completion date in K, and notes in L, with tracking metadata in R:Y. Template examples are excluded. Original sheet summary formulas may use fixed ranges; the dashboard totals include all real requests. Recording a payment does not transfer money.": "Paymet_Log_Template.xlsx를 기준으로 결제 요청 열 A~L. 요청 날짜는 J, 완료 날짜는 K, 메모는 L로, 추적 메타데이터는 R:Y로 되어 있습니다. 템플릿 예시는 제외됩니다. 원본 시트 요약 수식은 고정 범위를 사용할 수 있습니다. 대시보드 합계에는 모든 실제 요청이 포함됩니다. 결제 기록을 한다고 해서 돈이 이체되는 것은 아닙니다.",
   "Mark Complete": "마크완료",
-  "After paying the recipient, press Mark Complete to record today’s completion date.": "수취인 결제 후 완료 표시를 누르면 오늘 완료 날짜가 기록됩니다."
+  "After paying the recipient, press Mark Complete to record today’s completion date.": "수취인 결제 후 완료 표시를 누르면 오늘 완료 날짜가 기록됩니다.",
+  "Prepare the spreadsheet’s audit columns to add requests and record completion. Original template fields remain unchanged.": "요청을 추가하고 완료를 기록하기 위해 스프레드시트의 감사 열을 준비합니다. 원본 템플릿 필드는 변경되지 않습니다.",
+  "Payment requests with recipient, amounts, deadlines, and completion status": "수취인, 금액, 마감일 및 완료 상태가 포함된 결제 요청",
+  "Track every request from submission to completion.": "제출부터 완료까지 모든 요청을 추적합니다.",
+  "USD and KRW are tracked separately. CSV downloads include all real requests, regardless of filters.": "USD와 KRW는 별도로 추적됩니다. CSV 다운로드에는 필터에 관계없이 모든 실제 요청이 포함됩니다.",
+  "Completed spending: {0} equivalent.": "지출 완료: {0} 상당.",
+  "The payment template is for outgoing requests and reimbursements. Mark a request complete after the payment has been made. Its sample rate and budget formulas are not live trek settings.": "지불 템플릿은 발신 요청 및 환급을 위한 것입니다. 결제가 완료된 후 요청을 완료로 표시하세요. 샘플링 속도와 예산 공식은 실시간 트레킹 설정이 아닙니다.",
+  "This payment is completed.": "결제가 완료되었습니다."
 }

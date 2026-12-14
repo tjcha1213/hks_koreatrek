@@ -32,7 +32,7 @@ Only verified Google accounts on the list may sign in. Every sheet operation che
 3. Enable the Google Sheets API in your Google Cloud project. Create a dedicated service account and share only this spreadsheet with it as an Editor. Human organizers need their own sheet access if they use “Open Google Sheet.”
 4. Set `GOOGLE_SHEET_ID`, `GOOGLE_SERVICE_ACCOUNT_EMAIL`, and `GOOGLE_PRIVATE_KEY`. The private key may use escaped `\n` line breaks. Do not use `NEXT_PUBLIC_` variables for these settings.
 5. Sign in to `/organizers` and choose **Enable template tracking**. This writes headers and audit metadata in **R:Y**, preserving all original **A:Q** cells and formulas. It assigns IDs to existing real requests. R:Y must be empty or already contain this application's metadata.
-6. Add a test request in a dedicated test copy. Verify its field mapping, mark it completed after a test transfer record exists, and check the verification metadata.
+6. Add a test request in a dedicated test copy. Verify its field mapping, mark it completed after a test transfer record exists, and check the completion date.
 
 ### Exact field mapping
 
@@ -57,16 +57,16 @@ Additional fields in R:Y: Record ID, Workflow status, Recorded by, Created at, C
 
 ### Organizer dashboard
 
-The organizer landing page opens directly to the payment dashboard. Four clickable cards show all requests, awaiting payment, needs verification, and verified records, with separate USD/KRW totals. Cards and status/currency/search filters narrow the full-width payment log. The default order matches sheet rows from top to bottom. You can also sort by newest, due date, or currency amount. Overdue detection uses the date in Korea and applies only to unpaid requests.
+The organizer landing page opens directly to the payment dashboard. Three clickable cards show all requests, awaiting payment, and completed records, with separate USD/KRW totals. Cards and status/currency/search filters narrow the full-width payment log. The default order matches sheet rows from top to bottom. You can also sort by newest, due date, or currency amount. Overdue detection uses the date in Korea and applies only to unpaid requests.
 
-Choose **New request** (or **Add first request**) to open the form. Closing the dialog retains the draft while the page remains mounted. Saving closes the form, refreshes the log, and shows a confirmation. Each row's **View** control exposes payment instructions, audit history, and the next completion/verification action. The mobile layout presents table rows as labeled cards.
+Choose **New request** (or **Add first request**) to open the form. Closing the dialog retains the draft while the page remains mounted. Saving closes the form, refreshes the log, and shows a confirmation. Each row's **View** control exposes payment instructions, audit history, and the completion action. The mobile layout presents table rows as labeled cards.
 
 ### Payment behavior
 
 - This tracks outgoing trek expenses and reimbursements. It does not collect participant fees or transfer money.
-- A new request starts as **Requested**. Record a completion date after payment to change it to **Completed**. Review transfer evidence, then mark it **Verified**. The verifier and timestamp are recorded. The same organizer may complete and verify; two-person approval is not enforced.
+- A new request starts as **Requested**. Press **Mark Complete** after payment to record today’s Korea-time date and change it to **Completed**, the final stage. Existing Verified sheet records are read as Completed; historical audit fields are retained.
 - Example rows whose requester begins with `(예시)` are excluded, as are rows containing only `완료` markers or summary cells. Example account details are never seeded into the site.
-- Existing complete records can be read from the imported sheet. A completion date or a `완료` note implies Completed for records without workflow metadata. A missing completion date must be filled before verification.
+- Existing complete records can be read from the imported sheet. A completion date or a `완료` note implies Completed for records without workflow metadata. Mark Complete can record a missing completion date.
 - Required fields on real imported requests must be populated. Invalid rows block loading instead of silently disappearing from financial totals.
 - USD and KRW amounts remain separate. If both are populated, both are treated as actual payment amounts, not currency equivalents.
 - Account identifiers use explicit string cells, preserving leading zeros. User-entered strings are not evaluated as spreadsheet formulas. Account details appear only in the authenticated ledger and the restricted sheet.
@@ -83,11 +83,11 @@ The organizer ledger reloads from Google Sheets when opened, after a portal writ
 
 ### Operational limits
 
-Keep existing request rows in place while the app is in use. Use filter views or a separate reporting tab instead of sorting, inserting, or deleting rows. New requests use the first available request row from row 2 downward, skipping example rows, existing requests, and other notes. A standalone template `완료` marker can be replaced. Only A:L and R:Y are written; M:Q summary cells are preserved. Writers within one server process are serialized to avoid selecting the same available row. Multiple server instances and direct spreadsheet edits still require coordination. Updates locate an ID and then address its row; Sheets does not provide transactional row locking. Concurrent edits or verification of the same request can race. Coordinate initialization and edits among organizers.
+Keep existing request rows in place while the app is in use. Use filter views or a separate reporting tab instead of sorting, inserting, or deleting rows. New requests use the first available request row from row 2 downward, skipping example rows, existing requests, and other notes. A standalone template `완료` marker can be replaced. Only A:L and R:Y are written; M:Q summary cells are preserved. Writers within one server process are serialized to avoid selecting the same available row. Multiple server instances and direct spreadsheet edits still require coordination. Updates locate an ID and then address its row; Sheets does not provide transactional row locking. Concurrent edits of the same request can race. Coordinate initialization and edits among organizers.
 
 The form retains a request UUID when a save fails. A retry after an already-confirmed append does not add another row. Truly simultaneous requests and ambiguous network failures still require checking the sheet before retrying. This is not a transactional ledger or immutable audit trail. Direct sheet editors can change data and metadata. For stronger guarantees, use a database as the primary ledger and export to Sheets.
 
-The portal does not edit or delete verified requests. Corrections require controlled spreadsheet maintenance and reconciliation. Do not include passwords, PINs, or card security codes in any field. Maintain restricted access for receipt links and financial records.
+The portal allows organizers to edit or delete completed requests. Editing payment details preserves the completion date. Do not include passwords, PINs, or card security codes in any field. Maintain restricted access for receipt links and financial records.
 
 ## Participant content
 
@@ -111,12 +111,12 @@ npm run build
 npm run typecheck
 ```
 
-Tests cover authorization matching, the exact source header mapping, amount/date validation, example filtering, initialization preservation, retry behavior, completion/verification transitions, and currency totals. In-memory transport tests do not prove live Google integration. Before launch, test with actual credentials and a dedicated sheet:
+Tests cover authorization matching, the exact source header mapping, amount/date validation, example filtering, initialization preservation, retry behavior, completion transitions and legacy status compatibility, and currency totals. In-memory transport tests do not prove live Google integration. Before launch, test with actual credentials and a dedicated sheet:
 
 - Approved and unapproved Google accounts, plus revoking an existing session via the allowlist.
 - Template initialization without changes to A:Q.
 - Leading-zero account IDs and text beginning with `=` stored literally.
-- USD and KRW requests, completion, verification, and audit fields.
+- USD and KRW requests, completion, and audit fields.
 - Sheet/network failures and retry reconciliation.
 
 References: [Auth.js Google provider](https://authjs.dev/getting-started/providers/google), [Google Sheets values API](https://developers.google.com/workspace/sheets/api/guides/values).

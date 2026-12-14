@@ -1193,5 +1193,12 @@
   "requestedOn": "angefordertAm",
   "Based on Paymet_Log_Template.xlsx, Payment Request columns A–L. Request date is in J, completion date in K, and notes in L, with tracking metadata in R:Y. Template examples are excluded. Original sheet summary formulas may use fixed ranges; the dashboard totals include all real requests. Recording a payment does not transfer money.": "Basierend auf Paymet_Log_Template.xlsx, Zahlungsanforderungsspalten A–L. Das Anforderungsdatum ist in J, das Abschlussdatum in K und die Notizen in L, mit Tracking-Metadaten in R:Y. Vorlagenbeispiele sind ausgeschlossen. Ursprüngliche Formeln für die Blattzusammenfassung können feste Bereiche verwenden. Die Dashboard-Gesamtsummen umfassen alle tatsächlichen Anfragen. Durch die Erfassung einer Zahlung wird kein Geld überwiesen.",
   "Mark Complete": "Als abgeschlossen markieren",
-  "After paying the recipient, press Mark Complete to record today’s completion date.": "Drücken Sie nach der Zahlung an den Empfänger auf „Als abgeschlossen markieren“, um das heutige Fertigstellungsdatum zu erfassen."
+  "After paying the recipient, press Mark Complete to record today’s completion date.": "Drücken Sie nach der Zahlung an den Empfänger auf „Als abgeschlossen markieren“, um das heutige Fertigstellungsdatum zu erfassen.",
+  "Completed spending: {0} equivalent.": "Abgeschlossene Ausgaben: {0} Äquivalent.",
+  "Prepare the spreadsheet’s audit columns to add requests and record completion. Original template fields remain unchanged.": "Bereiten Sie die Prüfspalten der Tabelle vor, um Anfragen hinzuzufügen und den Abschluss aufzuzeichnen. Die Felder der ursprünglichen Vorlage bleiben unverändert.",
+  "Payment requests with recipient, amounts, deadlines, and completion status": "Zahlungsanforderungen mit Empfänger, Beträgen, Fristen und Fertigstellungsstatus",
+  "Track every request from submission to completion.": "Verfolgen Sie jede Anfrage von der Einreichung bis zur Fertigstellung.",
+  "USD and KRW are tracked separately. CSV downloads include all real requests, regardless of filters.": "USD und KRW werden separat erfasst. CSV-Downloads umfassen alle echten Anfragen, unabhängig von Filtern.",
+  "The payment template is for outgoing requests and reimbursements. Mark a request complete after the payment has been made. Its sample rate and budget formulas are not live trek settings.": "Die Zahlungsvorlage gilt für ausgehende Anträge und Erstattungen. Markieren Sie eine Anfrage als abgeschlossen, nachdem die Zahlung erfolgt ist. Die Sampling-Raten- und Budget-Formeln sind keine Live-Trek-Einstellungen.",
+  "This payment is completed.": "Diese Zahlung ist abgeschlossen."
 }

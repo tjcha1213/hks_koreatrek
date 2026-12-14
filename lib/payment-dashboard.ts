@@ -23,18 +23,15 @@ export function isOverdue(p: Payment, today: string) {
 }
 export function dashboardSummary(payments: Payment[], today: string) {
   const requested = payments.filter((p) => p.status === "Requested"),
-    review = payments.filter((p) => p.status === "Completed"),
-    verified = payments.filter((p) => p.status === "Verified");
+    completed = payments.filter((p) => p.status === "Completed");
   return {
     total: payments.length,
     requested: requested.length,
-    review: review.length,
-    verified: verified.length,
+    completed: completed.length,
     overdue: payments.filter((p) => isOverdue(p, today)).length,
     allAmounts: summarizePayments(payments).all,
     requestedAmounts: summarizePayments(requested).all,
-    reviewAmounts: summarizePayments(review).all,
-    verifiedAmounts: summarizePayments(verified).all,
+    completedAmounts: summarizePayments(completed).all,
   };
 }
 export function filterPayments(

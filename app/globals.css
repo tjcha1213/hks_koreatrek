@@ -1245,7 +1245,7 @@ td small {
 }
 .dashboard-cards {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 14px;
   margin: 26px 0;
 }
@@ -1964,7 +1964,7 @@ td small {
   display: inline-block;
   margin-top: 12px;
 }
-/* Workflow colors: slate overview, amber unpaid, blue review, green verified. */
+/* Workflow colors: slate overview, amber unpaid, green completed. */
 .dashboard-card-all {
   --stage-color: #34465e;
   --stage-tint: #eef2f7;
@@ -1974,10 +1974,6 @@ td small {
   --stage-tint: #fff3da;
 }
 .dashboard-card-completed {
-  --stage-color: #185cbd;
-  --stage-tint: #eaf2ff;
-}
-.dashboard-card-verified {
   --stage-color: #197044;
   --stage-tint: #e5f5eb;
 }
@@ -3544,4 +3540,9 @@ input[inputmode="decimal"] {
   color: #236044;
   background: #edf5ee;
   border-color: #aacbb4;
+}
+
+.payment-dashboard .status.completed {
+  color: #197044;
+  background: #e5f5eb;
 }

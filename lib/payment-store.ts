@@ -140,8 +140,6 @@ export function createPaymentStore(
             ? p.completedBy
             : actor
           : "",
-        verifiedBy: "",
-        verifiedAt: "",
       };
       await transport.write(
         paymentRowWrites(p.rowNumber!, paymentToRow(updated)),
@@ -163,26 +161,12 @@ export function createPaymentStore(
       const s = await requireReady();
       const p = s.payments.find((p) => p.id === id);
       if (!p) throw new Error("Request not found.");
-      if (p.status === "Verified")
-        throw new Error("Verified payments cannot be changed.");
       if (p.status === "Completed" && p.completedOn) return;
       await transport.write([
         { range: `K${p.rowNumber}`, values: [[date]] },
         { range: `S${p.rowNumber}`, values: [["Completed"]] },
         { range: `V${p.rowNumber}`, values: [[actor]] },
         { range: `Y${p.rowNumber}`, values: [[reference]] },
-      ]);
-    },
-    async verify(id: string) {
-      const s = await requireReady();
-      const p = s.payments.find((p) => p.id === id);
-      if (!p) throw new Error("Request not found.");
-      if (p.status === "Verified") return;
-      if (p.status !== "Completed" || !p.completedOn)
-        throw new Error("Record the completion date before verifying.");
-      await transport.write([
-        { range: `S${p.rowNumber}`, values: [["Verified"]] },
-        { range: `W${p.rowNumber}:X${p.rowNumber}`, values: [[actor, now()]] },
       ]);
     },
   };

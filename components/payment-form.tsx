@@ -7,7 +7,6 @@ import {
   remove,
   completeToday,
   initialize,
-  verify,
 } from "@/app/organizers/actions";
 import { koreaDate } from "@/lib/payment-dashboard";
 import { paymentVersion, type Payment } from "@/lib/payment-schema";
@@ -84,11 +83,6 @@ export function PaymentForm({
       {payment && (
         <>
           <input type="hidden" name="version" value={paymentVersion(payment)} />
-          <p className="form-hint">
-            {t(
-              "Editing clears verification. Completed payments must be verified again.",
-            )}
-          </p>
         </>
       )}
       <label>
@@ -207,22 +201,6 @@ export function InitializeButton() {
     </form>
   );
 }
-export function VerifyButton({ id }: { id: string }) {
-  const t = useT();
-  const [state, action, pending] = useActionState(verify, {});
-  return (
-    <form action={action}>
-      <input type="hidden" name="id" value={id} />
-      <button disabled={pending} className="button secondary">
-        {t(pending ? "Verifying…" : "Verify payment")}
-      </button>
-      <p role="status" className={state.error ? "error" : "success"}>
-        {t(state.error || state.success)}
-      </p>
-    </form>
-  );
-}
-
 export function DeletePaymentForm({
   payment,
   onCancel,

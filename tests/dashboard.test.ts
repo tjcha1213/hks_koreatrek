@@ -42,7 +42,7 @@ const payments = [
     completedOn: "2027-01-04",
   }),
   make("verified", {
-    status: "Verified",
+    status: "Completed",
     amountUSD: 50,
     completedOn: "2027-01-04",
     verifiedBy: "reviewer@example.com",
@@ -62,16 +62,14 @@ const options = {
   sort: "newest" as const,
   today: "2027-01-06",
 };
-test("dashboard counts and amounts keep verification stages distinct", () => {
+test("dashboard groups all finished payments in one completed stage", () => {
   const s = dashboardSummary(payments, options.today);
   assert.equal(s.total, 4);
   assert.equal(s.requested, 2);
-  assert.equal(s.review, 1);
-  assert.equal(s.verified, 1);
+  assert.equal(s.completed, 2);
   assert.equal(s.overdue, 1);
   assert.deepEqual(s.requestedAmounts, { usd: 350, krw: 0 });
-  assert.deepEqual(s.reviewAmounts, { usd: 0, krw: 200000 });
-  assert.deepEqual(s.verifiedAmounts, { usd: 50, krw: 0 });
+  assert.deepEqual(s.completedAmounts, { usd: 50, krw: 200000 });
 });
 test("overdue uses Korea date boundaries and excludes paid requests", () => {
   assert.equal(koreaDate(new Date("2027-01-05T15:01:00Z")), "2027-01-06");
@@ -93,10 +91,10 @@ test("dashboard filters intersect status, query, and currency", () => {
   assert.equal(
     filterPayments(payments, {
       ...options,
-      status: "Verified",
-      currency: "KRW",
+      status: "Completed",
+      currency: "USD",
     }).length,
-    0,
+    1,
   );
   assert.deepEqual(
     filterPayments(payments, { ...options, status: "Overdue" }).map(

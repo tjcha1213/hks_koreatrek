@@ -1193,5 +1193,12 @@
   "button secondary {0}": "botón secundario {0}",
   "Based on Paymet_Log_Template.xlsx, Payment Request columns A–L. Request date is in J, completion date in K, and notes in L, with tracking metadata in R:Y. Template examples are excluded. Original sheet summary formulas may use fixed ranges; the dashboard totals include all real requests. Recording a payment does not transfer money.": "Basado en Paymet_Log_Template.xlsx, columnas A–L de solicitud de pago. La fecha de la solicitud está en J, la fecha de finalización en K y las notas en L, con metadatos de seguimiento en R:Y. Se excluyen los ejemplos de plantillas. Las fórmulas de resumen de la hoja original pueden utilizar rangos fijos; Los totales del panel incluyen todas las solicitudes reales. Registrar un pago no transfiere dinero.",
   "After paying the recipient, press Mark Complete to record today’s completion date.": "Después de pagarle al destinatario, presione Marcar completo para registrar la fecha de finalización de hoy.",
-  "Mark Complete": "Marcar como completo"
+  "Mark Complete": "Marcar como completo",
+  "Completed spending: {0} equivalent.": "Gasto completado: {0} equivalente.",
+  "Payment requests with recipient, amounts, deadlines, and completion status": "Solicitudes de pago con destinatario, montos, plazos y estado de finalización",
+  "Prepare the spreadsheet’s audit columns to add requests and record completion. Original template fields remain unchanged.": "Prepare las columnas de auditoría de la hoja de cálculo para agregar solicitudes y registrar la finalización. Los campos de la plantilla original permanecen sin cambios.",
+  "The payment template is for outgoing requests and reimbursements. Mark a request complete after the payment has been made. Its sample rate and budget formulas are not live trek settings.": "La plantilla de pago es para solicitudes salientes y reembolsos. Marque una solicitud como completa después de que se haya realizado el pago. Sus fórmulas de frecuencia de muestreo y presupuesto no son configuraciones de caminata en vivo.",
+  "This payment is completed.": "Este pago se ha completado.",
+  "Track every request from submission to completion.": "Realice un seguimiento de cada solicitud desde el envío hasta su finalización.",
+  "USD and KRW are tracked separately. CSV downloads include all real requests, regardless of filters.": "El seguimiento de USD y KRW se realiza por separado. Las descargas CSV incluyen todas las solicitudes reales, independientemente de los filtros."
 }

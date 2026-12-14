@@ -1193,5 +1193,12 @@
   "requestedOn": "запрос включен",
   "Based on Paymet_Log_Template.xlsx, Payment Request columns A–L. Request date is in J, completion date in K, and notes in L, with tracking metadata in R:Y. Template examples are excluded. Original sheet summary formulas may use fixed ranges; the dashboard totals include all real requests. Recording a payment does not transfer money.": "На основе Paymet_Log_Template.xlsx, столбцы запроса платежа A–L. Дата запроса указана в формате J, дата выполнения — в формате K, примечания — в формате L, а метаданные отслеживания — в формате R:Y. Примеры шаблонов исключены. Исходные формулы сводки таблицы могут использовать фиксированные диапазоны; Итоговые данные на информационной панели включают все реальные запросы. Запись платежа не переводит деньги.",
   "After paying the recipient, press Mark Complete to record today’s completion date.": "После оплаты получателю нажмите «Отметить как завершено», чтобы записать сегодняшнюю дату завершения.",
-  "Mark Complete": "Отметить завершение"
+  "Mark Complete": "Отметить завершение",
+  "Completed spending: {0} equivalent.": "Завершенные расходы: эквивалент {0}.",
+  "Payment requests with recipient, amounts, deadlines, and completion status": "Платежные запросы с указанием получателя, сумм, сроков и статуса завершения.",
+  "Prepare the spreadsheet’s audit columns to add requests and record completion. Original template fields remain unchanged.": "Подготовьте столбцы аудита электронной таблицы, чтобы добавлять запросы и фиксировать выполнение. Поля исходного шаблона остаются неизменными.",
+  "Track every request from submission to completion.": "Отслеживайте каждый запрос от отправки до завершения.",
+  "USD and KRW are tracked separately. CSV downloads include all real requests, regardless of filters.": "Доллары США и KRW отслеживаются отдельно. Загрузка CSV включает все реальные запросы, независимо от фильтров.",
+  "The payment template is for outgoing requests and reimbursements. Mark a request complete after the payment has been made. Its sample rate and budget formulas are not live trek settings.": "Шаблон платежа предназначен для исходящих запросов и возмещений. Отметьте заявку как выполненную после оплаты. Его формулы частоты дискретизации и бюджета не являются настройками живого трека.",
+  "This payment is completed.": "Этот платеж завершен."
 }

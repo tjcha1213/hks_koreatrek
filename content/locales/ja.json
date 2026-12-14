@@ -1193,5 +1193,12 @@
   "payment-completed": "支払い完了",
   "Based on Paymet_Log_Template.xlsx, Payment Request columns A–L. Request date is in J, completion date in K, and notes in L, with tracking metadata in R:Y. Template examples are excluded. Original sheet summary formulas may use fixed ranges; the dashboard totals include all real requests. Recording a payment does not transfer money.": "Paymet_Log_Template.xlsx に基づく、支払いリクエスト列 A ～ L。リクエスト日は J、完了日は K、メモは L で、追跡メタデータは R:Y です。テンプレート例は除きます。元のシートの集計式では固定範囲を使用する場合があります。ダッシュボードの合計には、すべての実際のリクエストが含まれます。支払いを記録してもお金は送金されません。",
   "Mark Complete": "完了マークを付ける",
-  "After paying the recipient, press Mark Complete to record today’s completion date.": "受取人に支払いを行った後、「完了としてマーク」を押して、今日の完了日を記録します。"
+  "After paying the recipient, press Mark Complete to record today’s completion date.": "受取人に支払いを行った後、「完了としてマーク」を押して、今日の完了日を記録します。",
+  "Completed spending: {0} equivalent.": "完了した支出: {0} 相当。",
+  "Prepare the spreadsheet’s audit columns to add requests and record completion. Original template fields remain unchanged.": "スプレッドシートの監査列を準備して、リクエストを追加し、完了を記録します。元のテンプレートのフィールドは変更されません。",
+  "Payment requests with recipient, amounts, deadlines, and completion status": "受取人、金額、期限、完了ステータスを含む支払いリクエスト",
+  "The payment template is for outgoing requests and reimbursements. Mark a request complete after the payment has been made. Its sample rate and budget formulas are not live trek settings.": "支払いテンプレートは、送信リクエストと払い戻し用です。支払いが完了したら、リクエストに完了のマークを付けます。そのサンプル レートと予算の計算式は、ライブ トレッキング設定ではありません。",
+  "This payment is completed.": "この支払いは完了しました。",
+  "Track every request from submission to completion.": "送信から完了まですべてのリクエストを追跡します。",
+  "USD and KRW are tracked separately. CSV downloads include all real requests, regardless of filters.": "USD と KRW は別々に追跡されます。 CSV ダウンロードには、フィルターに関係なく、すべての実際のリクエストが含まれます。"
 }

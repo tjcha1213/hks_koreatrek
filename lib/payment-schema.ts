@@ -86,7 +86,7 @@ export const paymentSchema = z
     path: ["amountUSD"],
   });
 export type PaymentInput = z.infer<typeof paymentSchema>;
-export type PaymentStatus = "Requested" | "Completed" | "Verified";
+export type PaymentStatus = "Requested" | "Completed";
 export type Payment = PaymentInput & {
   id: string;
   status: PaymentStatus;
@@ -174,14 +174,10 @@ export function rowToPayment(row: Cell[], rowNumber: number): Payment {
   const rawStatus = text(row[18]);
   if (rawStatus && !["Requested", "Completed", "Verified"].includes(rawStatus))
     throw new Error(`Invalid workflow status on row ${rowNumber}.`);
-  const status = (rawStatus ||
+  const status = ((rawStatus === "Verified" ? "Completed" : rawStatus) ||
     (completedOn || text(row[11]).trim() === "완료"
       ? "Completed"
       : "Requested")) as PaymentStatus;
-  if (status === "Verified" && (!completedOn || !row[22] || !row[23]))
-    throw new Error(
-      `Verified row ${rowNumber} is missing verification details.`,
-    );
   return {
     ...input.data,
     id: text(row[17]),
@@ -205,7 +201,6 @@ export function summarizePayments(payments: Payment[]) {
     all: sum(payments),
     requested: sum(payments.filter((p) => p.status === "Requested")),
     completed: sum(payments.filter((p) => p.status !== "Requested")),
-    verified: sum(payments.filter((p) => p.status === "Verified")),
   };
 }
 

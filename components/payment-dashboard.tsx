@@ -10,7 +10,6 @@ import {
   CircleCheck,
   Clock3,
   ClipboardList,
-  ShieldCheck,
   AlertCircle,
 } from "lucide-react";
 import {
@@ -87,17 +86,10 @@ export function PaymentDashboard({
     },
     {
       filter: "Completed" as const,
-      label: "Needs verification",
-      count: summary.review,
-      amounts: summary.reviewAmounts,
+      label: "Completed",
+      count: summary.completed,
+      amounts: summary.completedAmounts,
       icon: CircleCheck,
-    },
-    {
-      filter: "Verified" as const,
-      label: "Verified",
-      count: summary.verified,
-      amounts: summary.verifiedAmounts,
-      icon: ShieldCheck,
     },
   ];
   return (
@@ -187,7 +179,7 @@ export function PaymentDashboard({
         <div className="dashboard-log-heading">
           <div>
             <h3 id="payment-log-title">{t("Payment log")}</h3>
-            <p>{t("Track every request from payment through verification.")}</p>
+            <p>{t("Track every request from submission to completion.")}</p>
           </div>
           <a href={sheetUrl} target="_blank" rel="noreferrer">
             {t("Open Google Sheet ")}
@@ -215,8 +207,7 @@ export function PaymentDashboard({
             >
               <option value="All">{t("All statuses")}</option>
               <option value="Requested">{t("Awaiting payment")}</option>
-              <option value="Completed">{t("Needs verification")}</option>
-              <option value="Verified">{t("Verified")}</option>
+              <option value="Completed">{t("Completed")}</option>
               <option value="Overdue">{t("Overdue")}</option>
             </select>
           </label>
@@ -269,7 +260,7 @@ export function PaymentDashboard({
       <div className="dashboard-footer">
         <p>
           {t(
-            "USD and KRW are tracked separately. Completed payments await verification. CSV downloads include all real requests, regardless of filters.",
+            "USD and KRW are tracked separately. CSV downloads include all real requests, regardless of filters.",
           )}
         </p>
         <a
@@ -297,7 +288,7 @@ export function PaymentDashboard({
         <p>
           {t(
             Number.isFinite(Number(rate)) && Number(rate) > 0
-              ? `Completed spending including verified payments: ${formatMoney(totals.completed.usd + totals.completed.krw / Number(rate), "USD")} equivalent.`
+              ? `Completed spending: ${formatMoney(totals.completed.usd + totals.completed.krw / Number(rate), "USD")} equivalent.`
               : "Enter an agreed rate to compare completed spending in USD.",
           )}
         </p>

@@ -131,10 +131,6 @@ export async function completePayment(
 ) {
   return (await store()).complete(id, date, reference);
 }
-export async function verifyPayment(id: string) {
-  return (await store()).verify(id);
-}
-
 export async function editPayment(
   id: string,
   version: string,
@@ -164,11 +160,7 @@ export async function completePaymentToday(id: string) {
         (p) => p.id === id,
       );
       if (!payment) throw new Error("Payment not found.");
-      if (
-        payment.status === "Verified" ||
-        (payment.status === "Completed" && payment.completedOn)
-      )
-        return;
+      if (payment.status === "Completed" && payment.completedOn) return;
       return paymentStore.complete(
         id,
         koreaDate(new Date()),

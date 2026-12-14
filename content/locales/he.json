@@ -1193,5 +1193,12 @@
   "requestedOn": "requestedOn",
   "Based on Paymet_Log_Template.xlsx, Payment Request columns A–L. Request date is in J, completion date in K, and notes in L, with tracking metadata in R:Y. Template examples are excluded. Original sheet summary formulas may use fixed ranges; the dashboard totals include all real requests. Recording a payment does not transfer money.": "מבוסס על Paymet_Log_Template.xlsx, עמודות בקשת תשלום A–L. תאריך הבקשה הוא ב-J, תאריך ההשלמה ב-K, והערות ב-L, עם מטא-נתונים למעקב ב-R:Y. דוגמאות לתבניות אינן נכללות. נוסחאות סיכום גיליון מקוריות עשויות להשתמש בטווחים קבועים; הסכומים של לוח המחוונים כוללים את כל הבקשות האמיתיות. הקלטת תשלום אינה מעבירה כסף.",
   "Mark Complete": "סימן הושלם",
-  "After paying the recipient, press Mark Complete to record today’s completion date.": "לאחר התשלום למקבל, הקש על סמן הושלם כדי לתעד את תאריך ההשלמה של היום."
+  "After paying the recipient, press Mark Complete to record today’s completion date.": "לאחר התשלום למקבל, הקש על סמן הושלם כדי לתעד את תאריך ההשלמה של היום.",
+  "Prepare the spreadsheet’s audit columns to add requests and record completion. Original template fields remain unchanged.": "הכן את עמודות הביקורת של הגיליון האלקטרוני להוספת בקשות והשלמת רשומות. שדות התבנית המקוריים נשארים ללא שינוי.",
+  "Payment requests with recipient, amounts, deadlines, and completion status": "בקשות תשלום עם נמען, סכומים, מועדים וסטטוס השלמה",
+  "Completed spending: {0} equivalent.": "הוצאה שהושלמה: שווה ערך של {0}.",
+  "Track every request from submission to completion.": "עקוב אחר כל בקשה מהגשה ועד להשלמתה.",
+  "USD and KRW are tracked separately. CSV downloads include all real requests, regardless of filters.": "מעקב אחר דולר ו-KRW בנפרד. הורדות CSV כוללות את כל הבקשות האמיתיות, ללא קשר למסננים.",
+  "The payment template is for outgoing requests and reimbursements. Mark a request complete after the payment has been made. Its sample rate and budget formulas are not live trek settings.": "תבנית התשלום מיועדת לבקשות והחזרים יוצאים. סמן בקשה שהושלמה לאחר ביצוע התשלום. קצב הדגימה ונוסחאות התקציב שלו אינן הגדרות טרק בזמן אמת.",
+  "This payment is completed.": "תשלום זה הושלם."
 }

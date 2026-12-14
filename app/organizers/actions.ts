@@ -9,7 +9,6 @@ import {
   deletePayment,
   completePaymentToday,
   initializePaymentLog,
-  verifyPayment,
 } from "@/lib/sheets";
 import { notifyNewRequest, notificationNotice } from "@/lib/notifications";
 import { requireOrganizer } from "@/lib/organizer";
@@ -65,24 +64,6 @@ export async function addPayment(
   );
   return { success: "Payment request saved to Google Sheets.", notice };
 }
-export async function verify(
-  _state: ActionState,
-  form: FormData,
-): Promise<ActionState> {
-  const id = String(form.get("id") || "");
-  if (!id) return { error: "Invalid request." };
-  try {
-    await verifyPayment(id);
-  } catch {
-    return {
-      error:
-        "Verification failed. A completed payment and completion date are required. Refresh and check the sheet.",
-    };
-  }
-  revalidatePath("/organizers");
-  return { success: "Payment verified." };
-}
-
 export async function edit(
   _state: ActionState,
   form: FormData,

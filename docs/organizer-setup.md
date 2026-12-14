@@ -21,6 +21,6 @@ Set `ORGANIZER_EMAILS` to the approved organizers' Google-account emails, separa
 4. Confirm the sheet tab matches `GOOGLE_SHEET_TAB` (currently `Payment Request`) and preserves the supplied template's A1:K1 headers.
 5. Select **Enable template tracking** once. This adds audit headers and IDs in R:Y without moving the template fields.
 
-The portal then supports payment requests, completion, verification, refresh, CSV downloads, and the full-workbook Excel download. For Excel downloads, each organizer also needs direct Google access to the sheet.
+The portal then supports payment requests, completion, refresh, CSV downloads, and the full-workbook Excel download. For Excel downloads, each organizer also needs direct Google access to the sheet.
 
 For exact field mapping and operational limits, see the [README](../README.md).

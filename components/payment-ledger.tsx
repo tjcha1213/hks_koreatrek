@@ -4,7 +4,6 @@ import { Fragment, useState } from "react";
 import { ChevronDown, ChevronUp, FileText, Plus } from "lucide-react";
 import {
   QuickCompleteButton,
-  VerifyButton,
   PaymentForm,
   DeletePaymentForm,
 } from "./payment-form";
@@ -42,7 +41,7 @@ export function PaymentLedger({
       <table className="dashboard-table">
         <caption className="sr-only">
           {t(
-            "Payment requests with recipient, amounts, deadlines, and verification status",
+            "Payment requests with recipient, amounts, deadlines, and completion status",
           )}
         </caption>
         <thead>
@@ -112,14 +111,9 @@ export function PaymentLedger({
                       {t(
                         p.status === "Requested"
                           ? "Awaiting payment"
-                          : p.status === "Completed"
-                            ? "Completed"
-                            : "Verified",
+                          : "Completed",
                       )}
                     </span>
-                    {p.status === "Completed" && (
-                      <small>{t("Needs verification")}</small>
-                    )}
                   </td>
                   <td>
                     <div className="ledger-actions">
@@ -227,12 +221,6 @@ export function PaymentLedger({
                                 {p.completedOn || t("Not recorded")}
                                 {p.completedBy && ` · ${p.completedBy}`}
                               </dd>
-                              <dt>{t("Verified")}</dt>
-                              <dd>
-                                {p.verifiedAt
-                                  ? `${p.verifiedAt} · ${p.verifiedBy}`
-                                  : t("Not yet verified")}
-                              </dd>
                             </dl>
                           </div>
                           <div className="payment-next-action">
@@ -242,10 +230,6 @@ export function PaymentLedger({
                                 {t(
                                   "Enable template tracking to update this request.",
                                 )}
-                              </p>
-                            ) : p.status === "Verified" ? (
-                              <p className="success">
-                                {t("This payment is verified.")}
                               </p>
                             ) : p.status === "Requested" || !p.completedOn ? (
                               <>
@@ -258,12 +242,7 @@ export function PaymentLedger({
                               </>
                             ) : (
                               <>
-                                <p>
-                                  {t(
-                                    "Check the transfer evidence, then verify this payment.",
-                                  )}
-                                </p>
-                                <VerifyButton id={p.id} />
+                                <p>{t("This payment is completed.")}</p>
                               </>
                             )}
                           </div>
