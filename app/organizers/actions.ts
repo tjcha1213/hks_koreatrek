@@ -60,7 +60,7 @@ export async function addPayment(
   }
   revalidatePath("/organizers");
   const notice = notificationNotice(
-    await notifyNewRequest(created, "payment", id),
+    await notifyNewRequest(created, "payment", id, { payment: parsed.data }),
   );
   return { success: "Payment request saved to Google Sheets.", notice };
 }

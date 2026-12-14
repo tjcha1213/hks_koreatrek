@@ -1,4 +1,40 @@
 import { z } from "zod";
+import type { PaymentInput } from "./payment-schema";
+
+export type PaymentNotificationSummary = Pick<
+  PaymentInput,
+  | "requester"
+  | "recipient"
+  | "purpose"
+  | "amountUSD"
+  | "amountKRW"
+  | "requestedOn"
+  | "dueDate"
+  | "notes"
+>;
+
+function paymentSummaryText(payment: PaymentNotificationSummary) {
+  const amount = (value: number, currency: string) =>
+    new Intl.NumberFormat("en-US", {
+      minimumFractionDigits: currency === "USD" ? 2 : 0,
+      maximumFractionDigits: currency === "USD" ? 2 : 0,
+    }).format(value) + ` ${currency}`;
+  const amounts = [
+    payment.amountUSD !== null ? amount(payment.amountUSD, "USD") : "",
+    payment.amountKRW !== null ? amount(payment.amountKRW, "KRW") : "",
+  ].filter(Boolean);
+  return [
+    "Payment request summary",
+    `Requester: ${payment.requester}`,
+    `Recipient: ${payment.recipient}`,
+    `Purpose: ${payment.purpose}`,
+    `Amount: ${amounts.join(" + ")}`,
+    `Date requested: ${payment.requestedOn || "Not specified"}`,
+    `Due date: ${payment.dueDate || "Not specified"}`,
+    "Status: Awaiting payment",
+    ...(payment.notes ? [`Notes: ${payment.notes}`] : []),
+  ].join("\n");
+}
 
 export type NotificationKind = "payment" | "logistics" | "test";
 export type NotificationConfig = {
@@ -35,7 +71,11 @@ export function notificationConfig(
     );
   return { apiKey, from, recipients };
 }
-export function notificationMessage(kind: NotificationKind, id: string) {
+export function notificationMessage(
+  kind: NotificationKind,
+  id: string,
+  payment?: PaymentNotificationSummary,
+) {
   z.uuid().parse(id);
   const subject =
     kind === "payment"
@@ -52,6 +92,9 @@ export function notificationMessage(kind: NotificationKind, id: string) {
       : kind === "payment"
         ? "A new payment request has been saved to the organizer portal."
         : "A new logistics item has been saved to the organizer portal.") +
+    (kind === "payment" && payment
+      ? `\n\n${paymentSummaryText(payment)}`
+      : "") +
     `\n\nOpen the organizer portal to review it:\n${url}\n\nReference: ${id}\n\nPlease respond through the organizer portal. This sending address is not monitored.`;
   return { subject, text };
 }
@@ -61,6 +104,7 @@ export async function notifyNewRequest(
   kind: NotificationKind,
   id: string,
   options: {
+    payment?: PaymentNotificationSummary;
     config?: () => NotificationConfig;
     fetcher?: typeof fetch;
     pause?: (ms: number) => Promise<void>;
@@ -72,7 +116,7 @@ export async function notifyNewRequest(
     const payload = JSON.stringify({
       from: config.from,
       to: config.recipients,
-      ...notificationMessage(kind, id),
+      ...notificationMessage(kind, id, options.payment),
     });
     const fetcher = options.fetcher || fetch;
     const pause =
