@@ -1173,5 +1173,11 @@
   "skipped": "已跳过",
   "string": "字符串",
   "test": "测试",
-  "testId": "测试 ID"
+  "testId": "测试 ID",
+  "Date requested": "请求日期",
+  "Dates shown in Korea Standard Time.": "以韩国标准时间显示的日期。",
+  "Imported by": "进口者",
+  "The original request date was not recorded.": "原始请求日期未记录。",
+  "createdAt": "创建于",
+  "recordedBy": "录制者"
 }

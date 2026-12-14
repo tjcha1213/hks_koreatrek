@@ -1173,5 +1173,11 @@
   "hks-trek/{0}/{1}": "hks-trek/{0}/{1}",
   "Your request was saved, but notification emails could not be confirmed. Please notify the organizers directly; do not submit the request again.": "Sua solicitação foi salva, mas não foi possível confirmar os e-mails de notificação. Por favor, notifique os organizadores diretamente; não envie a solicitação novamente.",
   "accepted": "aceito",
-  "application/json": "aplicativo/json"
+  "application/json": "aplicativo/json",
+  "The original request date was not recorded.": "A data da solicitação original não foi registrada.",
+  "createdAt": "criadoEm",
+  "Date requested": "Data solicitada",
+  "Dates shown in Korea Standard Time.": "Datas mostradas no horário padrão da Coreia.",
+  "Imported by": "Importado por",
+  "recordedBy": "gravadoPor"
 }

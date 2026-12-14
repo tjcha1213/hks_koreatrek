@@ -1173,5 +1173,11 @@
   "skipped": "пропущено",
   "string": "строка",
   "test": "тест",
-  "testId": "Идентификатор теста"
+  "testId": "Идентификатор теста",
+  "Imported by": "Импортировано",
+  "Date requested": "Запрошенная дата",
+  "Dates shown in Korea Standard Time.": "Даты указаны по корейскому стандартному времени.",
+  "createdAt": "создано в",
+  "The original request date was not recorded.": "Дата первоначального запроса не была записана.",
+  "recordedBy": "Записано Автором"
 }

@@ -1173,5 +1173,11 @@
   "Your request was saved, but notification emails could not be confirmed. Please notify the organizers directly; do not submit the request again.": "リクエストは保存されましたが、通知メールが確認できませんでした。主催者に直接通知してください。リクエストを再度送信しないでください。",
   "accepted": "可",
   "application/json": "アプリケーション/json",
-  "payment": "支払い"
+  "payment": "支払い",
+  "The original request date was not recorded.": "元のリクエスト日が記録されていませんでした。",
+  "createdAt": "作成場所",
+  "Date requested": "希望日",
+  "Dates shown in Korea Standard Time.": "日付は韓国標準時で表示されます。",
+  "recordedBy": "録音者",
+  "Imported by": "輸入者"
 }

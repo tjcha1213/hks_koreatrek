@@ -8,7 +8,7 @@ import {
   PaymentForm,
   DeletePaymentForm,
 } from "./payment-form";
-import { isOverdue } from "@/lib/payment-dashboard";
+import { isOverdue, paymentRequestDate } from "@/lib/payment-dashboard";
 import { paymentVersion, type Payment } from "@/lib/payment-schema";
 export const formatMoney = (amount: number, currency: "USD" | "KRW") =>
   new Intl.NumberFormat("en-US", {
@@ -50,6 +50,9 @@ export function PaymentLedger({
             <th>{t("Payment / purpose")}</th>
             <th>{t("Recipient")}</th>
             <th>{t("Requested by")}</th>
+            <th title={t("Dates shown in Korea Standard Time.")}>
+              {t("Date requested")}
+            </th>
             <th>{t("Amount")}</th>
             <th>{t("Due date")}</th>
             <th>{t("Status")}</th>
@@ -61,7 +64,8 @@ export function PaymentLedger({
         <tbody>
           {payments.map((p) => {
             const key = p.id || String(p.rowNumber),
-              open = expanded === key;
+              open = expanded === key,
+              requestedDate = paymentRequestDate(p);
             return (
               <Fragment key={key}>
                 <tr className={open ? "expanded-row" : ""}>
@@ -71,6 +75,22 @@ export function PaymentLedger({
                   </td>
                   <td data-label={t("Recipient")}>{p.recipient}</td>
                   <td data-label={t("Requester")}>{p.requester}</td>
+                  <td data-label={t("Date requested")}>
+                    {requestedDate ? (
+                      <time
+                        dateTime={requestedDate}
+                        title={t("Dates shown in Korea Standard Time.")}
+                      >
+                        {requestedDate}
+                      </time>
+                    ) : (
+                      <span
+                        title={t("The original request date was not recorded.")}
+                      >
+                        {t("Not recorded")}
+                      </span>
+                    )}
+                  </td>
                   <td data-label={t("Amount")} className="amount-cell">
                     {p.amountUSD !== null && (
                       <span>{formatMoney(p.amountUSD, "USD")}</span>
@@ -142,7 +162,7 @@ export function PaymentLedger({
                 </tr>
                 {open && (
                   <tr className="payment-detail-row" id={`request-${key}`}>
-                    <td colSpan={7}>
+                    <td colSpan={8}>
                       {editor?.payment.id === p.id ? (
                         <div className="ledger-editor">
                           {editor.mode === "edit" ? (

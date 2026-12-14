@@ -1173,5 +1173,11 @@
   "test": "-Test",
   "testId": "testId",
   "failed": "fehlgeschlagen",
-  "hks-trek/{0}/{1}": "hks-trek/{0}/{1}"
+  "hks-trek/{0}/{1}": "hks-trek/{0}/{1}",
+  "The original request date was not recorded.": "Das ursprüngliche Anfragedatum wurde nicht aufgezeichnet.",
+  "Imported by": "Importiert von",
+  "Date requested": "Wunschtermin",
+  "Dates shown in Korea Standard Time.": "Datumsanzeige in koreanischer Standardzeit.",
+  "createdAt": "erstellt am",
+  "recordedBy": "aufgezeichnet von"
 }

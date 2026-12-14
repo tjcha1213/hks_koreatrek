@@ -15,6 +15,15 @@ export function koreaDate(now: Date) {
   const get = (type: string) => parts.find((p) => p.type === type)!.value;
   return `${get("year")}-${get("month")}-${get("day")}`;
 }
+export function paymentRequestDate(
+  payment: Pick<Payment, "createdAt" | "recordedBy">,
+) {
+  // Template initialization records import time, not the original request date.
+  if (!payment.createdAt || payment.recordedBy.startsWith("Imported by "))
+    return "";
+  const date = new Date(payment.createdAt);
+  return Number.isNaN(date.getTime()) ? "" : koreaDate(date);
+}
 export function isOverdue(p: Payment, today: string) {
   return p.status === "Requested" && !!p.dueDate && p.dueDate < today;
 }

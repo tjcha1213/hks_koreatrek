@@ -4,6 +4,7 @@ import {
   dashboardSummary,
   filterPayments,
   koreaDate,
+  paymentRequestDate,
   isOverdue,
 } from "../lib/payment-dashboard";
 import { paymentSchema, type Payment } from "../lib/payment-schema";
@@ -134,5 +135,23 @@ test("sheet order displays records from top to bottom regardless of creation dat
   assert.deepEqual(
     filterPayments(rows, { ...options, sort: "sheet" }).map((p) => p.id),
     ["top", "middle", "bottom"],
+  );
+});
+
+test("request dates use Korea time and never misrepresent import timestamps", () => {
+  assert.equal(
+    paymentRequestDate(make("new", { createdAt: "2026-12-14T16:00:00Z" })),
+    "2026-12-15",
+  );
+  assert.equal(
+    paymentRequestDate(
+      make("import", { recordedBy: "Imported by test@example.com" }),
+    ),
+    "",
+  );
+  assert.equal(paymentRequestDate(make("missing", { createdAt: "" })), "");
+  assert.equal(
+    paymentRequestDate(make("invalid", { createdAt: "not-a-date" })),
+    "",
   );
 });

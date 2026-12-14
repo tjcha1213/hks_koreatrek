@@ -1173,5 +1173,11 @@
   "testId": "ID de prueba",
   "Your request was saved, but notification emails could not be confirmed. Please notify the organizers directly; do not submit the request again.": "Su solicitud se guardó, pero los correos electrónicos de notificación no se pudieron confirmar. Por favor notifique a los organizadores directamente; no vuelva a enviar la solicitud.",
   "accepted": "aceptado",
-  "application/json": "aplicación/json"
+  "application/json": "aplicación/json",
+  "The original request date was not recorded.": "No se registró la fecha de la solicitud original.",
+  "Date requested": "Fecha solicitada",
+  "Dates shown in Korea Standard Time.": "Fechas mostradas en hora estándar de Corea.",
+  "Imported by": "Importado por",
+  "createdAt": "creado en",
+  "recordedBy": "grabado por"
 }

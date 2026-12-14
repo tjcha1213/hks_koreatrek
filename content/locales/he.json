@@ -1173,5 +1173,11 @@
   "skipped": "דילג",
   "string": "מחרוזת",
   "test": "מבחן",
-  "testId": "testId"
+  "testId": "testId",
+  "Imported by": "מיובא על ידי",
+  "The original request date was not recorded.": "תאריך הבקשה המקורי לא נרשם.",
+  "Date requested": "התאריך המבוקש",
+  "Dates shown in Korea Standard Time.": "התאריכים מוצגים בשעון רגיל של קוריאה.",
+  "recordedBy": "recordedBy",
+  "createdAt": "נוצר ב"
 }

@@ -1173,5 +1173,11 @@
   "skipped": "ignoré",
   "string": "chaîne",
   "test": "essai",
-  "testId": "ID de test"
+  "testId": "ID de test",
+  "Date requested": "Date requested",
+  "Dates shown in Korea Standard Time.": "Dates affichées à l'heure normale de Corée.",
+  "The original request date was not recorded.": "La date de la demande initiale n'a pas été enregistrée.",
+  "createdAt": "créé à",
+  "Imported by": "Importé par",
+  "recordedBy": "enregistréPar"
 }

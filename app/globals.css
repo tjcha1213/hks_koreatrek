@@ -3533,3 +3533,8 @@ input[inputmode="decimal"] {
   outline: 2px solid var(--ink);
   outline-offset: 2px;
 }
+
+.dashboard-table time {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}

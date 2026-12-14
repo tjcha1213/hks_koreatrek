@@ -1173,5 +1173,11 @@
   "skipped": "건너뛰었습니다",
   "string": "끈",
   "test": "테스트",
-  "testId": "테스트ID"
+  "testId": "테스트ID",
+  "The original request date was not recorded.": "원래 요청 날짜가 기록되지 않았습니다.",
+  "Imported by": "수입업체",
+  "Date requested": "요청한 날짜",
+  "Dates shown in Korea Standard Time.": "날짜는 한국 표준시로 표시됩니다.",
+  "recordedBy": "녹음자",
+  "createdAt": "생성시간"
 }
