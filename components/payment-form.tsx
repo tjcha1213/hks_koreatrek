@@ -9,7 +9,11 @@ import {
   initialize,
 } from "@/app/organizers/actions";
 import { koreaDate } from "@/lib/payment-dashboard";
-import { paymentVersion, type Payment } from "@/lib/payment-schema";
+import {
+  PRIVATE_PAYMENT_FIELDS,
+  type PrivatePaymentField,
+  type WebsitePayment,
+} from "@/lib/payment-view";
 const blank = {
   requester: "",
   recipient: "",
@@ -29,7 +33,7 @@ export function PaymentForm({
   payment,
 }: {
   onSaved?: (notice?: string) => void;
-  payment?: Payment;
+  payment?: WebsitePayment;
 }) {
   const t = useT();
   const [state, action, pending] = useActionState(
@@ -41,11 +45,14 @@ export function PaymentForm({
       ? (Object.fromEntries(
           Object.keys(blank).map((key) => [
             key,
-            String(payment[key as keyof typeof blank] ?? ""),
+            PRIVATE_PAYMENT_FIELDS.includes(key as PrivatePaymentField)
+              ? ""
+              : String(payment[key as keyof typeof blank] ?? ""),
           ]),
         ) as typeof blank)
       : blank,
   );
+  const [changedFields, setChangedFields] = useState<PrivatePaymentField[]>([]);
   const [id, setId] = useState(payment?.id || "");
   useEffect(() => {
     if (!payment) {
@@ -66,9 +73,21 @@ export function PaymentForm({
     return {
       name,
       value: draft[name],
+      placeholder:
+        payment && PRIVATE_PAYMENT_FIELDS.includes(name as PrivatePaymentField)
+          ? t("Leave unchanged, or enter a replacement")
+          : undefined,
       onChange: (
         e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
-      ) => setDraft((d) => ({ ...d, [name]: e.target.value })),
+      ) => {
+        setDraft((d) => ({ ...d, [name]: e.target.value }));
+        if (PRIVATE_PAYMENT_FIELDS.includes(name as PrivatePaymentField))
+          setChangedFields((fields) =>
+            fields.includes(name as PrivatePaymentField)
+              ? fields
+              : [...fields, name as PrivatePaymentField],
+          );
+      },
     };
   }
   return (
@@ -82,31 +101,45 @@ export function PaymentForm({
       <input type="hidden" name="requestId" value={id} />
       {payment && (
         <>
-          <input type="hidden" name="version" value={paymentVersion(payment)} />
+          <input type="hidden" name="version" value={payment.version} />
+          <input
+            type="hidden"
+            name="changedFields"
+            value={JSON.stringify(changedFields)}
+          />
+          <p className="form-hint">
+            {t(
+              "Sensitive fields are hidden. Leave them untouched to keep the original values in Google Sheets, or enter replacements to update them.",
+            )}
+          </p>
         </>
       )}
       <label>
         {t("Requester · 요청자")}
-        <input {...field("requester")} required maxLength={100} />
+        <input {...field("requester")} required={!payment} maxLength={100} />
       </label>
       <label>
         {t("Recipient · 수취인 (받는사람)")}
-        <input {...field("recipient")} required maxLength={100} />
+        <input {...field("recipient")} required={!payment} maxLength={100} />
       </label>
       <label>
         {t("Bank / payment type · 계좌종류")}
         <input
           {...field("accountType")}
-          required
+          required={!payment}
           maxLength={100}
-          placeholder={t("e.g. Bank name or Zelle")}
+          placeholder={t(
+            payment
+              ? "Leave unchanged, or enter a replacement"
+              : "e.g. Bank name or Zelle",
+          )}
         />
       </label>
       <label>
         {t("Account / payment ID · 계좌번호")}
         <input
           {...field("accountNumber")}
-          required
+          required={!payment}
           maxLength={150}
           autoComplete="off"
           spellCheck={false}
@@ -150,7 +183,7 @@ export function PaymentForm({
       </p>
       <label>
         {t("Purpose · 사유")}
-        <textarea {...field("purpose")} required maxLength={500} />
+        <textarea {...field("purpose")} required={!payment} maxLength={500} />
       </label>
       <label>
         {t("Due date · 기한")}
@@ -169,7 +202,11 @@ export function PaymentForm({
         <input
           {...field("reference")}
           maxLength={500}
-          placeholder={t("Transaction reference or restricted receipt link")}
+          placeholder={t(
+            payment
+              ? "Leave unchanged, or enter a replacement"
+              : "Transaction reference or restricted receipt link",
+          )}
         />
       </label>
       <button className="button" disabled={pending || !id}>
@@ -205,7 +242,7 @@ export function DeletePaymentForm({
   payment,
   onCancel,
 }: {
-  payment: Payment;
+  payment: WebsitePayment;
   onCancel: () => void;
 }) {
   const t = useT();
@@ -214,7 +251,10 @@ export function DeletePaymentForm({
     <form action={action} className="payment-actions">
       <h3>{t("Delete payment?")}</h3>
       <p>
-        <strong>{payment.purpose}</strong> · {payment.recipient}
+        <strong>
+          {t("Payment request")} · {payment.id.slice(0, 8)}
+        </strong>{" "}
+        · {payment.recipient}
       </p>
       <p>
         {t(
@@ -222,7 +262,7 @@ export function DeletePaymentForm({
         )}
       </p>
       <input type="hidden" name="id" value={payment.id} />
-      <input type="hidden" name="version" value={paymentVersion(payment)} />
+      <input type="hidden" name="version" value={payment.version} />
       <input type="hidden" name="confirmed" value="yes" />
       <div className="ledger-actions">
         <button className="button danger" disabled={pending}>
@@ -244,7 +284,7 @@ export function DeletePaymentForm({
   );
 }
 
-export function QuickCompleteButton({ payment }: { payment: Payment }) {
+export function QuickCompleteButton({ payment }: { payment: WebsitePayment }) {
   const t = useT();
   const [state, action, pending] = useActionState(completeToday, {});
   const done =

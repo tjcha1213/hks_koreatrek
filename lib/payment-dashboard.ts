@@ -34,8 +34,8 @@ export function dashboardSummary(payments: Payment[], today: string) {
     completedAmounts: summarizePayments(completed).all,
   };
 }
-export function filterPayments(
-  payments: Payment[],
+export function filterPayments<T extends Payment>(
+  payments: T[],
   options: {
     status: DashboardFilter;
     query: string;
@@ -56,7 +56,7 @@ export function filterPayments(
           (options.currency === "USD"
             ? p.amountUSD !== null
             : p.amountKRW !== null)) &&
-        [p.requester, p.recipient, p.purpose, p.accountType, p.reference]
+        [p.id, p.requester, p.recipient, p.purpose, p.accountType, p.reference]
           .join(" ")
           .toLowerCase()
           .includes(query),

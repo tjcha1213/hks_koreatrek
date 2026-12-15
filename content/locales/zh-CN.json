@@ -1234,5 +1234,15 @@
   "payment-stage-legend": "付款阶段图例",
   "payment-stage-{0}": "付款阶段-{0}",
   "payment-total-control": "支付-总量-控制",
-  "payment-total-fill": "付款-总计-填写"
+  "payment-total-fill": "付款-总计-填写",
+  "Leave unchanged, or enter a replacement": "保持不变，或输入替换值",
+  "Invalid edited fields.": "编辑字段无效。",
+  "@/lib/payment-privacy": "@/lib/支付隐私",
+  "@/lib/payment-view": "@/lib/付款视图",
+  "Sensitive details hidden": "隐藏敏感细节",
+  "Sensitive fields are hidden. Leave them untouched to keep the original values in Google Sheets, or enter replacements to update them.": "敏感字段被隐藏。保持它们不变以保留 Google 表格中的原始值，或输入替换值来更新它们。",
+  "Payment request": "付款请求",
+  "Names and sensitive details are masked on this site and in CSV downloads. Open Google Sheet to view originals.": "此网站和 CSV 下载中的姓名和敏感详细信息均被屏蔽。打开 Google Sheet 查看原件。",
+  "changedFields": "更改字段",
+  "Search initials or request ID…": "搜索缩写或请求 ID..."
 }

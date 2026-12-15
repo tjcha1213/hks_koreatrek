@@ -1,3 +1,5 @@
+import { mergeWebsitePayment, resolveWebsitePayment } from "./payment-privacy";
+import { paymentVersion } from "./payment-schema";
 import { TEMPLATE_HEADERS } from "./payment-schema";
 const isCurrentPaymentLayout = (header: Cell[] = []) =>
   TEMPLATE_HEADERS.every((value, i) => header[i] === value);
@@ -134,20 +136,38 @@ export async function completePayment(
 export async function editPayment(
   id: string,
   version: string,
-  input: PaymentInput,
-  completedOn?: string,
+  input: Record<string, unknown>,
+  changed: string[],
 ) {
   const paymentStore = await store();
   return withPaymentWriteLock(
     `${process.env.GOOGLE_SHEET_ID}:${tabName()}`,
-    () => paymentStore.edit(id, version, input, completedOn),
+    async () => {
+      const payment = resolveWebsitePayment(
+        (await paymentStore.inspect()).payments,
+        id,
+        version,
+      );
+      return paymentStore.edit(
+        id,
+        paymentVersion(payment),
+        mergeWebsitePayment(payment, input, changed),
+      );
+    },
   );
 }
 export async function deletePayment(id: string, version: string) {
   const paymentStore = await store();
   return withPaymentWriteLock(
     `${process.env.GOOGLE_SHEET_ID}:${tabName()}`,
-    () => paymentStore.remove(id, version),
+    async () => {
+      const payment = resolveWebsitePayment(
+        (await paymentStore.inspect()).payments,
+        id,
+        version,
+      );
+      return paymentStore.remove(id, paymentVersion(payment));
+    },
   );
 }
 

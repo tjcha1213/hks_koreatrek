@@ -1,3 +1,4 @@
+import { websitePayment } from "@/lib/payment-privacy";
 import { NotificationSettings } from "@/components/notification-settings";
 import { notificationConfig } from "@/lib/notifications";
 import { LogisticsDashboard } from "@/components/logistics-dashboard";
@@ -165,7 +166,7 @@ async function Dashboard() {
         </div>
       )}
       <PaymentDashboard
-        payments={log.payments}
+        payments={log.payments.map(websitePayment)}
         ready={log.ready}
         sheetUrl={`https://docs.google.com/spreadsheets/d/${encodeURIComponent(process.env.GOOGLE_SHEET_ID!)}/edit`}
         today={koreaDate(loadedAt)}

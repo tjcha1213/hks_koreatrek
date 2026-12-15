@@ -8,7 +8,7 @@ import {
   DeletePaymentForm,
 } from "./payment-form";
 import { isOverdue, paymentRequestDate } from "@/lib/payment-dashboard";
-import { paymentVersion, type Payment } from "@/lib/payment-schema";
+import type { WebsitePayment } from "@/lib/payment-view";
 export const formatMoney = (amount: number, currency: "USD" | "KRW") =>
   new Intl.NumberFormat("en-US", {
     style: "currency",
@@ -23,7 +23,7 @@ export function PaymentLedger({
   onNewRequest,
   onClearFilters,
 }: {
-  payments: Payment[];
+  payments: WebsitePayment[];
   ready: boolean;
   totalCount: number;
   today: string;
@@ -32,7 +32,7 @@ export function PaymentLedger({
 }) {
   const t = useT();
   const [editor, setEditor] = useState<{
-    payment: Payment;
+    payment: WebsitePayment;
     mode: "edit" | "delete";
   } | null>(null);
   const [expanded, setExpanded] = useState<string | null>(null);
@@ -46,7 +46,7 @@ export function PaymentLedger({
         </caption>
         <thead>
           <tr>
-            <th>{t("Payment / purpose")}</th>
+            <th>{t("Payment request")}</th>
             <th>{t("Recipient")}</th>
             <th>{t("Requested by")}</th>
             <th title={t("Dates shown in Korea Standard Time.")}>
@@ -69,8 +69,11 @@ export function PaymentLedger({
               <Fragment key={key}>
                 <tr className={open ? "expanded-row" : ""}>
                   <td data-label={t("Payment")}>
-                    <strong>{p.purpose}</strong>
-                    <small>{p.accountType}</small>
+                    <strong>
+                      {t("Payment request")} ·{" "}
+                      {p.id ? p.id.slice(0, 8) : p.rowNumber}
+                    </strong>
+                    <small>{t("Sensitive details hidden")}</small>
                   </td>
                   <td data-label={t("Recipient")}>{p.recipient}</td>
                   <td data-label={t("Requester")}>{p.requester}</td>
@@ -127,7 +130,7 @@ export function PaymentLedger({
                         className="table-detail-button"
                         aria-expanded={open}
                         aria-controls={`request-${key}`}
-                        aria-label={`${t(open ? "Hide" : "View")} ${t("Details")}: ${p.purpose}`}
+                        aria-label={`${t(open ? "Hide" : "View")} ${t("Details")}: ${p.id.slice(0, 8)}`}
                         onClick={() => setExpanded(open ? null : key)}
                       >
                         {t(open ? "Close" : "View")}
@@ -178,7 +181,7 @@ export function PaymentLedger({
                                 {t("Cancel")}
                               </button>
                               <PaymentForm
-                                key={paymentVersion(editor.payment)}
+                                key={editor.payment.version}
                                 payment={editor.payment}
                                 onSaved={() => setEditor(null)}
                               />

@@ -1234,5 +1234,15 @@
   "payment-total-control": "Контроль общей суммы платежей",
   "payment-total-fill": "Заполнение общей суммы платежа",
   "group": "группа",
-  "img": "изображение"
+  "img": "изображение",
+  "Leave unchanged, or enter a replacement": "Оставьте без изменений или введите замену",
+  "Invalid edited fields.": "Недопустимые отредактированные поля.",
+  "@/lib/payment-privacy": "@/lib/pay-privacy",
+  "@/lib/payment-view": "@/lib/pay-view",
+  "Payment request": "Запрос платежа",
+  "changedFields": "изменены поля",
+  "Sensitive details hidden": "Конфиденциальные детали скрыты",
+  "Sensitive fields are hidden. Leave them untouched to keep the original values in Google Sheets, or enter replacements to update them.": "Чувствительные поля скрыты. Оставьте их нетронутыми, чтобы сохранить исходные значения в Google Таблицах, или введите замены, чтобы обновить их.",
+  "Names and sensitive details are masked on this site and in CSV downloads. Open Google Sheet to view originals.": "Имена и конфиденциальные данные скрыты на этом сайте и в файлах CSV. Откройте Google Sheet, чтобы просмотреть оригиналы.",
+  "Search initials or request ID…": "Поиск по инициалам или идентификатору запроса…"
 }

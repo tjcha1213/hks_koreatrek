@@ -16,10 +16,11 @@ import {
   type DashboardFilter,
   type PaymentSort,
 } from "@/lib/payment-dashboard";
-import { summarizePayments, type Payment } from "@/lib/payment-schema";
+import { summarizePayments } from "@/lib/payment-schema";
 import { PaymentLedger, formatMoney } from "./payment-ledger";
 import { PaymentForm } from "./payment-form";
 import { RefreshLog } from "./refresh-log";
+import type { WebsitePayment } from "@/lib/payment-view";
 import { PaymentOverview } from "./payment-overview";
 export function PaymentDashboard({
   payments,
@@ -28,7 +29,7 @@ export function PaymentDashboard({
   today,
   loadedAt,
 }: {
-  payments: Payment[];
+  payments: WebsitePayment[];
   ready: boolean;
   sheetUrl: string;
   today: string;
@@ -133,7 +134,11 @@ export function PaymentDashboard({
         <div className="dashboard-log-heading">
           <div>
             <h3 id="payment-log-title">{t("Payment log")}</h3>
-            <p>{t("Track every request from submission to completion.")}</p>
+            <p>
+              {t(
+                "Names and sensitive details are masked on this site and in CSV downloads. Open Google Sheet to view originals.",
+              )}
+            </p>
           </div>
           <a href={sheetUrl} target="_blank" rel="noreferrer">
             {t("Open Google Sheet ")}
@@ -150,7 +155,7 @@ export function PaymentDashboard({
               id="payment-search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder={t("Search purpose, recipient, requester…")}
+              placeholder={t("Search initials or request ID…")}
             />
           </div>
           <label>

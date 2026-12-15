@@ -59,7 +59,7 @@ Additional fields in R:Y: Record ID, Workflow status, Recorded by, Created at, C
 
 The organizer landing page opens directly to the payment dashboard. Two amount bars show total requests and the awaiting-payment/completed split, using navy, amber, and green. The USD/KRW switch keeps currencies separate and shows both currency totals. Status legend buttons and status/currency/search filters narrow the full-width payment log. The default order matches sheet rows from top to bottom. You can also sort by newest, due date, or currency amount. Overdue detection uses the date in Korea and applies only to unpaid requests.
 
-Choose **New request** (or **Add first request**) to open the form. Closing the dialog retains the draft while the page remains mounted. Saving closes the form, refreshes the log, and shows a confirmation. Each row's **View** control exposes payment instructions, audit history, and the completion action. The mobile layout presents table rows as labeled cards.
+Choose **New request** (or **Add first request**) to open the form. Closing the dialog retains the draft while the page remains mounted. Saving closes the form, refreshes the log, and shows a confirmation. Each row's **View** control shows masked payment details, dates, and the completion action. The mobile layout presents table rows as labeled cards.
 
 ### Payment behavior
 
@@ -69,7 +69,7 @@ Choose **New request** (or **Add first request**) to open the form. Closing the 
 - Existing complete records can be read from the imported sheet. A completion date or a `완료` note implies Completed for records without workflow metadata. Mark Complete can record a missing completion date.
 - Required fields on real imported requests must be populated. Invalid rows block loading instead of silently disappearing from financial totals.
 - USD and KRW amounts remain separate. If both are populated, both are treated as actual payment amounts, not currency equivalents.
-- Account identifiers use explicit string cells, preserving leading zeros. User-entered strings are not evaluated as spreadsheet formulas. Account details appear only in the authenticated ledger and the restricted sheet.
+- Account identifiers use explicit string cells, preserving leading zeros. User-entered strings are not evaluated as spreadsheet formulas. Names show only first letters in the website ledger. Account/payment identifiers, bank details, purpose, notes, receipt references, and audit identities are masked before data reaches client components. Original values remain in the restricted Google Sheet. Website edits keep hidden values unchanged unless the organizer explicitly enters replacements; opaque version tokens protect stale edits/deletions without embedding original data.
 - Optional conversion uses an organizer-entered comparison rate: `completed USD + completed KRW / KRW-per-USD`. It does not persist a rate or alter original amounts.
 - Original template summary formulas in M:P are retained for reference. They contain sample inputs and limited row ranges and **must not be used as current reconciliation totals** without revising them. The portal calculates totals from all valid real requests, excluding examples. Neither the template's sample exchange rate nor its sample budget is adopted as a live setting.
 
@@ -77,7 +77,7 @@ Choose **New request** (or **Add first request**) to open the form. Closing the 
 
 The organizer ledger reloads from Google Sheets when opened, after a portal write, and every 60 seconds while the page is visible. **Refresh logs** reloads it on demand. There is no separate browser-only ledger to synchronize.
 
-**Download all logs (.csv)** reads the current sheet on the server after checking organizer access. It includes every real request and all audit columns regardless of search/status filters. Example rows and original summary cells are excluded. Responses are not cached. Formula-like text is escaped, and account identifiers are prefixed as text for spreadsheet safety; this prefix may appear in applications that do not interpret it. The CSV is an export, not a round-trip import format.
+**Download all logs (.csv)** reads the current sheet on the server after checking organizer access. It includes every real request and all audit columns regardless of search/status filters, with the same masking as the website. Original data is available through Google Sheets, not this CSV. Example rows and original summary cells are excluded. Responses are not cached. Formula-like text is escaped, and account identifiers are prefixed as text for spreadsheet safety; this prefix may appear in applications that do not interpret it. The CSV is an export, not a round-trip import format.
 
 **Download workbook (.xlsx)** opens Google's full-workbook export using the organizer's Google session. That account must also have access to the spreadsheet. This option preserves the source workbook's sheets, examples, and summaries; it differs from the real-log-only CSV export.
 

@@ -1,3 +1,4 @@
+import { websitePayment } from "@/lib/payment-privacy";
 import { requireOrganizer } from "@/lib/organizer";
 import { getPaymentLog } from "@/lib/sheets";
 import { exportPaymentCsv } from "@/lib/payment-export";
@@ -20,7 +21,7 @@ export async function GET() {
   }
   try {
     const { payments } = await getPaymentLog();
-    return new Response(exportPaymentCsv(payments), {
+    return new Response(exportPaymentCsv(payments.map(websitePayment)), {
       headers: {
         ...privateHeaders,
         "Content-Type": "text/csv; charset=utf-8",

@@ -1234,5 +1234,15 @@
   "payment-stage-{0}": "שלב התשלום-{0}",
   "payment-total-control": "תשלום-שליטה כוללת",
   "payment-total-fill": "תשלום-סה\"כ-מילוי",
-  "group": "קְבוּצָה"
+  "group": "קְבוּצָה",
+  "@/lib/payment-privacy": "@/lib/payment-privacy",
+  "@/lib/payment-view": "@/lib/payment-view",
+  "Invalid edited fields.": "שדות ערוכים לא חוקיים.",
+  "Leave unchanged, or enter a replacement": "השאר ללא שינוי, או הזן תחליף",
+  "Names and sensitive details are masked on this site and in CSV downloads. Open Google Sheet to view originals.": "שמות ופרטים רגישים מוסווים באתר זה ובהורדות CSV. פתח את Google Sheet כדי להציג את המסמכים המקוריים.",
+  "Sensitive details hidden": "פרטים רגישים מוסתרים",
+  "Sensitive fields are hidden. Leave them untouched to keep the original values in Google Sheets, or enter replacements to update them.": "שדות רגישים מוסתרים. השאר אותם ללא נגיעה כדי לשמור את הערכים המקוריים ב-Google Sheets, או הזן תחליפים כדי לעדכן אותם.",
+  "Payment request": "בקשת תשלום",
+  "changedFields": "changefields",
+  "Search initials or request ID…": "חיפוש ראשי תיבות או זיהוי בקשה..."
 }

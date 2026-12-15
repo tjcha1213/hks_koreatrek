@@ -70,12 +70,17 @@ export async function edit(
 ): Promise<ActionState> {
   try {
     await requireOrganizer();
-    const parsed = paymentSchema.safeParse(Object.fromEntries(form));
-    if (!parsed.success) return { error: parsed.error.issues[0].message };
+    const changed = JSON.parse(String(form.get("changedFields") || "[]"));
+    if (
+      !Array.isArray(changed) ||
+      !changed.every((key) => typeof key === "string")
+    )
+      return { error: "Invalid edited fields." };
     await editPayment(
       String(form.get("requestId") || ""),
       String(form.get("version") || ""),
-      parsed.data,
+      Object.fromEntries(form),
+      changed,
     );
   } catch {
     return {

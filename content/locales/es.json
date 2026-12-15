@@ -1234,5 +1234,15 @@
   "payment-stage-legend": "leyenda-de-etapa-de-pago",
   "payment-stage-{0}": "etapa de pago-{0}",
   "payment-total-control": "control-total-de-pagos",
-  "payment-total-fill": "pago-total-relleno"
+  "payment-total-fill": "pago-total-relleno",
+  "Invalid edited fields.": "Campos editados no válidos.",
+  "@/lib/payment-privacy": "@/lib/privacidad-de-pago",
+  "@/lib/payment-view": "@/lib/pago-vista",
+  "Names and sensitive details are masked on this site and in CSV downloads. Open Google Sheet to view originals.": "Los nombres y los detalles confidenciales están enmascarados en este sitio y en las descargas CSV. Abra Google Sheet para ver los originales.",
+  "Leave unchanged, or enter a replacement": "Dejar sin cambios o ingresar un reemplazo",
+  "Payment request": "Solicitud de pago",
+  "changedFields": "Campos cambiados",
+  "Sensitive details hidden": "Detalles sensibles ocultos",
+  "Sensitive fields are hidden. Leave them untouched to keep the original values in Google Sheets, or enter replacements to update them.": "Los campos sensibles están ocultos. Déjelos intactos para conservar los valores originales en Google Sheets o ingrese reemplazos para actualizarlos.",
+  "Search initials or request ID…": "Buscar iniciales o solicitar ID…"
 }

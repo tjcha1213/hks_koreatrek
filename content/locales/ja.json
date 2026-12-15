@@ -1234,5 +1234,15 @@
   "payment-stage-legend": "支払い段階-凡例",
   "payment-stage-{0}": "支払い段階-{0}",
   "payment-total-control": "支払総額管理",
-  "payment-total-fill": "支払い総額-記入"
+  "payment-total-fill": "支払い総額-記入",
+  "Invalid edited fields.": "編集されたフィールドが無効です。",
+  "@/lib/payment-privacy": "@/lib/payment-privacy",
+  "@/lib/payment-view": "@/lib/payment-view",
+  "Leave unchanged, or enter a replacement": "変更せずにそのままにするか、代わりの値を入力します",
+  "Payment request": "支払いリクエスト",
+  "changedFields": "フィールドが変更されました",
+  "Sensitive details hidden": "機密性の高い詳細は隠されています",
+  "Sensitive fields are hidden. Leave them untouched to keep the original values in Google Sheets, or enter replacements to update them.": "機密フィールドは非表示になります。 Google スプレッドシートの元の値を保持するには、そのままにしておきます。または、置換値を入力して値を更新します。",
+  "Names and sensitive details are masked on this site and in CSV downloads. Open Google Sheet to view originals.": "このサイトおよび CSV ダウンロードでは、名前と機密情報がマスクされています。 Google スプレッドシートを開いてオリジナルを表示します。",
+  "Search initials or request ID…": "イニシャルを検索または ID をリクエスト…"
 }

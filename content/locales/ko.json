@@ -1234,5 +1234,15 @@
   "payment-stage-legend": "결제단계-전설",
   "payment-stage-{0}": "결제 단계-{0}",
   "payment-total-control": "결제-전체-통제",
-  "payment-total-fill": "결제-총액-채우기"
+  "payment-total-fill": "결제-총액-채우기",
+  "@/lib/payment-privacy": "@/lib/결제-개인정보 보호",
+  "@/lib/payment-view": "@/lib/결제-뷰",
+  "Leave unchanged, or enter a replacement": "변경하지 않고 그대로 두거나 대체 항목을 입력하세요.",
+  "Invalid edited fields.": "편집된 필드가 잘못되었습니다.",
+  "Payment request": "결제요청",
+  "Names and sensitive details are masked on this site and in CSV downloads. Open Google Sheet to view originals.": "이 사이트와 CSV 다운로드에서는 이름과 민감한 세부정보가 가려져 있습니다. 원본을 보려면 Google 시트를 여세요.",
+  "Sensitive details hidden": "민감한 내용은 숨김",
+  "Sensitive fields are hidden. Leave them untouched to keep the original values in Google Sheets, or enter replacements to update them.": "민감한 필드가 숨겨져 있습니다. Google 스프레드시트의 원래 값을 유지하려면 그대로 두거나, 업데이트하려면 대체 값을 입력하세요.",
+  "changedFields": "변경된 필드",
+  "Search initials or request ID…": "이니셜 검색 또는 아이디 요청…"
 }
