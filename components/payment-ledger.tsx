@@ -46,7 +46,7 @@ export function PaymentLedger({
         </caption>
         <thead>
           <tr>
-            <th>{t("Payment request")}</th>
+            <th>{t("Payment / purpose")}</th>
             <th>{t("Recipient")}</th>
             <th>{t("Requested by")}</th>
             <th title={t("Dates shown in Korea Standard Time.")}>
@@ -69,10 +69,7 @@ export function PaymentLedger({
               <Fragment key={key}>
                 <tr className={open ? "expanded-row" : ""}>
                   <td data-label={t("Payment")}>
-                    <strong>
-                      {t("Payment request")} ·{" "}
-                      {p.id ? p.id.slice(0, 8) : p.rowNumber}
-                    </strong>
+                    <strong>{p.purpose}</strong>
                     <small>{t("Sensitive details hidden")}</small>
                   </td>
                   <td data-label={t("Recipient")}>{p.recipient}</td>

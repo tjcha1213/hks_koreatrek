@@ -7,7 +7,6 @@ export const PRIVATE_PAYMENT_FIELDS = [
   "accountType",
   "accountNumber",
   "depositorName",
-  "purpose",
   "notes",
   "reference",
 ] as const;

@@ -183,7 +183,7 @@ export function PaymentForm({
       </p>
       <label>
         {t("Purpose · 사유")}
-        <textarea {...field("purpose")} required={!payment} maxLength={500} />
+        <textarea {...field("purpose")} required maxLength={500} />
       </label>
       <label>
         {t("Due date · 기한")}
@@ -251,10 +251,7 @@ export function DeletePaymentForm({
     <form action={action} className="payment-actions">
       <h3>{t("Delete payment?")}</h3>
       <p>
-        <strong>
-          {t("Payment request")} · {payment.id.slice(0, 8)}
-        </strong>{" "}
-        · {payment.recipient}
+        <strong>{payment.purpose}</strong> · {payment.recipient}
       </p>
       <p>
         {t(

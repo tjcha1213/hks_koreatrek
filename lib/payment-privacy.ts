@@ -26,7 +26,6 @@ export function websitePayment(payment: Payment): WebsitePayment {
     depositorName: maskName(payment.depositorName),
     accountNumber: payment.accountNumber ? "••••••••" : "",
     accountType: payment.accountType ? "••••" : "",
-    purpose: "••••",
     notes: payment.notes ? "••••" : "",
     reference: payment.reference ? "••••" : "",
     recordedBy: payment.recordedBy

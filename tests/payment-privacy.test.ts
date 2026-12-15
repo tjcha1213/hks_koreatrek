@@ -53,6 +53,8 @@ test("browser props and website CSV contain no original sensitive fields", () =>
     ] as const)
       assert.ok(!output.includes(payment[field]), field);
   }
+  assert.equal(view.purpose, payment.purpose);
+  assert.ok(exportPaymentCsv([view]).includes(payment.purpose));
   assert.equal(view.amountUSD, 100);
   assert.equal(view.requestedOn, payment.requestedOn);
   assert.equal(view.status, "Completed");
