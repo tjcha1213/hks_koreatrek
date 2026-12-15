@@ -14,6 +14,10 @@ export function maskName(value: string) {
     .map((word) => `${Array.from(word)[0]}***`)
     .join(" ");
 }
+export function maskAccount(value: string) {
+  const first = value.match(/[\p{L}\p{N}]/u)?.[0];
+  return first ? `${first}*******` : value ? "••••••••" : "";
+}
 export function websitePaymentVersion(payment: Payment) {
   return createHash("sha256").update(paymentVersion(payment)).digest("hex");
 }
@@ -24,9 +28,8 @@ export function websitePayment(payment: Payment): WebsitePayment {
     requester: maskName(payment.requester),
     recipient: maskName(payment.recipient),
     depositorName: maskName(payment.depositorName),
-    accountNumber: payment.accountNumber ? "••••••••" : "",
-    accountType: payment.accountType ? "••••" : "",
-    notes: payment.notes ? "••••" : "",
+    accountNumber: maskAccount(payment.accountNumber),
+    accountType: maskName(payment.accountType),
     reference: payment.reference ? "••••" : "",
     recordedBy: payment.recordedBy
       ? `${Array.from(payment.recordedBy.replace(/^Imported by /, ""))[0]}***`

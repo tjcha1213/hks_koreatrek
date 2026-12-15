@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   maskName,
+  maskAccount,
   websitePayment,
   websitePaymentVersion,
   resolveWebsitePayment,
@@ -40,6 +41,10 @@ test("initial masking supports Korean names, whitespace, and empty values", () =
   assert.equal(maskName("Alice Smith"), "A*** S***");
   assert.equal(maskName(" 김민수 "), "김***");
   assert.equal(maskName(""), "");
+  assert.equal(maskAccount("00123456789"), "0*******");
+  assert.equal(maskAccount("alice@example.com"), "a*******");
+  assert.equal(maskAccount("+1-555-1234"), "1*******");
+  assert.equal(maskAccount(""), "");
 });
 test("browser props and website CSV contain no original sensitive fields", () => {
   const snapshot = structuredClone(payment);
@@ -53,6 +58,10 @@ test("browser props and website CSV contain no original sensitive fields", () =>
     ] as const)
       assert.ok(!output.includes(payment[field]), field);
   }
+  assert.equal(view.notes, payment.notes);
+  assert.ok(exportPaymentCsv([view]).includes(payment.notes));
+  assert.equal(view.accountNumber, "0*******");
+  assert.equal(view.accountType, "P*** B***");
   assert.equal(view.purpose, payment.purpose);
   assert.ok(exportPaymentCsv([view]).includes(payment.purpose));
   assert.equal(view.amountUSD, 100);
@@ -69,11 +78,11 @@ test("editing amounts preserves untouched hidden values rather than saving masks
     assert.equal(merged[field], payment[field]);
   assert.equal(merged.amountUSD, 120);
 });
-test("only explicitly changed private fields are replaced, including clearing optional notes", () => {
+test("private replacements are explicit while visible notes can be cleared", () => {
   const merged = mergeWebsitePayment(
     payment,
     { ...websitePayment(payment), recipient: "New Vendor", notes: "" },
-    ["recipient", "notes"],
+    ["recipient"],
   );
   assert.equal(merged.recipient, "New Vendor");
   assert.equal(merged.notes, "");
