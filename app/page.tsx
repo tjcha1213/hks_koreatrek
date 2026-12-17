@@ -89,6 +89,36 @@ export default function Home() {
             <ArrowRight size={15} />
           </a>
         </div>
+        <section id="film" className="section film-section">
+          <div className="film-copy">
+            <span className="eyebrow">{t("THE KOREA TREK FILM")}</span>
+            <h2>{t("See the journey come to life.")}</h2>
+            <p>
+              {t(
+                "Step into the people, places, and shared experiences that make Korea Trek an unforgettable HKS journey.",
+              )}
+            </p>
+            <a
+              className="film-link"
+              href="https://www.youtube.com/watch?v=xhHKPwcPcmQ"
+              target="_blank"
+              rel="noreferrer"
+            >
+              {t("Watch on YouTube")}
+              <ArrowUpRight size={16} aria-hidden="true" />
+            </a>
+          </div>
+          <div className="film-player">
+            <iframe
+              src="https://www.youtube-nocookie.com/embed/xhHKPwcPcmQ?rel=0"
+              title={t("HKS Korea Trek promotional film")}
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerPolicy="strict-origin-when-cross-origin"
+              loading="lazy"
+              allowFullScreen
+            />
+          </div>
+        </section>
         <ExploreLinks />
         <section id="experience" className="section">
           <div className="section-heading">
