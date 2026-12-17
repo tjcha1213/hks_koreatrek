@@ -91,11 +91,11 @@ export default function Home() {
         </div>
         <section id="film" className="section film-section">
           <div className="film-copy">
-            <span className="eyebrow">{t("THE KOREA TREK FILM")}</span>
-            <h2>{t("See the journey come to life.")}</h2>
+            <span className="eyebrow">{t("A LOOK BACK")}</span>
+            <h2>{t("Last year’s Korea Trek.")}</h2>
             <p>
               {t(
-                "Step into the people, places, and shared experiences that make Korea Trek an unforgettable HKS journey.",
+                "This film captures last year’s trek—the people, places, and shared experiences that made it an unforgettable HKS journey.",
               )}
             </p>
             <a
@@ -111,7 +111,7 @@ export default function Home() {
           <div className="film-player">
             <iframe
               src="https://www.youtube-nocookie.com/embed/xhHKPwcPcmQ?rel=0"
-              title={t("HKS Korea Trek promotional film")}
+              title={t("Film from last year’s HKS Korea Trek")}
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
               referrerPolicy="strict-origin-when-cross-origin"
               loading="lazy"
