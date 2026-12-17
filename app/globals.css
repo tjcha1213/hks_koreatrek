@@ -263,13 +263,12 @@ h1 em {
   align-items: center;
   white-space: nowrap;
 }
-.film-section {
+.section.film-section {
   display: grid;
   grid-template-columns: minmax(240px, 0.72fr) minmax(0, 1.5fr);
   align-items: center;
-  gap: 54px;
-  padding-top: 52px;
-  padding-bottom: 52px;
+  gap: 40px;
+  padding: 44px 34px 44px 55px;
   background: var(--trek-navy);
   color: white;
 }
@@ -636,8 +635,9 @@ td small {
   .notice a {
     display: none;
   }
-  .film-section {
-    gap: 30px;
+  .section.film-section {
+    gap: 28px;
+    padding: 40px 24px;
   }
   .itinerary,
   .essentials-grid {
@@ -655,12 +655,16 @@ td small {
   .itinerary,
   .essentials-grid,
   .faq,
-  .film-section {
+  .section.film-section {
     grid-template-columns: 1fr;
   }
   .film-copy h2,
   .film-copy p {
     max-width: 100%;
+  }
+  .section.film-section {
+    gap: 26px;
+    padding: 36px 16px;
   }
   .hero-art {
     min-height: 340px;
