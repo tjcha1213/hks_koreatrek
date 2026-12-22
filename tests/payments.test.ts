@@ -230,6 +230,29 @@ test("completion is the final stage and never alters template summaries", async 
   await m.store.complete(p.id, "2027-01-05", "new");
   assert.equal(m.writes.length, writeCount);
 });
+test("completed payments can return to awaiting payment without changing their details", async () => {
+  const p = makePayment({
+    status: "Completed",
+    completedOn: "2027-01-04",
+    completedBy: "payer@example.com",
+    reference: "receipt-123",
+  });
+  const row = paymentToRow(p);
+  row[13] = "=SUM(F2:F99)";
+  const m = memory([readyHeader(), row]);
+  await m.store.reopen(p.id, paymentVersion(p));
+  const updated = (await m.store.inspect()).payments[0];
+  assert.equal(updated.status, "Requested");
+  assert.equal(updated.completedOn, "");
+  assert.equal(updated.completedBy, "");
+  assert.equal(updated.reference, "receipt-123");
+  assert.equal(m.rows[1][13], "=SUM(F2:F99)");
+  assert.deepEqual(
+    m.writes.map((write) => write.range),
+    ["K2", "S2", "V2"],
+  );
+  await assert.rejects(m.store.reopen(p.id, paymentVersion(p)), /changed/);
+});
 test("existing incompatible metadata and duplicate IDs block mutations", async () => {
   const bad = readyHeader();
   bad[17] = "Unrelated data";

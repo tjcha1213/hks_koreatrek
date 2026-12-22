@@ -1272,5 +1272,10 @@
   "Payment sheet needs attention": "Платежный лист требует внимания",
   "These rows are excluded from dashboard totals because required payment details are missing or invalid. Correct them in Google Sheets; adding, editing, and completing payments is paused until then.": "Эти строки исключены из итоговых показателей информационной панели, поскольку необходимые платежные реквизиты отсутствуют или недействительны. Исправьте их в Google Sheets; до этого момента добавление, редактирование и завершение платежей приостановлено.",
   "@/lib/payment-diagnostics": "@/lib/pay-diagnostics",
-  "payment-dashboard-load-failed": "Ошибка загрузки панели управления платежами"
+  "payment-dashboard-load-failed": "Ошибка загрузки панели управления платежами",
+  "Payment moved back to awaiting payment.": "Платеж снова переведен в режим ожидания платежа.",
+  "alert tracking-setup": "Настройка отслеживания оповещений",
+  "Change this payment back to awaiting payment.": "Верните этот платеж в режим ожидания платежа.",
+  "Change this payment back to awaiting payment?": "Вернуть этот платеж в режим ожидания платежа?",
+  "The payment could not be moved back to awaiting payment. Refresh and check the sheet before retrying.": "Не удалось вернуть платеж в состояние ожидания платежа. Обновите и проверьте таблицу, прежде чем повторить попытку."
 }

@@ -1272,5 +1272,10 @@
   "Payment sheet needs attention": "גיליון התשלום זקוק לתשומת לב",
   "These rows are excluded from dashboard totals because required payment details are missing or invalid. Correct them in Google Sheets; adding, editing, and completing payments is paused until then.": "שורות אלו אינן נכללות בסיכומי מרכז השליטה מכיוון שפרטי תשלום נדרשים חסרים או אינם חוקיים. תקן אותם ב-Google Sheets; הוספה, עריכה והשלמת תשלומים מושהית עד אז.",
   "@/lib/payment-diagnostics": "@/lib/payment-diagnostics",
-  "payment-dashboard-load-failed": "תשלום-dashboard-load-failed"
+  "payment-dashboard-load-failed": "תשלום-dashboard-load-failed",
+  "Payment moved back to awaiting payment.": "התשלום הועבר בחזרה להמתנה לתשלום.",
+  "Change this payment back to awaiting payment.": "שנה את התשלום הזה בחזרה לממתין לתשלום.",
+  "Change this payment back to awaiting payment?": "לשנות את התשלום הזה בחזרה לממתין לתשלום?",
+  "alert tracking-setup": "הגדרת מעקב אחר התראות",
+  "The payment could not be moved back to awaiting payment. Refresh and check the sheet before retrying.": "לא ניתן היה להעביר את התשלום חזרה להמתנה לתשלום. רענן ובדוק את הגיליון לפני שתנסה שוב."
 }

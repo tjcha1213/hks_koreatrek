@@ -1272,5 +1272,10 @@
   "Payment Request sheet rows requiring attention:": "Linhas da planilha Solicitação de pagamento que requerem atenção:",
   "These rows are excluded from dashboard totals because required payment details are missing or invalid. Correct them in Google Sheets; adding, editing, and completing payments is paused until then.": "Essas linhas são excluídas dos totais do painel porque os detalhes de pagamento obrigatórios estão ausentes ou são inválidos. Corrija-os no Planilhas Google; adicionar, editar e concluir pagamentos está pausado até então.",
   "@/lib/payment-diagnostics": "@/lib/diagnóstico de pagamento",
-  "payment-dashboard-load-failed": "falha no carregamento do painel de pagamento"
+  "payment-dashboard-load-failed": "falha no carregamento do painel de pagamento",
+  "Change this payment back to awaiting payment.": "Altere este pagamento novamente para aguardando pagamento.",
+  "Change this payment back to awaiting payment?": "Alterar este pagamento novamente para aguardando pagamento?",
+  "The payment could not be moved back to awaiting payment. Refresh and check the sheet before retrying.": "O pagamento não pôde ser movido novamente para aguardar pagamento. Atualize e verifique a planilha antes de tentar novamente.",
+  "Payment moved back to awaiting payment.": "O pagamento voltou a aguardar pagamento.",
+  "alert tracking-setup": "configuração de rastreamento de alerta"
 }

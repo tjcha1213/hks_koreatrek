@@ -192,5 +192,17 @@ export function createPaymentStore(
         { range: `Y${p.rowNumber}`, values: [[reference]] },
       ]);
     },
+    async reopen(id: string, version: string) {
+      const s = await requireReady();
+      const p = s.payments.find((p) => p.id === id);
+      if (!p || paymentVersion(p) !== version)
+        throw new Error("Payment changed. Refresh before updating.");
+      if (p.status === "Requested" && !p.completedOn) return;
+      await transport.write([
+        { range: `K${p.rowNumber}`, values: [[""]] },
+        { range: `S${p.rowNumber}`, values: [["Requested"]] },
+        { range: `V${p.rowNumber}`, values: [[""]] },
+      ]);
+    },
   };
 }

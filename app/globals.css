@@ -3629,11 +3629,25 @@ input[inputmode="decimal"] {
   font-variant-numeric: tabular-nums;
 }
 
-.ledger-actions .button.payment-completed:disabled {
+.dashboard-table .ledger-actions .button {
+  min-height: 34px;
+  padding: 7px 10px;
+  font-size: 11px;
+  line-height: 1.15;
+}
+
+.ledger-actions .button.payment-completed {
   opacity: 1;
   color: #236044;
   background: #edf5ee;
   border-color: #aacbb4;
+}
+
+.ledger-actions .button.payment-completed:hover,
+.ledger-actions .button.payment-completed:focus-visible {
+  color: #17482f;
+  background: #dcecdf;
+  border-color: #79aa87;
 }
 
 .payment-dashboard .status.completed {

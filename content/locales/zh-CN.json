@@ -1272,5 +1272,10 @@
   "Payment sheet needs attention": "付款单需要注意",
   "These rows are excluded from dashboard totals because required payment details are missing or invalid. Correct them in Google Sheets; adding, editing, and completing payments is paused until then.": "这些行被排除在仪表板总计之外，因为所需的付款详细信息丢失或无效。在 Google 表格中更正它们；在此之前，添加、编辑和完成付款都会暂停。",
   "@/lib/payment-diagnostics": "@/lib/支付诊断",
-  "payment-dashboard-load-failed": "付款-仪表板-加载失败"
+  "payment-dashboard-load-failed": "付款-仪表板-加载失败",
+  "Change this payment back to awaiting payment.": "将此付款更改回等待付款。",
+  "Change this payment back to awaiting payment?": "将此付款改回等待付款吗？",
+  "Payment moved back to awaiting payment.": "付款转回等待付款。",
+  "alert tracking-setup": "警报跟踪设置",
+  "The payment could not be moved back to awaiting payment. Refresh and check the sheet before retrying.": "付款无法移回等待付款。重试之前刷新并检查工作表。"
 }

@@ -189,3 +189,11 @@ export async function completePaymentToday(id: string) {
     },
   );
 }
+
+export async function reopenPayment(id: string, version: string) {
+  const paymentStore = await store();
+  return withPaymentWriteLock(
+    `${process.env.GOOGLE_SHEET_ID}:${tabName()}`,
+    async () => paymentStore.reopen(id, version),
+  );
+}

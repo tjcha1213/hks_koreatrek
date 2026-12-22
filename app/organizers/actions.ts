@@ -8,6 +8,7 @@ import {
   editPayment,
   deletePayment,
   completePaymentToday,
+  reopenPayment,
   initializePaymentLog,
 } from "@/lib/sheets";
 import { notifyNewRequest, notificationNotice } from "@/lib/notifications";
@@ -125,4 +126,23 @@ export async function completeToday(
   }
   revalidatePath("/organizers");
   return { success: "Completed" };
+}
+
+export async function markAwaitingPayment(
+  _state: ActionState,
+  form: FormData,
+): Promise<ActionState> {
+  try {
+    await reopenPayment(
+      String(form.get("id") || ""),
+      String(form.get("version") || ""),
+    );
+  } catch {
+    return {
+      error:
+        "The payment could not be moved back to awaiting payment. Refresh and check the sheet before retrying.",
+    };
+  }
+  revalidatePath("/organizers");
+  return { success: "Payment moved back to awaiting payment." };
 }

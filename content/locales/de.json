@@ -1272,5 +1272,10 @@
   "Payment sheet needs attention": "Zahlungsblatt erfordert Aufmerksamkeit",
   "These rows are excluded from dashboard totals because required payment details are missing or invalid. Correct them in Google Sheets; adding, editing, and completing payments is paused until then.": "Diese Zeilen werden von den Dashboard-Gesamtsummen ausgeschlossen, da erforderliche Zahlungsdetails fehlen oder ungültig sind. Korrigieren Sie sie in Google Sheets; Das Hinzufügen, Bearbeiten und Abschließen von Zahlungen wird bis dahin unterbrochen.",
   "payment-dashboard-load-failed": "Laden des Zahlungs-Dashboards fehlgeschlagen",
-  "@/lib/payment-diagnostics": "@/lib/zahlungsdiagnose"
+  "@/lib/payment-diagnostics": "@/lib/zahlungsdiagnose",
+  "Payment moved back to awaiting payment.": "Die Zahlung wurde wieder auf „Zahlung warten“ verschoben.",
+  "The payment could not be moved back to awaiting payment. Refresh and check the sheet before retrying.": "Die Zahlung konnte nicht zurück in den Wartestatus verschoben werden. Aktualisieren und überprüfen Sie das Blatt, bevor Sie es erneut versuchen.",
+  "Change this payment back to awaiting payment.": "Ändern Sie diese Zahlung wieder in „Warten auf Zahlung“.",
+  "Change this payment back to awaiting payment?": "Diese Zahlung wieder in „Warten auf Zahlung“ ändern?",
+  "alert tracking-setup": "Alarmverfolgungs-Setup"
 }

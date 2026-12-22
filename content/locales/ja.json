@@ -1272,5 +1272,10 @@
   "Payment sheet needs attention": "支払いシートには注意が必要です",
   "These rows are excluded from dashboard totals because required payment details are missing or invalid. Correct them in Google Sheets; adding, editing, and completing payments is paused until then.": "必要な支払い詳細が欠落しているか無効であるため、これらの行はダッシュボードの合計から除外されます。 Google スプレッドシートで修正してください。それまで、支払いの追加、編集、完了は一時停止されます。",
   "@/lib/payment-diagnostics": "@/lib/payment-diagnostics",
-  "payment-dashboard-load-failed": "支払い-ダッシュボード-読み込みに失敗しました"
+  "payment-dashboard-load-failed": "支払い-ダッシュボード-読み込みに失敗しました",
+  "Payment moved back to awaiting payment.": "支払いは支払い待ち状態に戻りました。",
+  "The payment could not be moved back to awaiting payment. Refresh and check the sheet before retrying.": "支払いを支払い待ち状態に戻すことができませんでした。再試行する前にシートを更新して確認してください。",
+  "Change this payment back to awaiting payment.": "この支払いを支払い待ちに戻します。",
+  "Change this payment back to awaiting payment?": "この支払いを支払い待ちに戻しますか?",
+  "alert tracking-setup": "アラート追跡セットアップ"
 }

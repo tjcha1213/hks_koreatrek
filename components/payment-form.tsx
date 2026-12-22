@@ -6,6 +6,7 @@ import {
   edit,
   remove,
   completeToday,
+  markAwaitingPayment,
   initialize,
 } from "@/app/organizers/actions";
 import { koreaDate } from "@/lib/payment-dashboard";
@@ -283,19 +284,34 @@ export function DeletePaymentForm({
 
 export function QuickCompleteButton({ payment }: { payment: WebsitePayment }) {
   const t = useT();
-  const [state, action, pending] = useActionState(completeToday, {});
-  const done =
-    (payment.status !== "Requested" && !!payment.completedOn) ||
-    !!state.success;
+  const done = payment.status === "Completed";
+  const [state, action, pending] = useActionState(
+    done ? markAwaitingPayment : completeToday,
+    {},
+  );
   return (
-    <form action={action}>
+    <form
+      action={action}
+      onSubmit={(event) => {
+        if (
+          done &&
+          !window.confirm(t("Change this payment back to awaiting payment?"))
+        )
+          event.preventDefault();
+      }}
+    >
       <input type="hidden" name="id" value={payment.id} />
+      <input type="hidden" name="version" value={payment.version} />
       <button
         className={`button secondary ${done ? "payment-completed" : ""}`}
-        disabled={pending || done}
-        title={t("Records today's completion date in Korea time.")}
+        disabled={pending}
+        title={t(
+          done
+            ? "Change this payment back to awaiting payment."
+            : "Records today's completion date in Korea time.",
+        )}
       >
-        {t(done ? "Completed" : pending ? "Saving…" : "Mark Complete")}
+        {t(pending ? "Saving…" : done ? "Completed" : "Mark Complete")}
       </button>
       {state.error && (
         <p role="alert" className="error">
