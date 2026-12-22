@@ -60,17 +60,6 @@ export default function PeoplePage() {
               <h3>{t(p.name)}</h3>
               <p className="guide-affiliation">{t(p.affiliation)}</p>
               <p>{t(p.description)}</p>
-              {p.name === "Jong-Ha Yoon" && (
-                <a
-                  className="guide-text-link"
-                  href="https://www.mbkpartners.com/category/team/"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  {t("MBK profile ")}
-                  <ArrowUpRight size={14} />
-                </a>
-              )}
               {p.name === "Park Young-sun" && (
                 <a
                   className="guide-text-link"

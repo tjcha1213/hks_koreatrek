@@ -9,7 +9,6 @@ const portraitCrops: Record<string, [number, number, number, number, number]> =
     hyeji: [1536, 2048, 320, 1020, 900],
     jiwon: [657, 877, 120, 390, 350],
     "park-jin": [1023, 575, 235, 0, 575],
-    yoon: [830, 905, 0, 20, 830],
     "park-young-sun": [371, 423, 0, 0, 371],
     ban: [590, 418, 172, 0, 418],
     lee: [1092, 832, 260, 0, 832],
@@ -19,6 +18,7 @@ export function portraitStyle(photo: string): CSSProperties | undefined {
   if (!crop) return undefined;
   const [width, height, left, top, side] = crop;
   return {
+    position: "absolute",
     width: `${(width / side) * 100}%`,
     height: `${(height / side) * 100}%`,
     left: `${(-left / side) * 100}%`,
@@ -27,4 +27,11 @@ export function portraitStyle(photo: string): CSSProperties | undefined {
     bottom: "auto",
     maxWidth: "none",
   };
+}
+
+export function portraitDimensions(photo: string) {
+  const crop = portraitCrops[photo];
+  return crop
+    ? { width: crop[0], height: crop[1] }
+    : { width: 1000, height: 1000 };
 }

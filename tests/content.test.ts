@@ -1,6 +1,13 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { itinerary, trek, faqs } from "../content/trek";
+import {
+  activities,
+  foods,
+  plannedPeople,
+  exploreSections,
+} from "../content/explore";
+import { locations } from "../content/locations";
 test("current itinerary contains January 3–11, 2027 only", () => {
   assert.equal(itinerary.length, 9);
   assert.equal(itinerary[0].date, "2027-01-03");
@@ -17,14 +24,13 @@ test("participant guide presents intercity travel and keeps room assignments pri
   const logistics = faqs.find(([q]) => q.startsWith("Where do I find"))?.[1];
   assert.match(logistics || "", /directly with participants/);
 });
+test("canceled MBK visit and speaker are absent from public content", () => {
+  assert.doesNotMatch(
+    JSON.stringify([itinerary, plannedPeople]),
+    /MBK|Jong-Ha/i,
+  );
+});
 
-import {
-  activities,
-  foods,
-  plannedPeople,
-  exploreSections,
-} from "../content/explore";
-import { locations } from "../content/locations";
 test("public travel copy uses finished descriptions while preserving optional outings", () => {
   const copy = JSON.stringify([
     itinerary,

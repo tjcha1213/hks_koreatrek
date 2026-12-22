@@ -2,7 +2,7 @@
 import { useT } from "@/components/language-provider";
 import Image from "next/image";
 import photos from "@/content/photos.json";
-import { portraitStyle } from "@/content/photo-framing";
+import { portraitDimensions, portraitStyle } from "@/content/photo-framing";
 export type PhotoKey = keyof typeof photos;
 export function CardPhoto({
   photo,
@@ -19,7 +19,7 @@ export function CardPhoto({
         <Image
           src={image.src}
           alt={t(image.alt)}
-          fill
+          {...(portrait ? portraitDimensions(photo) : { fill: true })}
           quality={90}
           sizes={
             portrait

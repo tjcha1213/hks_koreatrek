@@ -4,10 +4,6 @@ import type { ExploreSlug } from "@/content/explore";
 const sources: Record<ExploreSlug, Array<[string, string]>> = {
   people: [
     [
-      "Jong-Ha Yoon · MBK Partners",
-      "https://www.mbkpartners.com/category/team/",
-    ],
-    [
       "Park Young-sun · The Rockefeller Foundation",
       "https://www.rockefellerfoundation.org/profiles/young-sun-park/",
     ],

@@ -54,13 +54,6 @@ export const plannedPeople = [
       "An HKS MPA ’85 alumnus and former Minister of Foreign Affairs, Park Jin brings the perspective of a career in diplomacy and public service. Our Seoul conversation connects the places on this journey with Korea’s role in the wider world. Bring your curiosity about international partnerships, regional security, and the choices facing a globally connected country.",
   },
   {
-    name: "Jong-Ha Yoon",
-    affiliation: "MBK Partners · Business conversation",
-    when: "January 4 · Seoul",
-    description:
-      "Jong-Ha Yoon’s career connects international finance with Korean business. An HKS Master in Public Policy graduate with a doctorate in economics from the University of Chicago, he worked at Carlyle and KPMG before MBK Partners. Meet a fellow member of the Harvard community whose experience offers a window into the relationship between investment, companies, and economic change.",
-  },
-  {
     name: "Park Young-sun",
     affiliation: "Policy conversation",
     when: "January 6 · Seoul area",

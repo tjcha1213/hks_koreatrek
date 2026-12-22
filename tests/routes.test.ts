@@ -23,6 +23,9 @@ test("daily routes cover the trek dates and use sourced destinations or explicit
     }
   }
 });
+test("canceled MBK activity is absent from route guidance", () => {
+  assert.doesNotMatch(JSON.stringify(dailyRoutes), /MBK|Jong-Ha/i);
+});
 test("Busan stops and intercity legs follow the plan worksheet visit order", () => {
   assert.deepEqual(
     dailyRoutes[5].points.map((p) => p.id),

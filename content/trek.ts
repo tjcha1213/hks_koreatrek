@@ -77,11 +77,11 @@ export const itinerary = [
     date: "2027-01-04",
     day: "Mon, Jan 4",
     city: "Seoul",
-    title: "Policy & business conversations",
+    title: "Policy & contemporary Seoul",
     morning:
       "Meet Park Jin for a policy conversation, then settle into a warming samgyetang lunch at Tosokchon.",
     afternoon:
-      "Meet Jong-Ha Yoon of MBK Partners before exploring contemporary Seoul around Gangnam and COEX.",
+      "Explore contemporary Seoul around Gangnam and COEX, taking in the district’s architecture, public spaces, and city energy.",
     evening:
       "Share dinner at 탉 and exchange impressions of the day before returning to the hotel.",
   },

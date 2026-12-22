@@ -56,7 +56,7 @@ export const dailyRoutes: DayRoute[] = [
   },
   {
     date: "2027-01-04",
-    title: "Conversations & Gangnam",
+    title: "Policy & Gangnam",
     points: [
       {
         id: "tosokchon",
@@ -67,7 +67,7 @@ export const dailyRoutes: DayRoute[] = [
       },
       stop("coex"),
     ],
-    note: "Park Jin → Tosokchon lunch → Jong-Ha Yoon / MBK → Gangnam & COEX → group dinner. Tosokchon and COEX are mapped; use team instructions for the meeting and dinner venues.",
+    note: "Park Jin → Tosokchon lunch → Gangnam & COEX → group dinner. Tosokchon and COEX are mapped; use team instructions for the dinner venue.",
   },
   {
     date: "2027-01-05",

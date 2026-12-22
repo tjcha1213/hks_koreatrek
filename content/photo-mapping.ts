@@ -42,7 +42,6 @@ export const foodPhotos: PhotoKey[] = [
 ];
 export const peoplePhotos: Record<string, PhotoKey> = {
   "Park Jin": "park-jin",
-  "Jong-Ha Yoon": "yoon",
   "Park Young-sun": "park-young-sun",
   "HKS alumni in Korea": "alumni",
 };

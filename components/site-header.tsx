@@ -46,7 +46,6 @@ export function SiteHeader() {
             {t(section.short)}
           </Link>
         ))}
-        <Link href="/#infosession">{t("Info session")}</Link>
         <Link href="/#itinerary">{t("Itinerary")}</Link>
         <Link href="/#map">{t("Map")}</Link>
       </nav>
