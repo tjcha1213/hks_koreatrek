@@ -159,7 +159,21 @@ async function Dashboard() {
   const loadedAt = new Date();
   return (
     <>
-      {!log.ready && (
+      {log.invalidRows.length > 0 && (
+        <div className="alert" role="alert">
+          <h3>{t("Payment sheet needs attention")}</h3>
+          <p>
+            {t("Payment Request sheet rows requiring attention:")}{" "}
+            <strong>{log.invalidRows.join(", ")}</strong>
+          </p>
+          <p>
+            {t(
+              "These rows are excluded from dashboard totals because required payment details are missing or invalid. Correct them in Google Sheets; adding, editing, and completing payments is paused until then.",
+            )}
+          </p>
+        </div>
+      )}
+      {!log.ready && log.invalidRows.length === 0 && (
         <div className="alert">
           <h3>{t("Enable payment tracking")}</h3>
           <p>

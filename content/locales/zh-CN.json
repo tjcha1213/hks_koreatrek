@@ -1267,5 +1267,10 @@
   "section film-section": "部分胶片-部分",
   "section film-section infosession-section": "部分电影部分信息会话部分",
   "strict-origin-when-cross-origin": "跨源时严格源",
-  "video/mp4": "视频/mp4"
+  "video/mp4": "视频/mp4",
+  "Payment Request sheet rows requiring attention:": "付款请求表中需要注意的行：",
+  "Payment sheet needs attention": "付款单需要注意",
+  "These rows are excluded from dashboard totals because required payment details are missing or invalid. Correct them in Google Sheets; adding, editing, and completing payments is paused until then.": "这些行被排除在仪表板总计之外，因为所需的付款详细信息丢失或无效。在 Google 表格中更正它们；在此之前，添加、编辑和完成付款都会暂停。",
+  "@/lib/payment-diagnostics": "@/lib/支付诊断",
+  "payment-dashboard-load-failed": "付款-仪表板-加载失败"
 }

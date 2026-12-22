@@ -1267,5 +1267,10 @@
   "strict-origin-when-cross-origin": "strict-origin-when-cross-origin",
   "video/mp4": "וידאו/mp4",
   "lazy": "עצלן",
-  "metadata": "מטא נתונים"
+  "metadata": "מטא נתונים",
+  "Payment Request sheet rows requiring attention:": "שורות גיליון בקשת תשלום הדורשות התייחסות:",
+  "Payment sheet needs attention": "גיליון התשלום זקוק לתשומת לב",
+  "These rows are excluded from dashboard totals because required payment details are missing or invalid. Correct them in Google Sheets; adding, editing, and completing payments is paused until then.": "שורות אלו אינן נכללות בסיכומי מרכז השליטה מכיוון שפרטי תשלום נדרשים חסרים או אינם חוקיים. תקן אותם ב-Google Sheets; הוספה, עריכה והשלמת תשלומים מושהית עד אז.",
+  "@/lib/payment-diagnostics": "@/lib/payment-diagnostics",
+  "payment-dashboard-load-failed": "תשלום-dashboard-load-failed"
 }

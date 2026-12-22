@@ -240,6 +240,26 @@ test("existing incompatible metadata and duplicate IDs block mutations", async (
     /Duplicate/,
   );
 });
+test("invalid payment rows are excluded from totals and block mutations", async () => {
+  const validPayment = makePayment();
+  const invalidRow = paymentToRow(makePayment());
+  invalidRow[3] = "";
+  const m = memory([readyHeader(), paymentToRow(validPayment), invalidRow]);
+  const result = await m.store.inspect();
+  assert.deepEqual(result.invalidRows, [3]);
+  assert.equal(result.trackingInitialized, true);
+  assert.equal(result.ready, false);
+  assert.deepEqual(
+    result.payments.map((payment) => payment.id),
+    [validPayment.id],
+  );
+  await assert.rejects(
+    m.store.create(paymentSchema.parse(valid), crypto.randomUUID()),
+    /invalid payment rows.*3/i,
+  );
+  await assert.rejects(m.store.initialize(), /invalid payment rows.*3/i);
+  assert.equal(m.writes.length, 0);
+});
 test("currency totals distinguish requested and completed amounts", () => {
   const p = [
     makePayment(),

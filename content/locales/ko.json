@@ -1267,5 +1267,10 @@
   "section film-section": "섹션 영화 섹션",
   "section film-section infosession-section": "섹션 영화 섹션 설명 세션 섹션",
   "strict-origin-when-cross-origin": "엄격한 출처-교차 출처",
-  "video/mp4": "비디오/mp4"
+  "video/mp4": "비디오/mp4",
+  "Payment Request sheet rows requiring attention:": "주의가 필요한 지불 요청 시트 행:",
+  "Payment sheet needs attention": "결제 명세서에 주의가 필요합니다.",
+  "These rows are excluded from dashboard totals because required payment details are missing or invalid. Correct them in Google Sheets; adding, editing, and completing payments is paused until then.": "필수 결제 세부정보가 누락되었거나 유효하지 않아 대시보드 총액에서 이 행이 제외되었습니다. Google Sheets에서 수정하세요. 그때까지는 결제 추가, 편집, 완료가 일시 중지됩니다.",
+  "@/lib/payment-diagnostics": "@/lib/결제-진단",
+  "payment-dashboard-load-failed": "결제-대시보드-로드 실패"
 }

@@ -1267,5 +1267,10 @@
   "section film-section": "section film-section",
   "section film-section infosession-section": "section film-section infosession-section",
   "strict-origin-when-cross-origin": "origine stricte en cas d'origine croisée",
-  "video/mp4": "vidéo/mp4"
+  "video/mp4": "vidéo/mp4",
+  "Payment Request sheet rows requiring attention:": "Lignes de la feuille de demande de paiement nécessitant une attention particulière :",
+  "Payment sheet needs attention": "La feuille de paiement nécessite une attention particulière",
+  "These rows are excluded from dashboard totals because required payment details are missing or invalid. Correct them in Google Sheets; adding, editing, and completing payments is paused until then.": "Ces lignes sont exclues des totaux du tableau de bord car les détails de paiement requis sont manquants ou non valides. Corrigez-les dans Google Sheets ; l'ajout, la modification et la réalisation des paiements sont suspendus jusque-là.",
+  "@/lib/payment-diagnostics": "@/lib/payment-diagnostics",
+  "payment-dashboard-load-failed": "échec du chargement du tableau de bord de paiement"
 }

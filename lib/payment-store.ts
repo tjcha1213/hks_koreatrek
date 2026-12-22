@@ -30,23 +30,42 @@ export function createPaymentStore(
         "Expected the Payment Request template headers in A1:L1.",
       );
     const audit = rows[0]?.slice(17, 25) || [];
-    const ready = AUDIT_HEADERS.every((h, i) => audit[i] === h);
-    if (!ready && audit.some((v) => v !== "" && v != null))
+    const trackingInitialized = AUDIT_HEADERS.every((h, i) => audit[i] === h);
+    if (!trackingInitialized && audit.some((v) => v !== "" && v != null))
       throw new Error(
         "R:Y contains other data. Use a dedicated copy of the template.",
       );
-    const payments = rows
-      .slice(1)
-      .flatMap((r, i) => (isRequestRow(r) ? [rowToPayment(r, i + 2)] : []));
+    const payments: Payment[] = [];
+    const invalidRows: number[] = [];
+    for (const [index, row] of rows.slice(1).entries()) {
+      if (!isRequestRow(row)) continue;
+      try {
+        payments.push(rowToPayment(row, index + 2));
+      } catch {
+        invalidRows.push(index + 2);
+      }
+    }
     const ids = payments.map((p) => p.id).filter(Boolean);
     if (new Set(ids).size !== ids.length)
       throw new Error(
         "Duplicate record IDs found. Resolve them before continuing.",
       );
-    return { payments, ready: ready && payments.every((p) => p.id) };
+    return {
+      payments,
+      invalidRows,
+      trackingInitialized,
+      ready:
+        trackingInitialized &&
+        invalidRows.length === 0 &&
+        payments.every((p) => p.id),
+    };
   }
   async function requireReady() {
     const s = await inspect();
+    if (s.invalidRows.length)
+      throw new Error(
+        `Fix invalid payment rows before saving: ${s.invalidRows.join(", ")}.`,
+      );
     if (!s.ready) throw new Error("Initialize the template before saving.");
     return s;
   }
@@ -54,6 +73,10 @@ export function createPaymentStore(
     inspect,
     async initialize() {
       const s = await inspect();
+      if (s.invalidRows.length)
+        throw new Error(
+          `Fix invalid payment rows before initializing: ${s.invalidRows.join(", ")}.`,
+        );
       const stamp = now();
       const updates: CellWrite[] = [
         { range: "R1:Y1", values: [AUDIT_HEADERS] },

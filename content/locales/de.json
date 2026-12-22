@@ -1267,5 +1267,10 @@
   "section film-section": "Abschnitt Film-Abschnitt",
   "section film-section infosession-section": "Abschnitt Film-Abschnitt Infosession-Abschnitt",
   "strict-origin-when-cross-origin": "Strikter Ursprung bei Cross-Origin",
-  "video/mp4": "Video/mp4"
+  "video/mp4": "Video/mp4",
+  "Payment Request sheet rows requiring attention:": "Zeilen im Zahlungsanforderungsblatt, die Aufmerksamkeit erfordern:",
+  "Payment sheet needs attention": "Zahlungsblatt erfordert Aufmerksamkeit",
+  "These rows are excluded from dashboard totals because required payment details are missing or invalid. Correct them in Google Sheets; adding, editing, and completing payments is paused until then.": "Diese Zeilen werden von den Dashboard-Gesamtsummen ausgeschlossen, da erforderliche Zahlungsdetails fehlen oder ungültig sind. Korrigieren Sie sie in Google Sheets; Das Hinzufügen, Bearbeiten und Abschließen von Zahlungen wird bis dahin unterbrochen.",
+  "payment-dashboard-load-failed": "Laden des Zahlungs-Dashboards fehlgeschlagen",
+  "@/lib/payment-diagnostics": "@/lib/zahlungsdiagnose"
 }

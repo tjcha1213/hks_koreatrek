@@ -1267,5 +1267,10 @@
   "section film-section": "раздел фильм-раздел",
   "section film-section infosession-section": "раздел раздел фильма раздел информации сеанса",
   "strict-origin-when-cross-origin": "строгое происхождение при перекрестном происхождении",
-  "video/mp4": "видео/mp4"
+  "video/mp4": "видео/mp4",
+  "Payment Request sheet rows requiring attention:": "Строки листа запроса платежа, требующие внимания:",
+  "Payment sheet needs attention": "Платежный лист требует внимания",
+  "These rows are excluded from dashboard totals because required payment details are missing or invalid. Correct them in Google Sheets; adding, editing, and completing payments is paused until then.": "Эти строки исключены из итоговых показателей информационной панели, поскольку необходимые платежные реквизиты отсутствуют или недействительны. Исправьте их в Google Sheets; до этого момента добавление, редактирование и завершение платежей приостановлено.",
+  "@/lib/payment-diagnostics": "@/lib/pay-diagnostics",
+  "payment-dashboard-load-failed": "Ошибка загрузки панели управления платежами"
 }

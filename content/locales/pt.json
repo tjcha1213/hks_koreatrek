@@ -1267,5 +1267,10 @@
   "film-player": "reprodutor de filmes",
   "infosession": "sessão de informações",
   "lazy": "preguiçoso",
-  "metadata": "metadados"
+  "metadata": "metadados",
+  "Payment sheet needs attention": "Folha de pagamento precisa de atenção",
+  "Payment Request sheet rows requiring attention:": "Linhas da planilha Solicitação de pagamento que requerem atenção:",
+  "These rows are excluded from dashboard totals because required payment details are missing or invalid. Correct them in Google Sheets; adding, editing, and completing payments is paused until then.": "Essas linhas são excluídas dos totais do painel porque os detalhes de pagamento obrigatórios estão ausentes ou são inválidos. Corrija-os no Planilhas Google; adicionar, editar e concluir pagamentos está pausado até então.",
+  "@/lib/payment-diagnostics": "@/lib/diagnóstico de pagamento",
+  "payment-dashboard-load-failed": "falha no carregamento do painel de pagamento"
 }
