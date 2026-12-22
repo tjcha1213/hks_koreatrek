@@ -202,6 +202,33 @@ export async function applyConfirmedPaymentRepairs() {
     ...(await diagnoseInvalidPaymentRows()),
   };
 }
+
+export async function removeAmountlessPaymentRow11() {
+  const rows = await paymentMaintenanceRows();
+  if (!isCurrentPaymentLayout(rows[0]))
+    throw new Error("Payment layout changed. No rows were updated.");
+  const row = rows[10] || [];
+  let diagnostic: ReturnType<typeof paymentLoadDiagnostic> | undefined;
+  try {
+    rowToPayment(row, 11);
+  } catch (error) {
+    diagnostic = paymentLoadDiagnostic(error);
+  }
+  if (
+    !isRequestRow(row) ||
+    diagnostic?.code !== "invalid_payment_row" ||
+    diagnostic.issue !== "amount_missing"
+  )
+    throw new Error("Row 11 changed. No rows were removed.");
+  await sheetRequest("/values:batchUpdate", "POST", {
+    valueInputOption: "RAW",
+    data: paymentRowWrites(11, []).map((update) => ({
+      ...update,
+      range: `${quotedTab()}!${update.range}`,
+    })),
+  });
+  return { removedRows: [11], ...(await diagnoseInvalidPaymentRows()) };
+}
 export async function initializePaymentLog() {
   return (await store()).initialize();
 }

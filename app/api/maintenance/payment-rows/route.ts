@@ -3,6 +3,7 @@ import {
   applyConfirmedPaymentRepairs,
   diagnoseInvalidPaymentRows,
   fillMissingPaymentAccountTypes,
+  removeAmountlessPaymentRow11,
 } from "@/lib/sheets";
 
 export const dynamic = "force-dynamic";
@@ -25,10 +26,12 @@ export async function POST(request: Request) {
   if (!authorized(request)) return new Response("Not found", { status: 404 });
   const body = await request.json().catch(() => null);
   return Response.json(
-    body?.action === "apply-confirmed-repairs"
-      ? await applyConfirmedPaymentRepairs()
-      : body?.action === "fill-missing-account-types"
-        ? await fillMissingPaymentAccountTypes()
-        : await diagnoseInvalidPaymentRows(),
+    body?.action === "remove-amountless-row-11"
+      ? await removeAmountlessPaymentRow11()
+      : body?.action === "apply-confirmed-repairs"
+        ? await applyConfirmedPaymentRepairs()
+        : body?.action === "fill-missing-account-types"
+          ? await fillMissingPaymentAccountTypes()
+          : await diagnoseInvalidPaymentRows(),
   );
 }
