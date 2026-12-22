@@ -9,7 +9,11 @@ import {
   mergeWebsitePayment,
 } from "../lib/payment-privacy";
 import { PRIVATE_PAYMENT_FIELDS } from "../lib/payment-view";
-import { paymentSchema, type Payment } from "../lib/payment-schema";
+import {
+  paymentSchema,
+  paymentVersion,
+  type Payment,
+} from "../lib/payment-schema";
 import { exportPaymentCsv } from "../lib/payment-export";
 
 const payment: Payment = {
@@ -89,9 +93,12 @@ test("private replacements are explicit while visible notes can be cleared", () 
   assert.equal(merged.accountNumber, payment.accountNumber);
   assert.throws(() => mergeWebsitePayment(payment, payment, ["status"]));
 });
-test("opaque versions reject stale edits and deletions and survive row moves", () => {
+test("opaque versions resolve before mutations, reject stale data, and survive row moves", () => {
   const version = websitePaymentVersion(payment);
-  assert.equal(resolveWebsitePayment([payment], payment.id, version), payment);
+  const resolved = resolveWebsitePayment([payment], payment.id, version);
+  assert.equal(resolved, payment);
+  assert.equal(paymentVersion(resolved), paymentVersion(payment));
+  assert.notEqual(version, paymentVersion(payment));
   assert.equal(websitePaymentVersion({ ...payment, rowNumber: 99 }), version);
   assert.throws(
     () =>

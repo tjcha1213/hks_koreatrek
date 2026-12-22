@@ -194,6 +194,13 @@ export async function reopenPayment(id: string, version: string) {
   const paymentStore = await store();
   return withPaymentWriteLock(
     `${process.env.GOOGLE_SHEET_ID}:${tabName()}`,
-    async () => paymentStore.reopen(id, version),
+    async () => {
+      const payment = resolveWebsitePayment(
+        (await paymentStore.inspect()).payments,
+        id,
+        version,
+      );
+      return paymentStore.reopen(id, paymentVersion(payment));
+    },
   );
 }
