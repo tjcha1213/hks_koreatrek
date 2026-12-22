@@ -174,13 +174,15 @@ async function Dashboard() {
         </div>
       )}
       {!log.ready && log.invalidRows.length === 0 && (
-        <div className="alert">
-          <h3>{t("Enable payment tracking")}</h3>
-          <p>
-            {t(
-              "Prepare the spreadsheet’s audit columns to add requests and record completion. Original template fields remain unchanged.",
-            )}
-          </p>
+        <div className="alert tracking-setup">
+          <div>
+            <h3>{t("Enable payment tracking")}</h3>
+            <p>
+              {t(
+                "Prepare the spreadsheet’s audit columns to add requests and record completion. Original template fields remain unchanged.",
+              )}
+            </p>
+          </div>
           <InitializeButton />
         </div>
       )}
