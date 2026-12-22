@@ -1,5 +1,6 @@
 import { mergeWebsitePayment, resolveWebsitePayment } from "./payment-privacy";
 import { paymentVersion } from "./payment-schema";
+import { isRequestRow, rowToPayment } from "./payment-schema";
 import { TEMPLATE_HEADERS } from "./payment-schema";
 const isCurrentPaymentLayout = (header: Cell[] = []) =>
   TEMPLATE_HEADERS.every((value, i) => header[i] === value);
@@ -115,6 +116,69 @@ async function store() {
 }
 export async function getPaymentLog() {
   return (await store()).inspect();
+}
+
+async function maintenancePaymentRows() {
+  const result = await sheetRequest<{ values?: Cell[][] }>(
+    `/values/${encodeURIComponent(quotedTab() + "!A:Y")}?valueRenderOption=UNFORMATTED_VALUE&dateTimeRenderOption=SERIAL_NUMBER`,
+  );
+  return result.values || [];
+}
+
+const present = (value: Cell | undefined) =>
+  value !== "" && value !== null && value !== undefined;
+
+export async function movePaymentRow14To11() {
+  const rows = await maintenancePaymentRows();
+  if (!isCurrentPaymentLayout(rows[0]))
+    throw new Error("Payment layout changed. No rows were moved.");
+  const source = rows[13] || [];
+  const destination = rows[10] || [];
+  const recordColumns = [
+    ...Array.from({ length: 12 }, (_, index) => index),
+    ...Array.from({ length: 8 }, (_, index) => index + 17),
+  ];
+  if (recordColumns.some((index) => present(destination[index])))
+    throw new Error("Row 11 is no longer empty. No rows were moved.");
+  if (!isRequestRow(source))
+    throw new Error("Row 14 is no longer a payment row. No rows were moved.");
+  const sourcePayment = rowToPayment(source, 14);
+  const values = (start: number, length: number) =>
+    Array.from({ length }, (_, index) => source[start + index] ?? "");
+  await sheetRequest("/values:batchUpdate", "POST", {
+    valueInputOption: "RAW",
+    data: [
+      {
+        range: `${quotedTab()}!A11:L11`,
+        values: [values(0, 12)],
+      },
+      {
+        range: `${quotedTab()}!R11:Y11`,
+        values: [values(17, 8)],
+      },
+      {
+        range: `${quotedTab()}!A14:L14`,
+        values: [Array(12).fill("")],
+      },
+      {
+        range: `${quotedTab()}!R14:Y14`,
+        values: [Array(8).fill("")],
+      },
+    ],
+  });
+  const updatedRows = await maintenancePaymentRows();
+  const movedPayment = rowToPayment(updatedRows[10] || [], 11);
+  const sourceCleared = recordColumns.every(
+    (index) => !present((updatedRows[13] || [])[index]),
+  );
+  if (movedPayment.id !== sourcePayment.id || !sourceCleared)
+    throw new Error("The row move could not be verified.");
+  return {
+    movedFrom: 14,
+    movedTo: 11,
+    destinationVerified: true,
+    sourceCleared: true,
+  };
 }
 export async function initializePaymentLog() {
   return (await store()).initialize();
