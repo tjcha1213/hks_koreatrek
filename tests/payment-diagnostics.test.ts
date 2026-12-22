@@ -11,9 +11,15 @@ test("payment load diagnostics classify structural failures without sheet data",
   );
   assert.deepEqual(
     paymentLoadDiagnostic(
-      new Error("Payment Request row 17: Account number is required."),
+      new Error(
+        "Payment Request row 17: Account number or payment identifier is required.",
+      ),
     ),
-    { code: "invalid_payment_row", row: 17 },
+    {
+      code: "invalid_payment_row",
+      row: 17,
+      issue: "account_number_missing",
+    },
   );
   assert.deepEqual(
     paymentLoadDiagnostic(
