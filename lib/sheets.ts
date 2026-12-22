@@ -118,20 +118,53 @@ export async function getPaymentLog() {
   return (await store()).inspect();
 }
 
-export async function diagnoseInvalidPaymentRows() {
+async function paymentMaintenanceRows() {
   const result = await sheetRequest<{ values?: Cell[][] }>(
     `/values/${encodeURIComponent(quotedTab() + "!A:Y")}?valueRenderOption=UNFORMATTED_VALUE&dateTimeRenderOption=SERIAL_NUMBER`,
   );
+  return result.values || [];
+}
+
+export async function diagnoseInvalidPaymentRows() {
+  const rows = await paymentMaintenanceRows();
   const invalidRows: ReturnType<typeof paymentLoadDiagnostic>[] = [];
-  for (const [index, row] of (result.values || []).slice(1).entries()) {
+  const rowsWithBothAmounts: number[] = [];
+  for (const [index, row] of rows.slice(1).entries()) {
     if (!isRequestRow(row)) continue;
+    if (row[5] !== "" && row[5] != null && row[6] !== "" && row[6] != null)
+      rowsWithBothAmounts.push(index + 2);
     try {
       rowToPayment(row, index + 2);
     } catch (error) {
       invalidRows.push(paymentLoadDiagnostic(error));
     }
   }
-  return invalidRows;
+  return { invalidRows, rowsWithBothAmounts };
+}
+
+export async function fillMissingPaymentAccountTypes() {
+  const rows = await paymentMaintenanceRows();
+  if (!isCurrentPaymentLayout(rows[0]))
+    throw new Error("Payment layout changed. No rows were updated.");
+  const rowNumbers: number[] = [];
+  for (const [index, row] of rows.slice(1).entries()) {
+    if (!isRequestRow(row) || (row[2] !== "" && row[2] != null)) continue;
+    try {
+      rowToPayment(row, index + 2);
+    } catch (error) {
+      if (paymentLoadDiagnostic(error).issue === "account_type_missing")
+        rowNumbers.push(index + 2);
+    }
+  }
+  if (rowNumbers.length)
+    await sheetRequest("/values:batchUpdate", "POST", {
+      valueInputOption: "RAW",
+      data: rowNumbers.map((rowNumber) => ({
+        range: `${quotedTab()}!C${rowNumber}`,
+        values: [["?"]],
+      })),
+    });
+  return { updatedRows: rowNumbers, ...(await diagnoseInvalidPaymentRows()) };
 }
 export async function initializePaymentLog() {
   return (await store()).initialize();

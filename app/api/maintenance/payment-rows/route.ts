@@ -1,5 +1,8 @@
 import { timingSafeEqual } from "node:crypto";
-import { diagnoseInvalidPaymentRows } from "@/lib/sheets";
+import {
+  diagnoseInvalidPaymentRows,
+  fillMissingPaymentAccountTypes,
+} from "@/lib/sheets";
 
 export const dynamic = "force-dynamic";
 
@@ -19,5 +22,10 @@ function authorized(request: Request) {
 
 export async function POST(request: Request) {
   if (!authorized(request)) return new Response("Not found", { status: 404 });
-  return Response.json({ invalidRows: await diagnoseInvalidPaymentRows() });
+  const body = await request.json().catch(() => null);
+  return Response.json(
+    body?.action === "fill-missing-account-types"
+      ? await fillMissingPaymentAccountTypes()
+      : await diagnoseInvalidPaymentRows(),
+  );
 }
