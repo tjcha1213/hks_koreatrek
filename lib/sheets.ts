@@ -166,6 +166,42 @@ export async function fillMissingPaymentAccountTypes() {
     });
   return { updatedRows: rowNumbers, ...(await diagnoseInvalidPaymentRows()) };
 }
+
+export async function applyConfirmedPaymentRepairs() {
+  const rows = await paymentMaintenanceRows();
+  if (!isCurrentPaymentLayout(rows[0]))
+    throw new Error("Payment layout changed. No rows were updated.");
+  for (const rowNumber of [10, 11, 14]) {
+    const row = rows[rowNumber - 1] || [];
+    if (row[3] !== "" && row[3] != null)
+      throw new Error(
+        `Row ${rowNumber} account number changed. No rows were updated.`,
+      );
+  }
+  const row10 = rows[9] || [];
+  if (
+    row10[5] === "" ||
+    row10[5] == null ||
+    row10[6] === "" ||
+    row10[6] == null
+  )
+    throw new Error("Row 10 amounts changed. No rows were updated.");
+  await sheetRequest("/values:batchUpdate", "POST", {
+    valueInputOption: "RAW",
+    data: [
+      ...[10, 11, 14].map((rowNumber) => ({
+        range: `${quotedTab()}!D${rowNumber}`,
+        values: [["?"]],
+      })),
+      { range: `${quotedTab()}!F10`, values: [[""]] },
+    ],
+  });
+  return {
+    updatedAccountNumberRows: [10, 11, 14],
+    clearedUsdRows: [10],
+    ...(await diagnoseInvalidPaymentRows()),
+  };
+}
 export async function initializePaymentLog() {
   return (await store()).initialize();
 }

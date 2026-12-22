@@ -1,5 +1,6 @@
 import { timingSafeEqual } from "node:crypto";
 import {
+  applyConfirmedPaymentRepairs,
   diagnoseInvalidPaymentRows,
   fillMissingPaymentAccountTypes,
 } from "@/lib/sheets";
@@ -24,8 +25,10 @@ export async function POST(request: Request) {
   if (!authorized(request)) return new Response("Not found", { status: 404 });
   const body = await request.json().catch(() => null);
   return Response.json(
-    body?.action === "fill-missing-account-types"
-      ? await fillMissingPaymentAccountTypes()
-      : await diagnoseInvalidPaymentRows(),
+    body?.action === "apply-confirmed-repairs"
+      ? await applyConfirmedPaymentRepairs()
+      : body?.action === "fill-missing-account-types"
+        ? await fillMissingPaymentAccountTypes()
+        : await diagnoseInvalidPaymentRows(),
   );
 }
