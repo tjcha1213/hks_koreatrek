@@ -1,5 +1,5 @@
 import { mergeWebsitePayment, resolveWebsitePayment } from "./payment-privacy";
-import { isRequestRow, paymentVersion, rowToPayment } from "./payment-schema";
+import { paymentVersion } from "./payment-schema";
 import { TEMPLATE_HEADERS } from "./payment-schema";
 const isCurrentPaymentLayout = (header: Cell[] = []) =>
   TEMPLATE_HEADERS.every((value, i) => header[i] === value);
@@ -115,56 +115,6 @@ async function store() {
 }
 export async function getPaymentLog() {
   return (await store()).inspect();
-}
-
-async function maintenancePaymentRows() {
-  const result = await sheetRequest<{ values?: Cell[][] }>(
-    `/values/${encodeURIComponent(quotedTab() + "!A:Y")}?valueRenderOption=UNFORMATTED_VALUE&dateTimeRenderOption=SERIAL_NUMBER`,
-  );
-  return result.values || [];
-}
-
-export async function moveRow14AmountToKrw() {
-  const rows = await maintenancePaymentRows();
-  if (!isCurrentPaymentLayout(rows[0]))
-    throw new Error("Payment layout changed. No cells were updated.");
-  const row14 = rows[13] || [];
-  const usdPresent = row14[5] !== "" && row14[5] != null;
-  const krwPresent = row14[6] !== "" && row14[6] != null;
-  if (usdPresent && !krwPresent)
-    await sheetRequest("/values:batchUpdate", "POST", {
-      valueInputOption: "RAW",
-      data: [
-        {
-          range: `${quotedTab()}!F14:G14`,
-          values: [["", row14[5]]],
-        },
-      ],
-    });
-  else if (usdPresent || !krwPresent)
-    throw new Error("Row 14 amounts changed. No cells were updated.");
-
-  const updatedRows = await maintenancePaymentRows();
-  const invalidRows: number[] = [];
-  const rowsWithBothAmounts: number[] = [];
-  for (const [index, row] of updatedRows.slice(1).entries()) {
-    if (!isRequestRow(row)) continue;
-    if (row[5] !== "" && row[5] != null && row[6] !== "" && row[6] != null)
-      rowsWithBothAmounts.push(index + 2);
-    try {
-      rowToPayment(row, index + 2);
-    } catch {
-      invalidRows.push(index + 2);
-    }
-  }
-  const updatedRow14 = updatedRows[13] || [];
-  return {
-    movedRows: [14],
-    row14UsdPresent: updatedRow14[5] !== "" && updatedRow14[5] != null,
-    row14KrwPresent: updatedRow14[6] !== "" && updatedRow14[6] != null,
-    invalidRows,
-    rowsWithBothAmounts,
-  };
 }
 export async function initializePaymentLog() {
   return (await store()).initialize();
