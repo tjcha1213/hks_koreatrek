@@ -1,5 +1,5 @@
 import { mergeWebsitePayment, resolveWebsitePayment } from "./payment-privacy";
-import { paymentVersion } from "./payment-schema";
+import { isRequestRow, rowToPayment, paymentVersion } from "./payment-schema";
 import { TEMPLATE_HEADERS } from "./payment-schema";
 const isCurrentPaymentLayout = (header: Cell[] = []) =>
   TEMPLATE_HEADERS.every((value, i) => header[i] === value);
@@ -8,6 +8,7 @@ import { GoogleAuth } from "google-auth-library";
 import { requireOrganizer } from "./organizer";
 import { createPaymentStore, type CellWrite } from "./payment-store";
 import type { Cell, PaymentInput } from "./payment-schema";
+import { paymentLoadDiagnostic } from "./payment-diagnostics";
 import {
   firstAvailablePaymentRow,
   paymentRowWrites,
@@ -115,6 +116,22 @@ async function store() {
 }
 export async function getPaymentLog() {
   return (await store()).inspect();
+}
+
+export async function diagnoseInvalidPaymentRows() {
+  const result = await sheetRequest<{ values?: Cell[][] }>(
+    `/values/${encodeURIComponent(quotedTab() + "!A:Y")}?valueRenderOption=UNFORMATTED_VALUE&dateTimeRenderOption=SERIAL_NUMBER`,
+  );
+  const invalidRows: ReturnType<typeof paymentLoadDiagnostic>[] = [];
+  for (const [index, row] of (result.values || []).slice(1).entries()) {
+    if (!isRequestRow(row)) continue;
+    try {
+      rowToPayment(row, index + 2);
+    } catch (error) {
+      invalidRows.push(paymentLoadDiagnostic(error));
+    }
+  }
+  return invalidRows;
 }
 export async function initializePaymentLog() {
   return (await store()).initialize();
