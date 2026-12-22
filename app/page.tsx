@@ -89,6 +89,45 @@ export default function Home() {
             <ArrowRight size={15} />
           </a>
         </div>
+        <section
+          id="infosession"
+          className="section film-section infosession-section"
+        >
+          <div className="film-copy">
+            <span className="eyebrow">{t("KOREA TREK 2027")}</span>
+            <h2>{t("Watch the info session.")}</h2>
+            <p>
+              {t(
+                "Get an overview of the 2027 Korea Trek, including the journey, program, and what participants can expect.",
+              )}
+            </p>
+            <a
+              className="film-link"
+              href="/videos/korea-trek-infosession.mp4"
+              target="_blank"
+              rel="noreferrer"
+            >
+              {t("Open the recording")}
+              <ArrowUpRight size={16} aria-hidden="true" />
+            </a>
+          </div>
+          <div className="film-player">
+            <video
+              controls
+              preload="metadata"
+              playsInline
+              aria-label={t("Korea Trek 2027 information session recording")}
+            >
+              <source
+                src="/videos/korea-trek-infosession.mp4"
+                type="video/mp4"
+              />
+              {t(
+                "Your browser does not support embedded video. Use the open recording link to watch it.",
+              )}
+            </video>
+          </div>
+        </section>
         <section id="film" className="section film-section">
           <div className="film-copy">
             <span className="eyebrow">{t("A LOOK BACK")}</span>
