@@ -1,5 +1,5 @@
 import { mergeWebsitePayment, resolveWebsitePayment } from "./payment-privacy";
-import { isRequestRow, rowToPayment, paymentVersion } from "./payment-schema";
+import { paymentVersion } from "./payment-schema";
 import { TEMPLATE_HEADERS } from "./payment-schema";
 const isCurrentPaymentLayout = (header: Cell[] = []) =>
   TEMPLATE_HEADERS.every((value, i) => header[i] === value);
@@ -8,7 +8,6 @@ import { GoogleAuth } from "google-auth-library";
 import { requireOrganizer } from "./organizer";
 import { createPaymentStore, type CellWrite } from "./payment-store";
 import type { Cell, PaymentInput } from "./payment-schema";
-import { paymentLoadDiagnostic } from "./payment-diagnostics";
 import {
   firstAvailablePaymentRow,
   paymentRowWrites,
@@ -116,118 +115,6 @@ async function store() {
 }
 export async function getPaymentLog() {
   return (await store()).inspect();
-}
-
-async function paymentMaintenanceRows() {
-  const result = await sheetRequest<{ values?: Cell[][] }>(
-    `/values/${encodeURIComponent(quotedTab() + "!A:Y")}?valueRenderOption=UNFORMATTED_VALUE&dateTimeRenderOption=SERIAL_NUMBER`,
-  );
-  return result.values || [];
-}
-
-export async function diagnoseInvalidPaymentRows() {
-  const rows = await paymentMaintenanceRows();
-  const invalidRows: ReturnType<typeof paymentLoadDiagnostic>[] = [];
-  const rowsWithBothAmounts: number[] = [];
-  for (const [index, row] of rows.slice(1).entries()) {
-    if (!isRequestRow(row)) continue;
-    if (row[5] !== "" && row[5] != null && row[6] !== "" && row[6] != null)
-      rowsWithBothAmounts.push(index + 2);
-    try {
-      rowToPayment(row, index + 2);
-    } catch (error) {
-      invalidRows.push(paymentLoadDiagnostic(error));
-    }
-  }
-  return { invalidRows, rowsWithBothAmounts };
-}
-
-export async function fillMissingPaymentAccountTypes() {
-  const rows = await paymentMaintenanceRows();
-  if (!isCurrentPaymentLayout(rows[0]))
-    throw new Error("Payment layout changed. No rows were updated.");
-  const rowNumbers: number[] = [];
-  for (const [index, row] of rows.slice(1).entries()) {
-    if (!isRequestRow(row) || (row[2] !== "" && row[2] != null)) continue;
-    try {
-      rowToPayment(row, index + 2);
-    } catch (error) {
-      if (paymentLoadDiagnostic(error).issue === "account_type_missing")
-        rowNumbers.push(index + 2);
-    }
-  }
-  if (rowNumbers.length)
-    await sheetRequest("/values:batchUpdate", "POST", {
-      valueInputOption: "RAW",
-      data: rowNumbers.map((rowNumber) => ({
-        range: `${quotedTab()}!C${rowNumber}`,
-        values: [["?"]],
-      })),
-    });
-  return { updatedRows: rowNumbers, ...(await diagnoseInvalidPaymentRows()) };
-}
-
-export async function applyConfirmedPaymentRepairs() {
-  const rows = await paymentMaintenanceRows();
-  if (!isCurrentPaymentLayout(rows[0]))
-    throw new Error("Payment layout changed. No rows were updated.");
-  for (const rowNumber of [10, 11, 14]) {
-    const row = rows[rowNumber - 1] || [];
-    if (row[3] !== "" && row[3] != null)
-      throw new Error(
-        `Row ${rowNumber} account number changed. No rows were updated.`,
-      );
-  }
-  const row10 = rows[9] || [];
-  if (
-    row10[5] === "" ||
-    row10[5] == null ||
-    row10[6] === "" ||
-    row10[6] == null
-  )
-    throw new Error("Row 10 amounts changed. No rows were updated.");
-  await sheetRequest("/values:batchUpdate", "POST", {
-    valueInputOption: "RAW",
-    data: [
-      ...[10, 11, 14].map((rowNumber) => ({
-        range: `${quotedTab()}!D${rowNumber}`,
-        values: [["?"]],
-      })),
-      { range: `${quotedTab()}!F10`, values: [[""]] },
-    ],
-  });
-  return {
-    updatedAccountNumberRows: [10, 11, 14],
-    clearedUsdRows: [10],
-    ...(await diagnoseInvalidPaymentRows()),
-  };
-}
-
-export async function removeAmountlessPaymentRow11() {
-  const rows = await paymentMaintenanceRows();
-  if (!isCurrentPaymentLayout(rows[0]))
-    throw new Error("Payment layout changed. No rows were updated.");
-  const row = rows[10] || [];
-  let diagnostic: ReturnType<typeof paymentLoadDiagnostic> | undefined;
-  try {
-    rowToPayment(row, 11);
-  } catch (error) {
-    diagnostic = paymentLoadDiagnostic(error);
-  }
-  if (
-    !isRequestRow(row) ||
-    diagnostic?.code !== "invalid_payment_row" ||
-    diagnostic.issue !== "amount_missing"
-  )
-    throw new Error("Row 11 changed. No rows were removed.");
-  await sheetRequest("/values:batchUpdate", "POST", {
-    valueInputOption: "RAW",
-    data: paymentRowWrites(11, []).map((update) => ({
-      ...update,
-      range: `${quotedTab()}!${update.range}`,
-    })),
-  });
-  return { removedRows: [11], ...(await diagnoseInvalidPaymentRows()) };
 }
 export async function initializePaymentLog() {
   return (await store()).initialize();
