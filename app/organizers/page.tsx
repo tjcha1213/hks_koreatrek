@@ -14,6 +14,7 @@ import { login, logout } from "./actions";
 import { InitializeButton } from "@/components/payment-form";
 import { PaymentDashboard } from "@/components/payment-dashboard";
 import { koreaDate } from "@/lib/payment-dashboard";
+import { paymentLoadDiagnostic } from "@/lib/payment-diagnostics";
 export const dynamic = "force-dynamic";
 export default async function Organizers({
   searchParams,
@@ -142,7 +143,11 @@ async function Dashboard() {
   let log: Awaited<ReturnType<typeof getPaymentLog>>;
   try {
     log = await getPaymentLog();
-  } catch {
+  } catch (error) {
+    console.error(
+      "payment-dashboard-load-failed",
+      paymentLoadDiagnostic(error),
+    );
     return (
       <div className="alert" role="alert">
         {t(
