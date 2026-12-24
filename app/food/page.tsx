@@ -36,6 +36,22 @@ export default function FoodPage() {
               <h3>{t(f.title)}</h3>
               <p className="guide-affiliation">{t(f.when)}</p>
               <p>{t(f.description)}</p>
+              {f.links.length > 0 && (
+                <div className="guide-link-row">
+                  {f.links.map((link) => (
+                    <a
+                      className="guide-text-link"
+                      href={link.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      key={link.url}
+                    >
+                      {t(`${link.label} `)}
+                      <ArrowUpRight size={15} />
+                    </a>
+                  ))}
+                </div>
+              )}
               <div className="guide-card-bottom">{t(f.note)}</div>
             </article>
           ))}

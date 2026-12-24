@@ -52,6 +52,20 @@ export default function ActivitiesPage() {
                       <ArrowUpRight size={15} />
                     </a>
                   )}
+                  <div className="guide-link-row">
+                    {a.links.map((link) => (
+                      <a
+                        className="guide-text-link"
+                        href={link.url}
+                        target="_blank"
+                        rel="noreferrer"
+                        key={link.url}
+                      >
+                        {t(`${link.label} `)}
+                        <ArrowUpRight size={15} />
+                      </a>
+                    ))}
+                  </div>
                 </div>
               </article>
             );

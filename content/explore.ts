@@ -52,6 +52,8 @@ export const plannedPeople = [
     when: "January 4 · Seoul",
     description:
       "An HKS MPA ’85 alumnus and former Minister of Foreign Affairs, Park Jin brings the perspective of a career in diplomacy and public service. Our Seoul conversation connects the places on this journey with Korea’s role in the wider world. Bring your curiosity about international partnerships, regional security, and the choices facing a globally connected country.",
+    profileUrl: "https://www.mofa.go.kr/eng/wpge/m_5740/contents.do",
+    profileLabel: "Ministry of Foreign Affairs profile",
   },
   {
     name: "Park Young-sun",
@@ -59,6 +61,9 @@ export const plannedPeople = [
     when: "January 6 · Seoul area",
     description:
       "A former Minister of SMEs and Startups, Park Young-sun worked as an MBC journalist and news anchor before entering public life. Her background spans the newsroom, government, and the world of entrepreneurs. The conversation adds a human perspective to our innovation day: how ideas reach the public, how businesses grow, and how policy shapes opportunity.",
+    profileUrl:
+      "https://www.rockefellerfoundation.org/profiles/young-sun-park/",
+    profileLabel: "Rockefeller Foundation biography",
   },
   {
     name: "HKS Alumni in Korea",
@@ -66,6 +71,8 @@ export const plannedPeople = [
     when: "January 6 · Evening · Tentative",
     description:
       "The tentative alumni dinner offers an evening with the Harvard Kennedy School community in Korea. Around the table, classroom connections can become conversations about careers, public service, and everyday life in the country. If confirmed, it will be a chance to exchange stories from Cambridge and build relationships that extend beyond the trek.",
+    profileUrl: "https://www.hks.harvard.edu/alumni",
+    profileLabel: "HKS Alumni community",
   },
   {
     name: "Kim Hyun-gyeom",
@@ -73,6 +80,8 @@ export const plannedPeople = [
     when: "January 7 · Busan",
     description:
       "Kim Hyun-gyeom founded Panstar Enterprise in 1990 and serves as chairman of Panstar Group. His company built passenger and freight networks linking Korea, Japan, and China, then reached a new milestone in 2026 when the Panstar Acro completed a 50-day trial round trip from Busan to Europe through the Northern Sea Route—the first such round trip by a Korean carrier’s container ship. Bring questions about maritime entrepreneurship, Arctic operations, safety, sustainability, and Busan’s changing role in global logistics.",
+    profileUrl: "https://www.panstar.co.kr/en/about/ceo",
+    profileLabel: "Panstar official profile",
   },
   {
     name: "Park Soo-Young",
@@ -80,8 +89,40 @@ export const plannedPeople = [
     when: "January 8 · Busan",
     description:
       "National Assembly member Park Soo-Young represents a Busan constituency and brings experience from both elected office and public administration. The conversation adds a local policy perspective to a day spanning the city’s coastline, history, memorial spaces, and markets. Bring questions about regional development, public leadership, and the relationship between Busan and national policy.",
+    profileUrl: "https://www.xn--bh3b03i2td.com/user/introduction.action",
+    profileLabel: "Official biography",
   },
 ];
+export const institutions = [
+  {
+    name: "Hanwha Aerospace",
+    date: "January 5",
+    description:
+      "Meet Hanwha Aerospace during a day connecting Korea’s industrial development with its security history. The visit offers a closer look at aerospace and defense technology before the group continues toward Paju and the DMZ.",
+    website: "https://www.hanwhaaerospace.com/eng/index.do",
+  },
+  {
+    name: "Samsung Innovation Museum",
+    date: "January 6",
+    description:
+      "Travel to Suwon to explore how electronics transformed daily life. Historical inventions, semiconductors, displays, and mobile technology connect the story of scientific discovery with the products we use every day.",
+    website: "https://www.samsunginnovationmuseum.com/",
+  },
+  {
+    name: "Naver AI",
+    date: "January 6",
+    description:
+      "Explore Korea’s digital economy through a visit to Naver AI. Bring questions about the relationship between artificial intelligence, online services, and the people who use them—a contemporary counterpart to the morning’s history of invention.",
+    website: "https://clova.ai/en",
+  },
+  {
+    name: "Panstar",
+    date: "January 7",
+    description:
+      "Begin with Panstar’s newest maritime milestone: in 2026, the Panstar Acro completed a 50-day trial round trip from Busan through the Northern Sea Route to European ports and back, the first such round trip by a Korean carrier’s container ship. Then explore the company’s established passenger, freight, cruise, and logistics businesses connecting Korea, Japan, and China, and continue the conversation over dinner.",
+    website: "https://www.panstar.co.kr/en",
+  },
+] as const;
 export const activities = [
   {
     title: "Explore royal Seoul and modern memory",
@@ -94,6 +135,13 @@ export const activities = [
     detail:
       "Wear comfortable shoes and warm layers for a full day on foot. Bukchon remains a residential neighborhood, and the prison museum is a memorial space, so move quietly and respectfully.",
     locationId: "gyeongbokgung",
+    links: [
+      { label: "Gyeongbokgung", url: "https://www.royalpalace.go.kr/eng/" },
+      {
+        label: "Seodaemun Prison History Hall",
+        url: "https://sphh.sscmc.or.kr/eng/",
+      },
+    ],
   },
   {
     title: "Explore Korea’s security history",
@@ -106,6 +154,16 @@ export const activities = [
     detail:
       "Follow the group’s meeting instructions and local photography guidance. The map uses Imjingak as a reference for the Paju area; use the organizer’s directions for the group’s actual meeting point.",
     locationId: "war-memorial",
+    links: [
+      {
+        label: "War Memorial of Korea",
+        url: "https://www.warmemo.or.kr:8443/Eng/index",
+      },
+      {
+        label: "Imjingak destination guide",
+        url: "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?menuSn=351&vcontsId=107397",
+      },
+    ],
   },
   {
     title: "Go inside the industry conversations",
@@ -118,6 +176,17 @@ export const activities = [
     detail:
       "Bring questions about how technological ideas become products, services, and industries. Follow each host’s guidance on photography and access during the visits.",
     locationId: "samsung",
+    links: [
+      {
+        label: "Hanwha Aerospace",
+        url: "https://www.hanwhaaerospace.com/eng/index.do",
+      },
+      {
+        label: "Samsung Innovation Museum",
+        url: "https://www.samsunginnovationmuseum.com/",
+      },
+      { label: "Naver AI", url: "https://clova.ai/en" },
+    ],
   },
   {
     title: "See sunrise on the Busan coast",
@@ -130,6 +199,16 @@ export const activities = [
     detail:
       "The waterfront can feel colder than the streets inland. Bring a windproof outer layer, keep your hands free for the walk, and leave time to enjoy the views.",
     locationId: "dongbaekseom",
+    links: [
+      {
+        label: "Haedong Yonggungsa",
+        url: "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=108618",
+      },
+      {
+        label: "Dongbaekseom",
+        url: "https://www.visitbusan.net/en/index.do?lang_cd=en&menuCd=DOM_000000302002001000&uc_seq=284",
+      },
+    ],
   },
   {
     title: "Explore Busan’s markets",
@@ -142,6 +221,16 @@ export const activities = [
     detail:
       "Look for the contrast between the enclosed shopping lanes and the open waterfront. Keep the group meeting point handy, and ask before photographing vendors at close range.",
     locationId: "jagalchi",
+    links: [
+      {
+        label: "Gukje Market",
+        url: "https://www.visitbusan.net/en/index.do?lang_cd=en&menuCd=DOM_000000301001001000&uc_seq=399",
+      },
+      {
+        label: "Jagalchi Market",
+        url: "https://www.visitbusan.net/index.do?contentsSid=22&lang_cd=en&uc_seq=412",
+      },
+    ],
   },
   {
     title: "Stay at Bulguksa",
@@ -154,6 +243,13 @@ export const activities = [
     detail:
       "Wear modest, comfortable clothing and follow the temple’s daily rhythm and photography guidance. Keep voices low around worship spaces and let the setting set the pace.",
     locationId: "bulguksa",
+    links: [
+      {
+        label: "UNESCO World Heritage",
+        url: "https://whc.unesco.org/en/list/736/",
+      },
+      { label: "Templestay", url: "https://eng.templestay.com/" },
+    ],
   },
   {
     title: "Close the trek together",
@@ -166,6 +262,12 @@ export const activities = [
     detail:
       "Keep the evening open for the group program and follow the organizing team’s final venue and timing instructions.",
     locationId: null,
+    links: [
+      {
+        label: "Haebangchon guide",
+        url: "https://english.visitseoul.net/area/Haebangchon-Shinheung-Market/ENP037951",
+      },
+    ],
   },
 ];
 export const foods = [
@@ -177,6 +279,12 @@ export const foods = [
     description:
       "Between the Park Jin conversation and the Changdeokgung visit, gather for lunch at Tosokchon Samgyetang near Gyeongbokgung. Operating since 1983 in a traditional hanok setting, the restaurant is known for samgyetang: a whole young chicken simmered with glutinous rice, ginseng, garlic, jujube, and other aromatics. Let the warming bowl provide a quiet pause between the day’s policy conversation and palace walk.",
     note: "The restaurant photo shows Tosokchon itself. Ask the organizing team about the group menu, dietary accommodations, and exact meeting time.",
+    links: [
+      {
+        label: "Restaurant guide",
+        url: "https://korean.visitseoul.net/restaurants/TosokchonSamgyetang/KOPywjsmm",
+      },
+    ],
   },
   {
     title: "Dinner at 탉",
@@ -186,6 +294,7 @@ export const foods = [
     description:
       "After the Park Jin conversation and Changdeokgung visit, gather for dinner at 탉 in Gangnam. Korean meals are as much about the shared table as the individual plate: contrasting flavors, conversation, and the pleasure of eating together. Use the evening to compare impressions of diplomacy, palace heritage, and contemporary Seoul while getting to know fellow travelers beyond the bus and meeting room.",
     note: "The photo illustrates Korean shared-table dining. Ask the team about the meal’s dishes and dietary arrangements.",
+    links: [],
   },
   {
     title: "Dinner with Panstar",
@@ -195,6 +304,7 @@ export const foods = [
     description:
       "Continue the Panstar company visit over dinner in Busan. The shared meal gives the group time to move beyond presentations and ask how maritime transportation, logistics, passenger travel, and the port shape the company’s work. It is also a first evening in Korea’s principal port city, offering a natural transition from the journey south to the following day’s coastal and historical program.",
     note: "Follow the organizing team’s venue details and share dietary requirements before the trek.",
+    links: [{ label: "Panstar", url: "https://www.panstar.co.kr/en" }],
   },
   {
     title: "Jagalchi’s seafood culture",
@@ -204,6 +314,12 @@ export const foods = [
     description:
       "At Jagalchi, the harbor and the dining table feel closely connected. Live and dried seafood, busy stalls, and the work of the market’s vendors reveal the rhythms of a port city. Explore with your eyes as well as your appetite: look at the variety of fish and shellfish, the ways they are displayed, and the conversations that animate the market.",
     note: "For individual food purchases, ask about the preparation, portion, and price before ordering.",
+    links: [
+      {
+        label: "Jagalchi Market guide",
+        url: "https://www.visitbusan.net/index.do?contentsSid=22&lang_cd=en&uc_seq=412",
+      },
+    ],
   },
   {
     title: "Market snacks & local finds",
@@ -213,6 +329,12 @@ export const foods = [
     description:
       "Follow the aromas through Busan’s market lanes. Around Gukje, look out for hotteok, a sweet filled pancake, as well as skewered snacks, eomuk, and gimbap. The visit is an opportunity to see how food, household commerce, migration, and the harbor meet at street level. Choose a small bite if time allows, pause by a stall, and take in the pace of the city around you.",
     note: "Market suggestions are ideas for independent exploring. Let vendors know about allergies and ask what is in each dish.",
+    links: [
+      {
+        label: "Gukje Market Food Street",
+        url: "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=90815",
+      },
+    ],
   },
   {
     title: "Wrap-up dinner at Shinheung Market",
@@ -222,5 +344,15 @@ export const foods = [
     description:
       "After returning from the Bulguksa temple stay, gather for the trek’s wrap-up dinner at Shinheung Market in Haebangchon. The market reflects the neighborhood’s post-liberation history while its compact lanes now bring together Korean cooking, international restaurants, cafés, and small independent businesses. Use the final meal to revisit the trek’s conversations, places, and shared experiences before morning checkout.",
     note: "The market contains many independent businesses. Follow the organizing team’s final restaurant, menu, meeting-point, and dietary guidance.",
+    links: [
+      {
+        label: "Shinheung Market guide",
+        url: "https://english.visitseoul.net/area/Haebangchon-Shinheung-Market/ENP037951",
+      },
+      {
+        label: "Haebangchon background",
+        url: "https://en.wikipedia.org/wiki/Haebangchon",
+      },
+    ],
   },
 ];

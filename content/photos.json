@@ -29,10 +29,17 @@
   },
   "park-jin": {
     "src": "/images/trek/park-jin.jpg",
-    "alt": "Park Jin speaking at a podium",
-    "credit": "Korea Trek info-session deck",
-    "source": "",
-    "license": "Provided trek materials"
+    "alt": "Park Jin, former Minister of Foreign Affairs of the Republic of Korea",
+    "credit": "U.S. Department of State",
+    "source": "https://commons.wikimedia.org/wiki/File:Republic_of_Korea_Foreign_Minister_Park_Jin_-_2023_(52667540219)_(cropped).jpg",
+    "license": "Public domain"
+  },
+  "park-soo-young": {
+    "src": "/images/trek/park-soo-young.jpg",
+    "alt": "Park Soo-Young, member of the National Assembly",
+    "credit": "Office of Park Soo-Young",
+    "source": "https://www.xn--bh3b03i2td.com/user/introduction.action",
+    "license": "Official portrait"
   },
   "lee": {
     "src": "/images/trek/lee.png",
@@ -120,10 +127,11 @@
   },
   "market": {
     "src": "/images/trek/market.jpg",
-    "alt": "Korean market stalls pictured in the info session",
-    "credit": "Korea Trek info-session deck",
-    "source": "",
-    "license": "Provided trek materials"
+    "alt": "Evening food stalls and visitors near Gukje Market in Busan",
+    "credit": "Ahmed",
+    "source": "https://commons.wikimedia.org/wiki/File:Gukje_Market,_October_2019_01.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
   },
   "samsung": {
     "src": "/images/trek/samsung.png",
@@ -155,10 +163,19 @@
   },
   "seafood": {
     "src": "/images/trek/seafood.jpg",
-    "alt": "A Korean seafood spread pictured in the info session",
-    "credit": "Korea Trek info-session deck",
-    "source": "",
-    "license": "Provided trek materials"
+    "alt": "A squid vendor at Jagalchi Market in Busan",
+    "credit": "Czolya",
+    "source": "https://commons.wikimedia.org/wiki/File:Jagalchi_Market_-_Squid_Stall.JPG",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+  },
+  "panstar-cruise": {
+    "src": "/images/trek/panstar-cruise.jpg",
+    "alt": "A Panstar cruise ferry in Busan Port",
+    "credit": "Ffggss",
+    "source": "https://commons.wikimedia.org/wiki/File:Panstar_cruise%EF%BC%88%E3%83%91%E3%83%B3%E3%82%B9%E3%82%BF%E3%83%BC%E3%82%AF%E3%83%AB%E3%83%BC%E3%82%BA%EF%BC%89.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
   },
   "bukchon": {
     "src": "/images/trek/bukchon.jpg",

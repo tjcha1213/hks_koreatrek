@@ -141,7 +141,8 @@ export const locations: TrekLocation[] = [
     category: "Nature",
     description:
       "Dongbaekseom brings a quieter shoreline within reach of Haeundae. Follow the coastal paths past wooded slopes and rocky edges, with changing views of the water and the buildings across the bay. The walk rewards frequent pauses: a bend in the path can turn a close view of the rocks into a broad panorama of Busan’s coast.",
-    source: "https://mapcarta.com/34594598",
+    source:
+      "https://www.visitbusan.net/en/index.do?lang_cd=en&menuCd=DOM_000000302002001000&uc_seq=284",
   },
   {
     id: "forced-mobilization",
@@ -153,8 +154,7 @@ export const locations: TrekLocation[] = [
     category: "History",
     description:
       "The National Memorial Museum of Forced Mobilization examines the experiences of Koreans mobilized under Japanese colonial rule. Documents, testimony, artifacts, and memorial spaces connect national history with individual lives and families. The visit asks for attentive, respectful engagement and adds essential historical context before the group continues to the nearby UN Memorial Cemetery.",
-    source:
-      "https://en.wikipedia.org/wiki/National_Memorial_Museum_of_Forced_Mobilization_under_Japanese_Occupation",
+    source: "https://fomo.or.kr/museum/eng/Main.do",
   },
   {
     id: "un-cemetery",
@@ -166,7 +166,7 @@ export const locations: TrekLocation[] = [
     category: "History",
     description:
       "The UN Memorial Cemetery is a place to pause and remember those who died during the Korean War. Carefully maintained grounds and memorial spaces bring an international dimension to Busan’s history. Walk quietly, read the inscriptions, and allow time for reflection; this stop offers a different perspective from the energy of the city’s beaches and markets.",
-    source: "https://aroundus.com/p/8337197-united-nations-memorial-cemetery",
+    source: "https://unmck.or.kr/eng/main/",
   },
   {
     id: "gukje",
@@ -178,7 +178,8 @@ export const locations: TrekLocation[] = [
     category: "Culture",
     description:
       "Gukje Market grew into a major center of commerce as people displaced during and after the Korean War built livelihoods in Busan. Its lanes remain filled with small shops, household goods, clothing, snacks, and traces of the city’s trading history. Stay aware of the group meeting point as you explore, and notice how the market’s dense passages contrast with the open harbor around Jagalchi.",
-    source: "https://en.wikipedia.org/wiki/Gukje_Market",
+    source:
+      "https://www.visitbusan.net/en/index.do?lang_cd=en&menuCd=DOM_000000301001001000&uc_seq=399",
   },
   {
     id: "jagalchi",
@@ -191,7 +192,7 @@ export const locations: TrekLocation[] = [
     description:
       "Jagalchi is one of Korea’s best-known seafood markets, set beside Busan’s working waterfront. Tanks, fish stalls, dried seafood, and the calls of vendors create an unmistakably maritime atmosphere. The market is closely associated with its women vendors, often called Jagalchi ajumeoni. Walk through at an unhurried pace and notice how trade, food, and local identity come together.",
     source:
-      "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=69318",
+      "https://www.visitbusan.net/index.do?contentsSid=22&lang_cd=en&uc_seq=412",
   },
   {
     id: "bulguksa",

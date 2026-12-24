@@ -61,6 +61,15 @@ export default function PlacesPage() {
                       {t("Open in Google Maps ")}
                       <ArrowUpRight size={15} />
                     </a>
+                    <a
+                      className="guide-text-link"
+                      href={p.source}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      {t("Destination website ")}
+                      <ArrowUpRight size={15} />
+                    </a>
                   </article>
                 ))}
             </div>

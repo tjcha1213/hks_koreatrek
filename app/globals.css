@@ -2340,6 +2340,12 @@ html {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
+.guide-link-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 22px;
+  margin-top: 8px;
+}
 .place-region {
   margin-top: 42px;
 }
