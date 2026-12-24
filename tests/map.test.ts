@@ -14,12 +14,20 @@ test("map locations have unique IDs, sourced Korea coordinates, and valid trek d
   }
 });
 test("map city and day filters show only matching planned places", () => {
-  assert.equal(filterLocations("All", "All").length, 10);
+  assert.equal(filterLocations("All", "All").length, 15);
+  assert.deepEqual(
+    filterLocations("Seoul area", "2027-01-03").map((p) => p.id),
+    ["gyeongbokgung", "bukchon", "seodaemun-prison"],
+  );
   assert.deepEqual(
     filterLocations("Paju", "2027-01-05").map((p) => p.id),
     ["imjingak"],
   );
   assert.equal(filterLocations("Busan", "2027-01-03").length, 0);
+  assert.deepEqual(
+    filterLocations("Busan", "2027-01-07").map((p) => p.id),
+    ["panstar"],
+  );
   assert.deepEqual(
     filterLocations("Gyeongju", "2027-01-10").map((p) => p.id),
     ["bulguksa"],

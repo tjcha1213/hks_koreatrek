@@ -46,10 +46,12 @@ export default function PeoplePage() {
         <div className="guide-card-grid people-card-grid">
           {plannedPeople.map((p, i) => (
             <article className="guide-card" key={p.name}>
-              <CardPhoto
-                photo={peoplePhotos[p.name]}
-                portrait={p.name !== "HKS alumni in Korea"}
-              />
+              {peoplePhotos[p.name] && (
+                <CardPhoto
+                  photo={peoplePhotos[p.name]!}
+                  portrait={p.name !== "HKS alumni in Korea"}
+                />
+              )}
               <div className="guide-card-meta">
                 <span>{t("MEET & CONNECT")}</span>
                 <span>
@@ -82,9 +84,9 @@ export default function PeoplePage() {
         <div className="guide-compact-grid">
           {[
             [
-              "Hanwha",
+              "Hanwha Aerospace",
               "January 5",
-              "Meet Hanwha during a day that connects Korea’s industrial development with its security history. The company visit and lunch offer a closer look at one of the names on the country’s business landscape.",
+              "Meet Hanwha Aerospace during a day connecting Korea’s industrial development with its security history. The visit offers a closer look at aerospace and defense technology before the group continues toward Paju and the DMZ.",
             ],
             [
               "Samsung Innovation Museum",
@@ -95,6 +97,11 @@ export default function PeoplePage() {
               "Naver AI",
               "January 6",
               "Explore Korea’s digital economy through a visit to Naver AI. Bring questions about the relationship between artificial intelligence, online services, and the people who use them—a contemporary counterpart to the morning’s history of invention.",
+            ],
+            [
+              "Panstar",
+              "January 7",
+              "Visit Panstar after arriving in Busan to learn how maritime transport, logistics, passenger services, and the port connect Korea to regional trade. Continue the company conversation over dinner that evening.",
             ],
           ].map(([name, date, description]) => (
             <article key={name}>

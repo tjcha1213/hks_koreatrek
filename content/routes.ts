@@ -49,68 +49,53 @@ const gyeongju: RoutePoint = {
 };
 export const dailyRoutes: DayRoute[] = [
   {
+    date: "2027-01-02",
+    title: "Arrival in Korea",
+    points: [seoul],
+    note: "Arrive in Korea and check in at the group hotel. The Seoul point is a city reference; follow the organizing team’s airport and hotel instructions.",
+  },
+  {
     date: "2027-01-03",
-    title: "Palaces & Korean culture",
-    points: [stop("gyeongbokgung")],
-    note: "Hanbok and Gyeongbokgung, followed by the liquor gallery and Osulloc. Gallery and tea-venue meeting points come from the team.",
+    title: "Royal Seoul & modern memory",
+    points: [stop("gyeongbokgung"), stop("bukchon"), stop("seodaemun-prison")],
+    note: "Gyeongbokgung → Bukchon cultural walk → Seodaemun Prison History Hall. Follow the team’s instructions for the day’s meeting points and transport.",
   },
   {
     date: "2027-01-04",
-    title: "Policy & Gangnam",
-    points: [
-      {
-        id: "tosokchon",
-        name: "Tosokchon Samgyetang",
-        coordinates: [37.57768, 126.97156],
-        city: "Seoul area",
-        source: "https://mapcarta.com/ko/W305674051",
-      },
-      stop("coex"),
-    ],
-    note: "Park Jin → Tosokchon lunch → Gangnam & COEX → group dinner. Tosokchon and COEX are mapped; use team instructions for the dinner venue.",
+    title: "Policy & palace heritage",
+    points: [stop("changdeokgung")],
+    note: "Park Jin conversation → Changdeokgung → dinner at 탉 in Gangnam. The palace is mapped; follow team instructions for the conversation and dinner venues.",
   },
   {
     date: "2027-01-05",
     title: "History, industry & the DMZ",
     points: [stop("war-memorial"), stop("imjingak")],
-    note: "War Memorial → Hanwha visit and lunch → Paju / DMZ. Imjingak is an area reference; the Hanwha venue and DMZ meeting point follow team instructions.",
+    note: "War Memorial → Hanwha Aerospace → Paju / DMZ. Imjingak is an area reference; the company venue and DMZ meeting point follow team instructions.",
   },
   {
     date: "2027-01-06",
     title: "Innovation & HKS connections",
     points: [seoul, stop("samsung")],
-    note: "Seoul → Samsung Innovation Museum in Suwon → Naver AI → Park Young-sun → HKS alumni dinner. Only the city reference and museum are plotted; follow team instructions for subsequent venues.",
+    note: "Seoul → Samsung Innovation Museum in Suwon → Naver AI → Park Young-sun → tentative HKS alumni dinner. Only the city reference and museum are plotted; follow team instructions for subsequent venues.",
   },
   {
     date: "2027-01-07",
-    title: "Seoul to the Busan coast",
-    points: [seoul, stop("haeundae")],
-    note: "Travel south by bus, settle into Busan, and explore Haeundae. The optional Panstar visit follows separate meeting instructions. The Seoul point is a city reference, not a departure address.",
+    title: "Seoul to Busan & Panstar",
+    points: [seoul, stop("panstar")],
+    note: "Travel south to Busan, visit Panstar, and continue the company program over dinner. The Seoul point is a city reference, not a departure address.",
   },
   {
     date: "2027-01-08",
     title: "Busan: coast, remembrance & markets",
     points: [
+      stop("haedong-yonggungsa"),
       stop("dongbaekseom"),
-      {
-        id: "forced-mobilization",
-        name: "National Memorial Museum of Forced Mobilization",
-        coordinates: [35.124972, 129.092333],
-        city: "Busan",
-        source:
-          "https://en.wikipedia.org/wiki/National_Memorial_Museum_of_Forced_Mobilization_under_Japanese_Occupation",
-      },
+      stop("forced-mobilization"),
       stop("un-cemetery"),
-      {
-        id: "gukje",
-        name: "Gukje Market",
-        coordinates: [35.101, 129.028],
-        city: "Busan",
-        source: "https://en.wikipedia.org/wiki/Gukje_Market",
-      },
+      stop("gukje"),
       stop("jagalchi"),
     ],
-    note: "Follow the coast at Dongbaekseom, visit the memorial museum and UN Memorial Cemetery, then explore Gukje and Jagalchi. Optional evening outings are separate from this daytime route.",
+    note: "Haedong Yonggungsa sunrise → Dongbaekseom → Park Soo-young conversation → Forced Mobilization Museum → UN Memorial Cemetery → Gukje and Jagalchi markets. Follow team instructions for the conversation venue.",
   },
   {
     date: "2027-01-09",
@@ -120,15 +105,15 @@ export const dailyRoutes: DayRoute[] = [
   },
   {
     date: "2027-01-10",
-    title: "Gyeongju & the return to Seoul",
+    title: "Return to Seoul & farewell",
     points: [stop("bulguksa"), gyeongju, seoul],
-    note: "Continue the temple experience, explore Gyeongju, and return to Seoul. City reference points show the direction of travel; follow the group’s pickup and hotel instructions.",
+    note: "Complete the temple stay, return to Seoul, and gather for the farewell party. City reference points show the direction of travel; follow the group’s pickup and venue instructions.",
   },
   {
     date: "2027-01-11",
-    title: "Farewell from Seoul",
+    title: "Return to Boston",
     points: [seoul],
-    note: "Individual departures from Seoul. No shared sightseeing or airport-transfer route is plotted.",
+    note: "Check out in Seoul and return to Boston. No airport-transfer route is plotted; follow the organizing team’s departure instructions.",
   },
 ];
 export function routeFrame(points: RoutePoint[], progress: number) {

@@ -234,7 +234,7 @@ async function LogisticsReview() {
             ],
             [
               "Arrival and hotel nights",
-              "The deck starts January 3, while the main plan includes January 2 pre-arrival arrangements. Confirm first-night coverage and arrival instructions. January 11 has no detailed group program.",
+              "The revised participant itinerary begins with Korea arrival and hotel check-in on January 2 and ends with return travel to Boston on January 11. Share airport, first-night, and departure instructions directly with participants.",
             ],
             [
               "Busan hotel",

@@ -26,27 +26,34 @@ test("daily routes cover the trek dates and use sourced destinations or explicit
 test("canceled MBK activity is absent from route guidance", () => {
   assert.doesNotMatch(JSON.stringify(dailyRoutes), /MBK|Jong-Ha/i);
 });
-test("Busan stops and intercity legs follow the plan worksheet visit order", () => {
-  assert.deepEqual(
-    dailyRoutes[5].points.map((p) => p.id),
-    ["dongbaekseom", "forced-mobilization", "un-cemetery", "gukje", "jagalchi"],
-  );
-  assert.deepEqual(
-    dailyRoutes[4].points.map((p) => p.id),
-    ["seoul-transfer", "haeundae"],
-  );
+test("Busan stops and intercity legs follow the revised visit order", () => {
   assert.deepEqual(
     dailyRoutes[6].points.map((p) => p.id),
-    ["busan-transfer", "bulguksa"],
+    [
+      "haedong-yonggungsa",
+      "dongbaekseom",
+      "forced-mobilization",
+      "un-cemetery",
+      "gukje",
+      "jagalchi",
+    ],
+  );
+  assert.deepEqual(
+    dailyRoutes[5].points.map((p) => p.id),
+    ["seoul-transfer", "panstar"],
   );
   assert.deepEqual(
     dailyRoutes[7].points.map((p) => p.id),
+    ["busan-transfer", "bulguksa"],
+  );
+  assert.deepEqual(
+    dailyRoutes[8].points.map((p) => p.id),
     ["bulguksa", "gyeongju-transfer", "seoul-transfer"],
   );
-  assert.equal(dailyRoutes[8].points.length, 1);
+  assert.equal(dailyRoutes[9].points.length, 1);
 });
 test("animation interpolates a leg, reaches the exact final stop, and clamps replay boundaries", () => {
-  const points = dailyRoutes[4].points;
+  const points = dailyRoutes[5].points;
   const half = routeFrame(points, 0.5);
   assert.deepEqual(half.cursor, [
     (points[0].coordinates[0] + points[1].coordinates[0]) / 2,

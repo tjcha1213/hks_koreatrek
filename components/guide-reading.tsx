@@ -7,6 +7,10 @@ const sources: Record<ExploreSlug, Array<[string, string]>> = {
       "Park Young-sun · The Rockefeller Foundation",
       "https://www.rockefellerfoundation.org/profiles/young-sun-park/",
     ],
+    [
+      "Park Soo-young · Busan Development Institute",
+      "https://www.bdi.re.kr/site/resource/bdi/www/images/forum/3/forum2024-03.pdf#page=9",
+    ],
   ],
   places: [
     [
@@ -14,8 +18,16 @@ const sources: Record<ExploreSlug, Array<[string, string]>> = {
       "https://english.visitseoul.net/PalaceArea/Gyeongbokgung/ENP000072",
     ],
     [
-      "Starfield Library · Visit Seoul",
-      "https://english.visitseoul.net/area/Starfield-Library/ENP026558",
+      "Changdeokgung · VISITKOREA",
+      "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=94399",
+    ],
+    [
+      "Seodaemun Prison History Hall · Visit Seoul",
+      "https://english.visitseoul.net/MapoArea/Seodaemun-Prison-History-Hall/ENP001831",
+    ],
+    [
+      "Haedong Yonggungsa · VISITKOREA",
+      "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=108618",
     ],
     [
       "War Memorial of Korea · VISITKOREA",
@@ -32,8 +44,8 @@ const sources: Record<ExploreSlug, Array<[string, string]>> = {
   ],
   "things-to-do": [
     [
-      "Hanbok and the royal palaces · Visit Seoul",
-      "https://english.visitseoul.net/tours/wearhanbokvisitpalaces/ENN015747",
+      "Bukchon Hanok Village · VISITKOREA",
+      "https://english.visitkorea.or.kr/svc/contents/contentsView.do?menuSn=219&page=1&sContsTtl=&sort=regDt&vcontsId=97932",
     ],
     [
       "Samsung Innovation Museum · Samsung Newsroom",
@@ -50,16 +62,8 @@ const sources: Record<ExploreSlug, Array<[string, string]>> = {
   ],
   food: [
     [
-      "Tosokchon · Visit Seoul",
-      "https://english.visitseoul.net/area/TosokchonSamgyetang/ENPywjsmm",
-    ],
-    [
-      "Samgyetang and Korean food traditions · Visit Seoul",
-      "https://english.visitseoul.net/editorspicks/2026-seoulfood/ENNxh7mcn",
-    ],
-    [
-      "Makgeolli · VISITKOREA",
-      "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=231646",
+      "Panstar locations · Panstar",
+      "https://www.panstar.co.kr/en/about/location",
     ],
     [
       "Busan markets and local flavors · VISITKOREA",

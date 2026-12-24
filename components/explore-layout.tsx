@@ -30,7 +30,7 @@ export function ExploreLayout({
           <div className="guide-hero-content">
             <div>
               <span className="eyebrow">
-                {t("JANUARY 3–11, 2027 · ")}
+                {t("JANUARY 2–11, 2027 · ")}
                 {t(info.teaser.toUpperCase())}
               </span>
               <h1>{t(info.title)}</h1>

@@ -21,20 +21,47 @@ export const locations: TrekLocation[] = [
     days: ["2027-01-03"],
     category: "Culture",
     description:
-      "Enter the royal heart of Seoul at Gyeongbokgung, founded in 1395 as the main palace of the Joseon dynasty. Broad courtyards and ceremonial gates lead toward richly painted halls, with mountains rising behind the roofs. Our hanbok experience brings color and movement to the visit. Look up beneath the eaves, then step back to appreciate the symmetry of the palace grounds.",
+      "Enter the royal heart of Seoul at Gyeongbokgung, founded in 1395 as the main palace of the Joseon dynasty. Broad courtyards and ceremonial gates lead toward richly painted halls, with mountains rising behind the roofs. Look up beneath the eaves, notice how thresholds shape the procession through the complex, then step back to appreciate the symmetry of the palace grounds.",
     source: "https://english.visitseoul.net/PalaceArea/Gyeongbokgung/ENP000072",
   },
   {
-    id: "coex",
-    name: "COEX · Gangnam",
-    korean: "코엑스",
+    id: "bukchon",
+    name: "Bukchon Hanok Village",
+    korean: "북촌한옥마을",
     city: "Seoul area",
-    coordinates: [37.51185, 127.05924],
+    coordinates: [37.5826, 126.983],
+    days: ["2027-01-03"],
+    category: "Culture",
+    description:
+      "Bukchon is a living residential neighborhood between Gyeongbokgung and Changdeokgung, where tiled roofs, narrow lanes, workshops, and cultural spaces preserve layers of Seoul’s urban history. Walk with care and keep voices low because people still live in these hanok streets. The cultural exploration connects palace architecture with the homes, crafts, and everyday spaces around it.",
+    source:
+      "https://english.visitkorea.or.kr/svc/contents/contentsView.do?menuSn=219&page=1&sContsTtl=&sort=regDt&vcontsId=97932",
+  },
+  {
+    id: "seodaemun-prison",
+    name: "Seodaemun Prison History Hall",
+    korean: "서대문형무소역사관",
+    city: "Seoul area",
+    coordinates: [37.574421, 126.956248],
+    days: ["2027-01-03"],
+    category: "History",
+    description:
+      "Seodaemun Prison History Hall preserves a former prison associated with Korea’s independence movement and later chapters of modern political history. Exhibition halls, surviving cells, memorial spaces, and the grounds tell stories of people imprisoned for resisting colonial rule. Move through the site thoughtfully and allow the physical spaces and individual accounts to give weight to the history.",
+    source:
+      "https://english.visitseoul.net/MapoArea/Seodaemun-Prison-History-Hall/ENP001831",
+  },
+  {
+    id: "changdeokgung",
+    name: "Changdeokgung Palace",
+    korean: "창덕궁",
+    city: "Seoul area",
+    coordinates: [37.57944, 126.99278],
     days: ["2027-01-04"],
     category: "Culture",
     description:
-      "COEX offers a lively contrast to Seoul’s historic neighborhoods: a gathering place for exhibitions, shopping, cafés, and contemporary city life in Gangnam. Inside the mall, Starfield Library’s towering shelves create a striking public reading space. Enjoy the change of scale after the day’s policy and business conversations, and take time to watch the city move around you.",
-    source: "https://english.visitseoul.net/area/Starfield-Library/ENP026558",
+      "Changdeokgung was built in the early Joseon period and became a principal royal residence for generations of kings. Unlike a rigidly symmetrical complex, its halls, courtyards, and celebrated rear garden follow the contours of the natural terrain. Notice how gates redirect movement and how buildings frame trees, slopes, and open space throughout this UNESCO-listed palace complex.",
+    source:
+      "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=94399",
   },
   {
     id: "war-memorial",
@@ -78,16 +105,31 @@ export const locations: TrekLocation[] = [
       "https://news.samsung.com/global/learning-about-the-history-of-the-electronics-industry-with-samsung-innovation-museums-online-programs",
   },
   {
-    id: "haeundae",
-    name: "Haeundae Beach",
-    korean: "해운대해수욕장",
+    id: "panstar",
+    name: "Panstar Busan Headquarters",
+    korean: "팬스타 부산 사옥",
     city: "Busan",
-    coordinates: [35.15765, 129.16215],
+    coordinates: [35.10185, 129.03578],
     days: ["2027-01-07"],
-    category: "Nature",
+    category: "Industry",
     description:
-      "Haeundae opens Busan toward the sea. A sweeping beach, waterfront paths, and a dense skyline give the neighborhood its distinctive mix of open space and city energy. Arrive with the group, breathe in the sea air, and enjoy an evening stroll along the shore. In winter, the scene is made for walking, photographs, and a warm drink afterward.",
-    source: "https://mapcarta.com/W107531972",
+      "Panstar’s Busan headquarters places the company’s maritime and logistics work close to the port that anchors its operations. The visit offers a window into passenger services, international freight, shipping, and the infrastructure connecting Korea with regional trade routes. Follow the host’s access and photography guidance, then continue the conversation over the scheduled company dinner.",
+    pinNote:
+      "The pin marks Panstar’s published Busan headquarters. Follow the organizing team’s instructions if the company visit uses another Panstar facility.",
+    source: "https://www.panstar.co.kr/en/about/location",
+  },
+  {
+    id: "haedong-yonggungsa",
+    name: "Haedong Yonggungsa Temple",
+    korean: "해동용궁사",
+    city: "Busan",
+    coordinates: [35.18833, 129.22333],
+    days: ["2027-01-08"],
+    category: "Culture",
+    description:
+      "Haedong Yonggungsa sits directly beside Busan’s northeastern coast, an unusual setting for a Korean Buddhist temple. Arriving around sunrise brings the sea, rocky shoreline, temple roofs, and early light into one view. Dress warmly, move quietly around worship spaces, and take extra care on steps and coastal paths before the day continues toward central Busan.",
+    source:
+      "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=108618",
   },
   {
     id: "dongbaekseom",
@@ -102,6 +144,19 @@ export const locations: TrekLocation[] = [
     source: "https://mapcarta.com/34594598",
   },
   {
+    id: "forced-mobilization",
+    name: "National Memorial Museum of Forced Mobilization",
+    korean: "국립일제강제동원역사관",
+    city: "Busan",
+    coordinates: [35.124972, 129.092333],
+    days: ["2027-01-08"],
+    category: "History",
+    description:
+      "The National Memorial Museum of Forced Mobilization examines the experiences of Koreans mobilized under Japanese colonial rule. Documents, testimony, artifacts, and memorial spaces connect national history with individual lives and families. The visit asks for attentive, respectful engagement and adds essential historical context before the group continues to the nearby UN Memorial Cemetery.",
+    source:
+      "https://en.wikipedia.org/wiki/National_Memorial_Museum_of_Forced_Mobilization_under_Japanese_Occupation",
+  },
+  {
     id: "un-cemetery",
     name: "UN Memorial Cemetery",
     korean: "재한유엔기념공원",
@@ -112,6 +167,18 @@ export const locations: TrekLocation[] = [
     description:
       "The UN Memorial Cemetery is a place to pause and remember those who died during the Korean War. Carefully maintained grounds and memorial spaces bring an international dimension to Busan’s history. Walk quietly, read the inscriptions, and allow time for reflection; this stop offers a different perspective from the energy of the city’s beaches and markets.",
     source: "https://aroundus.com/p/8337197-united-nations-memorial-cemetery",
+  },
+  {
+    id: "gukje",
+    name: "Gukje Market",
+    korean: "국제시장",
+    city: "Busan",
+    coordinates: [35.101, 129.028],
+    days: ["2027-01-08"],
+    category: "Culture",
+    description:
+      "Gukje Market grew into a major center of commerce as people displaced during and after the Korean War built livelihoods in Busan. Its lanes remain filled with small shops, household goods, clothing, snacks, and traces of the city’s trading history. Stay aware of the group meeting point as you explore, and notice how the market’s dense passages contrast with the open harbor around Jagalchi.",
+    source: "https://en.wikipedia.org/wiki/Gukje_Market",
   },
   {
     id: "jagalchi",

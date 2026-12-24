@@ -40,7 +40,7 @@ export const exploreSections = [
     title: "Things you will taste",
     korean: "음식",
     description:
-      "Warm bowls of samgyetang, fragrant Korean tea, shared dinners, and lively market stalls: get to know Korea one flavor at a time.",
+      "Shared dinners in Seoul and Busan, local market discoveries, and conversations around the table: get to know Korea one flavor at a time.",
     teaser: "A taste of Korea",
   },
 ] as const;
@@ -63,22 +63,29 @@ export const plannedPeople = [
   {
     name: "HKS alumni in Korea",
     affiliation: "Harvard Kennedy School community",
-    when: "January 6 · Evening",
+    when: "January 6 · Evening · Tentative",
     description:
-      "Share an evening with the Harvard Kennedy School community in Korea. Around the dinner table, classroom connections become conversations about careers, public service, and everyday life in the country. It is a chance to hear personal perspectives, exchange stories from Cambridge, and build relationships that extend beyond the trek.",
+      "The tentative alumni dinner offers an evening with the Harvard Kennedy School community in Korea. Around the table, classroom connections can become conversations about careers, public service, and everyday life in the country. If confirmed, it will be a chance to exchange stories from Cambridge and build relationships that extend beyond the trek.",
+  },
+  {
+    name: "Park Soo-young",
+    affiliation: "National Assembly member · Public service conversation",
+    when: "January 8 · Busan",
+    description:
+      "National Assembly member Park Soo-young represents a Busan constituency and brings experience from both elected office and public administration. The conversation adds a local policy perspective to a day spanning the city’s coastline, history, memorial spaces, and markets. Bring questions about regional development, public leadership, and the relationship between Busan and national policy.",
   },
 ];
 export const activities = [
   {
-    title: "Wear hanbok at Gyeongbokgung",
-    korean: "한복 · 경복궁",
+    title: "Explore royal Seoul and modern memory",
+    korean: "경복궁 · 북촌 · 서대문형무소",
     when: "January 3 · Seoul",
     category: "Culture",
     status: "Trek experience",
     description:
-      "Begin the trek in hanbok, Korea’s traditional dress, among the gates and courtyards of Gyeongbokgung. The palace was founded in 1395 as the principal royal seat of the Joseon dynasty. Its long sightlines, painted timberwork, and mountain backdrop make an atmospheric introduction to Seoul’s royal history.",
+      "Begin among Gyeongbokgung’s gates and courtyards, then continue through Bukchon’s historic hanok lanes before visiting Seodaemun Prison History Hall. Together, the three stops connect royal architecture and neighborhood life with the people who resisted colonial rule. The sequence offers a layered introduction to Seoul rather than treating the city’s past as a single story.",
     detail:
-      "Look closely at the patterns beneath the eaves and the formal arrangement of the courtyards. Wear comfortable shoes and warm layers beneath your hanbok for January’s outdoor walk.",
+      "Wear comfortable shoes and warm layers for a full day on foot. Bukchon remains a residential neighborhood, and the prison museum is a memorial space, so move quietly and respectfully.",
     locationId: "gyeongbokgung",
   },
   {
@@ -100,19 +107,19 @@ export const activities = [
     category: "Industry",
     status: "Trek experience",
     description:
-      "Explore three different sides of Korea’s industrial story: Hanwha, Samsung Innovation Museum, and Naver AI. The museum places electronics in a longer history of invention, while the company visits connect that story with the organizations shaping Korea’s economy today.",
+      "Explore three different sides of Korea’s industrial story: Hanwha Aerospace, Samsung Innovation Museum, and Naver AI. The museum places electronics in a longer history of invention, while the company visits connect that story with organizations working across aerospace, manufacturing, digital platforms, and artificial intelligence today.",
     detail:
       "Bring questions about how technological ideas become products, services, and industries. Follow each host’s guidance on photography and access during the visits.",
     locationId: "samsung",
   },
   {
-    title: "Walk the Busan coast",
-    korean: "해운대 · 동백섬",
-    when: "January 7–8 · Busan",
+    title: "See sunrise on the Busan coast",
+    korean: "해동용궁사 · 동백섬",
+    when: "January 8 · Busan",
     category: "Nature",
     status: "Trek experience",
     description:
-      "Trade Seoul’s palace walls for open water and the Busan skyline. Haeundae’s broad beachfront sets the scene on arrival, followed by a coastal walk around Dongbaekseom the next morning. Pause where the path opens toward the sea and enjoy the contrast between the wooded shoreline and the city beyond.",
+      "Start the day at Haedong Yonggungsa, where temple roofs and stone paths meet the rocky shoreline in the first light of morning. Continue around Dongbaekseom as wooded paths open toward the sea and Busan skyline. The two stops reveal contrasting relationships between the coast, spiritual life, and a modern port city before the day turns toward policy and history.",
     detail:
       "The waterfront can feel colder than the streets inland. Bring a windproof outer layer, keep your hands free for the walk, and leave time to enjoy the views.",
     locationId: "dongbaekseom",
@@ -142,54 +149,36 @@ export const activities = [
     locationId: "bulguksa",
   },
   {
-    title: "Choose an optional evening",
-    korean: "부산의 밤",
-    when: "January 8 · Busan",
-    category: "Free time",
-    status: "Optional outing",
+    title: "Close the trek together",
+    korean: "서울 복귀 · 환송 파티",
+    when: "January 10 · Seoul",
+    category: "Community",
+    status: "Trek experience",
     description:
-      "Make the evening your own in Busan. Choose a spa or jjimjilbang for time to unwind, or explore Bupyeong Kkangtong Market for the energy of food stalls and an evening crowd. These optional outings offer a different view of the city after the group’s daytime visits.",
+      "Return to Seoul after the Bulguksa temple stay and gather for the farewell party. The final evening creates space to reconnect the trek’s policy conversations, institutional visits, historical sites, coastal landscapes, and shared travel into a wider reflection. Celebrate the group’s journey, compare the moments that stayed with you, and carry new relationships back to Cambridge.",
     detail:
-      "Choose the outing that suits your energy and interests. Check meeting arrangements and individual costs with the organizing team before heading out.",
+      "Keep the evening open for the group program and follow the organizing team’s final venue and timing instructions.",
     locationId: null,
   },
 ];
 export const foods = [
   {
-    title: "Samgyetang",
-    korean: "삼계탕",
-    label: "Seoul comfort food",
-    when: "January 4 · Tosokchon, Seoul",
+    title: "Dinner at 탉",
+    korean: "탉 · 강남",
+    label: "A shared Seoul dinner",
+    when: "January 4 · Gangnam, Seoul",
     description:
-      "A steaming bowl of samgyetang is a gentle introduction to Korean comfort food: a whole young chicken, glutinous rice, ginseng, garlic, and jujubes in a deeply warming broth. Our lunch stop at Tosokchon, near Gyeongbokgung, places the dish in a traditional hanok setting. Take your time with the broth and notice the contrast between the tender chicken and its aromatic filling.",
-    note: "Flavor notes: mild, savory broth; earthy ginseng; soft rice. A warming pause between the day’s conversations.",
-  },
-  {
-    title: "Korean tea at Osulloc",
-    korean: "오설록 · 차",
-    label: "Tea & a quiet pause",
-    when: "January 3 · Seoul",
-    description:
-      "Take a quieter turn through Korean food culture at Osulloc. Tea invites attention to aroma, temperature, and the changing taste of each sip. Between the morning’s palace visit and the rest of the day’s exploring, this stop is a chance to settle into a slower rhythm and appreciate the ritual of sharing a warm drink.",
-    note: "Try noticing the fragrance before your first sip, then how the tea’s character changes as it cools.",
-  },
-  {
-    title: "Traditional Korean drinks",
-    korean: "전통주",
-    label: "Korean brewing traditions",
-    when: "January 3 · Seoul",
-    description:
-      "Discover the traditions behind Korea’s drinks at the liquor gallery. Rice, fermentation, and regional ingredients create a wide range of styles. Makgeolli, for example, is a cloudy rice drink made with nuruk, a fermentation starter, and is known for its gently tangy character. The visit introduces the craft and stories behind the glass.",
-    note: "Participation does not require drinking alcohol. Ask the team about non-alcoholic choices.",
-  },
-  {
-    title: "A Korean dinner together",
-    korean: "함께하는 저녁",
-    label: "Around the shared table",
-    when: "January 4 · Seoul",
-    description:
-      "After a day of conversations and time in Gangnam, gather for dinner at 탉. Korean meals are as much about the table as the individual plate: contrasting flavors, conversation, and the pleasure of eating together. Use the evening to compare impressions of the day and get to know fellow travelers beyond the bus and meeting room.",
+      "After the Park Jin conversation and Changdeokgung visit, gather for dinner at 탉 in Gangnam. Korean meals are as much about the shared table as the individual plate: contrasting flavors, conversation, and the pleasure of eating together. Use the evening to compare impressions of diplomacy, palace heritage, and contemporary Seoul while getting to know fellow travelers beyond the bus and meeting room.",
     note: "The photo illustrates Korean shared-table dining. Ask the team about the meal’s dishes and dietary arrangements.",
+  },
+  {
+    title: "Dinner with Panstar",
+    korean: "팬스타 저녁식사",
+    label: "Business & hospitality in Busan",
+    when: "January 7 · Busan",
+    description:
+      "Continue the Panstar company visit over dinner in Busan. The shared meal gives the group time to move beyond presentations and ask how maritime transportation, logistics, passenger travel, and the port shape the company’s work. It is also a first evening in Korea’s principal port city, offering a natural transition from the journey south to the following day’s coastal and historical program.",
+    note: "Follow the organizing team’s venue details and share dietary requirements before the trek.",
   },
   {
     title: "Jagalchi’s seafood culture",
@@ -206,7 +195,7 @@ export const foods = [
     label: "Street-food discoveries",
     when: "January 8 · Busan",
     description:
-      "Follow the aromas through Busan’s market lanes. Around Gukje, look out for hotteok, a sweet filled pancake, and skewered snacks; Bupyeong Kkangtong adds an optional evening of food stalls and browsing. Eomuk, Korean fish cake, and gimbap are other familiar market finds. Choose a small bite, pause by a stall, and enjoy the city at street level.",
+      "Follow the aromas through Busan’s market lanes. Around Gukje, look out for hotteok, a sweet filled pancake, as well as skewered snacks, eomuk, and gimbap. The visit is an opportunity to see how food, household commerce, migration, and the harbor meet at street level. Choose a small bite if time allows, pause by a stall, and take in the pace of the city around you.",
     note: "Market suggestions are ideas for independent exploring. Let vendors know about allergies and ask what is in each dish.",
   },
 ];

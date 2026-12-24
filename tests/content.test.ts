@@ -8,11 +8,11 @@ import {
   exploreSections,
 } from "../content/explore";
 import { locations } from "../content/locations";
-test("current itinerary contains January 3–11, 2027 only", () => {
-  assert.equal(itinerary.length, 9);
-  assert.equal(itinerary[0].date, "2027-01-03");
-  assert.equal(itinerary[8].date, "2027-01-11");
-  assert.equal(new Set(itinerary.map((d) => d.date)).size, 9);
+test("current itinerary contains January 2–11, 2027 only", () => {
+  assert.equal(itinerary.length, 10);
+  assert.equal(itinerary[0].date, "2027-01-02");
+  assert.equal(itinerary[9].date, "2027-01-11");
+  assert.equal(new Set(itinerary.map((d) => d.date)).size, 10);
   assert.equal(JSON.stringify(itinerary).includes("Jeju"), false);
   assert.deepEqual(trek.cities, ["Seoul", "Paju", "Busan", "Gyeongju"]);
   assert.equal(trek.fee, "$1,800 USD");
@@ -31,7 +31,7 @@ test("canceled MBK visit and speaker are absent from public content", () => {
   );
 });
 
-test("public travel copy uses finished descriptions while preserving optional outings", () => {
+test("public travel copy uses finished descriptions and the revised program", () => {
   const copy = JSON.stringify([
     itinerary,
     faqs,
@@ -47,5 +47,10 @@ test("public travel copy uses finished descriptions while preserving optional ou
   );
   for (const entry of [...activities, ...foods, ...plannedPeople, ...locations])
     assert.ok(entry.description.length > 200);
-  assert.match(activities.at(-1)!.status, /Optional/);
+  assert.match(JSON.stringify(itinerary), /Panstar/);
+  assert.match(JSON.stringify(plannedPeople), /Park Soo-young/);
+  assert.doesNotMatch(
+    copy,
+    /COEX|Tosokchon|liquor gallery|Osulloc|jjimjilbang|Bupyeong Kkangtong|hanbok/i,
+  );
 });

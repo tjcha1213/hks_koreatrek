@@ -38,7 +38,7 @@ export default function Home() {
             </h1>
             <p>
               {t(
-                "Nine days across Seoul, Paju, Busan, and Gyeongju. Explore Korea’s politics, economy, nature, and culture with the HKS community.",
+                "Ten days across Seoul, Paju, Busan, and Gyeongju. Explore Korea’s politics, economy, nature, and culture with the HKS community.",
               )}
             </p>
             <a className="button" href="#itinerary">
@@ -81,7 +81,7 @@ export default function Home() {
           <span className="notice-label">{t("YOUR KOREA JOURNEY")}</span>
           <p>
             {t(
-              "January 3–11, 2027. Keep the itinerary close, explore each destination, and use the navigation dial to find your next stop.",
+              "January 2–11, 2027. Keep the itinerary close, explore each destination, and use the navigation dial to find your next stop.",
             )}
           </p>
           <a href="#contacts">
@@ -190,14 +190,14 @@ export default function Home() {
         <section id="itinerary" className="section schedule-section">
           <div className="section-heading">
             <div>
-              <span className="eyebrow">{t("JANUARY 3–11, 2027")}</span>
+              <span className="eyebrow">{t("JANUARY 2–11, 2027")}</span>
               <h2>{t("Your day-by-day guide.")}</h2>
             </div>
             <span className="tag">{t("TREK PROGRAM · KOREA LOCAL TIME")}</span>
           </div>
           <p className="schedule-intro">
             {t(
-              "Follow nine days of discovery, with each morning, afternoon, and evening bringing a different side of Korea into focus. All dates follow Korea local time.",
+              "Follow ten days of discovery, with each morning, afternoon, and evening bringing a different side of Korea into focus. All dates follow Korea local time.",
             )}
           </p>
           <div className="schedule">
@@ -251,11 +251,11 @@ export default function Home() {
                 ],
                 [
                   "Arrival & departure",
-                  "The trek begins January 3 and concludes January 11 in Seoul. Use the team’s arrival and checkout instructions to coordinate your flights and any nights outside the trek dates.",
+                  "The trek begins with arrival and hotel check-in on January 2 and concludes with return travel to Boston on January 11. Use the team’s airport, hotel, and checkout instructions to coordinate each transfer.",
                 ],
                 [
                   "Accommodation",
-                  "Stay in Seoul and the Haeundae area of Busan, with an overnight temple experience at Bulguksa. Hotel details and room assignments are shared directly with participants.",
+                  "Stay in Seoul and Busan, with an overnight temple experience at Bulguksa. Hotel details and room assignments are shared directly with participants.",
                 ],
                 [
                   "Intercity transport",

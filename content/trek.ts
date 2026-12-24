@@ -1,6 +1,6 @@
 // Participant guide. Source notes are maintained in docs/source-mapping.md.
 export const trek = {
-  dates: "January 3–11, 2027",
+  dates: "January 2–11, 2027",
   fee: "$1,800 USD",
   cities: ["Seoul", "Paju", "Busan", "Gyeongju"],
 };
@@ -39,7 +39,7 @@ export const cities = [
     name: "Seoul",
     korean: "서울",
     description:
-      "Royal courtyards, lively neighborhoods, and conversations about Korea’s place in the world. Seoul introduces the trek through palace culture, contemporary business, and an evening with HKS alumni.",
+      "Royal courtyards, historic neighborhoods, and conversations about Korea’s place in the world. Seoul introduces the trek through palace culture, modern memory, public service, and innovation.",
   },
   {
     name: "Paju",
@@ -51,7 +51,7 @@ export const cities = [
     name: "Busan",
     korean: "부산",
     description:
-      "Sea air, bright waterfronts, and markets full of local character. Walk the Haeundae coast, pause at the UN Memorial Cemetery, and explore the trading lanes of Gukje and Jagalchi.",
+      "Sea air, maritime industry, and markets full of local character. Begin at Haedong Yonggungsa, follow the coast, visit Busan’s memorial spaces, and explore Gukje and Jagalchi.",
   },
   {
     name: "Gyeongju",
@@ -62,28 +62,39 @@ export const cities = [
 ];
 export const itinerary = [
   {
+    date: "2027-01-02",
+    day: "Sat, Jan 2",
+    city: "Seoul",
+    title: "Welcome to Korea",
+    morning: "Individual arrivals in Korea.",
+    afternoon:
+      "Arrive in Seoul, make your way to the group hotel, and complete check-in.",
+    evening:
+      "Settle in, rest after the journey, and review the team’s instructions for Sunday morning.",
+  },
+  {
     date: "2027-01-03",
     day: "Sun, Jan 3",
     city: "Seoul",
-    title: "Palaces & Korean culture",
+    title: "Royal Seoul & modern memory",
     morning:
-      "Begin in hanbok and explore Gyeongbokgung’s ceremonial gates, palace courtyards, and painted halls.",
+      "Explore Gyeongbokgung’s ceremonial gates, palace courtyards, and painted halls.",
     afternoon:
-      "Discover Korean brewing traditions at the liquor gallery and slow down over tea at Osulloc.",
+      "Continue through Bukchon for a cultural walk among historic hanok streets and neighborhood landmarks.",
     evening:
-      "Gather for dinner, with optional evening activities for those who want to keep exploring.",
+      "Tour Seodaemun Prison History Hall and reflect on Korea’s independence movement and modern history.",
   },
   {
     date: "2027-01-04",
     day: "Mon, Jan 4",
     city: "Seoul",
-    title: "Policy & contemporary Seoul",
+    title: "Policy & palace heritage",
     morning:
-      "Meet Park Jin for a policy conversation, then settle into a warming samgyetang lunch at Tosokchon.",
+      "Meet former Foreign Minister Park Jin for a conversation about diplomacy, public service, and Korea’s role in the world.",
     afternoon:
-      "Explore contemporary Seoul around Gangnam and COEX, taking in the district’s architecture, public spaces, and city energy.",
+      "Tour Changdeokgung, following the palace’s halls and courtyards through a landscape shaped around the natural terrain.",
     evening:
-      "Share dinner at 탉 and exchange impressions of the day before returning to the hotel.",
+      "Share dinner at 탉 in Gangnam and exchange impressions of the day before returning to the hotel.",
   },
   {
     date: "2027-01-05",
@@ -91,7 +102,7 @@ export const itinerary = [
     city: "Seoul · Paju",
     title: "Industry & the DMZ",
     morning:
-      "Explore the War Memorial of Korea, then continue to Hanwha for a company visit and lunch.",
+      "Explore the War Memorial of Korea, then continue to Hanwha Aerospace for a company visit.",
     afternoon:
       "Travel to Paju for the DMZ program, connecting the morning’s history with the border landscape.",
     evening:
@@ -105,32 +116,32 @@ export const itinerary = [
     morning:
       "Travel to Suwon for Samsung Innovation Museum and explore the story of electronics and invention.",
     afternoon:
-      "Visit Naver AI and meet Park Young-sun for a conversation linking technology, entrepreneurship, and public life.",
+      "Visit Naver AI, then meet former Minister Park Young-sun for a conversation linking technology, entrepreneurship, and public life.",
     evening:
-      "Join the HKS alumni community in Korea for dinner and conversation.",
+      "Tentatively join the HKS alumni community in Korea for dinner and conversation.",
   },
   {
     date: "2027-01-07",
     day: "Thu, Jan 7",
     city: "Seoul → Busan",
-    title: "South to the coast",
-    morning: "Check out and begin the bus journey south to Busan.",
+    title: "Busan & Panstar",
+    morning: "Check out and travel south to Busan.",
     afternoon:
-      "Arrive, check in, and settle into the city. An optional Panstar visit offers another outing for interested participants.",
+      "Visit Panstar in Busan and learn about the company’s maritime, logistics, and transportation businesses.",
     evening:
-      "Enjoy dinner in Busan, followed by time around Haeundae’s waterfront and evening lights.",
+      "Continue the Panstar program over dinner before settling into the group hotel.",
   },
   {
     date: "2027-01-08",
     day: "Fri, Jan 8",
     city: "Busan",
-    title: "History, markets & seaside walks",
+    title: "Sunrise, public service & Busan history",
     morning:
-      "Walk Dongbaekseom’s coastal paths, then visit the National Memorial Museum of Forced Mobilization under Japanese Occupation and the UN Memorial Cemetery.",
+      "Watch the sunrise at Haedong Yonggungsa, then walk Dongbaekseom’s coastal paths before meeting National Assembly member Park Soo-young.",
     afternoon:
-      "Explore Gukje and Jagalchi markets, where Busan’s trading history meets the harbor’s daily rhythms.",
+      "Visit the National Memorial Museum of Forced Mobilization under Japanese Occupation and the UN Memorial Cemetery.",
     evening:
-      "Gather for dinner, then choose an optional spa / jjimjilbang visit or an evening at Bupyeong Kkangtong Market.",
+      "Explore Gukje and Jagalchi markets, where Busan’s trading history meets the harbor’s daily rhythms.",
   },
   {
     date: "2027-01-09",
@@ -148,22 +159,23 @@ export const itinerary = [
     date: "2027-01-10",
     day: "Sun, Jan 10",
     city: "Gyeongju → Seoul",
-    title: "Gyeongju & our final evening",
+    title: "Return to Seoul & farewell",
     morning:
-      "Continue the temple-stay experience, then explore Gyeongju’s historic cityscape.",
-    afternoon: "Share lunch before the journey back to Seoul.",
+      "Complete the temple-stay experience and prepare for the journey back to Seoul.",
+    afternoon:
+      "Travel from Gyeongju to Seoul and check in for the final night.",
     evening:
-      "Check in, settle your bags, and come together for a final evening in Seoul.",
+      "Come together for the Korea Trek farewell party and celebrate the journey.",
   },
   {
     date: "2027-01-11",
     day: "Mon, Jan 11",
     city: "Seoul",
-    title: "Trek concludes",
+    title: "Return to Boston",
     morning:
-      "The trek concludes in Seoul. Follow your checkout instructions and prepare for your onward journey.",
-    afternoon: "Individual departures and onward travel.",
-    evening: "Individual departures and onward travel.",
+      "Check out in Seoul and follow the team’s airport-departure instructions.",
+    afternoon: "Return travel to Boston.",
+    evening: "Return travel to Boston.",
   },
 ];
 export const faqs = [
