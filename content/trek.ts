@@ -171,11 +171,11 @@ export const itinerary = [
     date: "2027-01-11",
     day: "Mon, Jan 11",
     city: "Seoul",
-    title: "Return to Boston",
+    title: "Trek concludes",
     morning:
-      "Check out in Seoul and follow the team’s airport-departure instructions.",
-    afternoon: "Return travel to Boston.",
-    evening: "Return travel to Boston.",
+      "Check out of the group hotel in Seoul. The Korea Trek schedule concludes after morning checkout.",
+    afternoon: "No scheduled group program.",
+    evening: "No scheduled group program.",
   },
 ];
 export const faqs = [

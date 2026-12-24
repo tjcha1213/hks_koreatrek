@@ -111,9 +111,9 @@ export const dailyRoutes: DayRoute[] = [
   },
   {
     date: "2027-01-11",
-    title: "Return to Boston",
+    title: "Trek concludes",
     points: [seoul],
-    note: "Check out in Seoul and return to Boston. No airport-transfer route is plotted; follow the organizing team’s departure instructions.",
+    note: "The trek schedule concludes after morning checkout in Seoul. No onward-travel or airport-transfer route is plotted.",
   },
 ];
 export function routeFrame(points: RoutePoint[], progress: number) {

@@ -51,6 +51,8 @@ test("Busan stops and intercity legs follow the revised visit order", () => {
     ["bulguksa", "gyeongju-transfer", "seoul-transfer"],
   );
   assert.equal(dailyRoutes[9].points.length, 1);
+  assert.equal(dailyRoutes[9].title, "Trek concludes");
+  assert.doesNotMatch(JSON.stringify(dailyRoutes[9]), /Boston/i);
 });
 test("animation interpolates a leg, reaches the exact final stop, and clamps replay boundaries", () => {
   const points = dailyRoutes[5].points;

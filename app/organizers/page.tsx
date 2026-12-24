@@ -234,7 +234,7 @@ async function LogisticsReview() {
             ],
             [
               "Arrival and hotel nights",
-              "The revised participant itinerary begins with Korea arrival and hotel check-in on January 2 and ends with return travel to Boston on January 11. Share airport, first-night, and departure instructions directly with participants.",
+              "The revised participant itinerary begins with Korea arrival and hotel check-in on January 2. The scheduled program ends after morning checkout in Seoul on January 11; do not describe onward travel as a group return to Boston.",
             ],
             [
               "Busan hotel",

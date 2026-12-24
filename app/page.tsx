@@ -251,7 +251,7 @@ export default function Home() {
                 ],
                 [
                   "Arrival & departure",
-                  "The trek begins with arrival and hotel check-in on January 2 and concludes with return travel to Boston on January 11. Use the team’s airport, hotel, and checkout instructions to coordinate each transfer.",
+                  "The trek begins with arrival and hotel check-in on January 2. The scheduled program concludes after morning checkout in Seoul on January 11; participants may arrange their onward travel separately.",
                 ],
                 [
                   "Accommodation",

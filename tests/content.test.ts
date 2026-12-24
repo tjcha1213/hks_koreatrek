@@ -13,6 +13,9 @@ test("current itinerary contains January 2–11, 2027 only", () => {
   assert.equal(itinerary[0].date, "2027-01-02");
   assert.equal(itinerary[9].date, "2027-01-11");
   assert.equal(new Set(itinerary.map((d) => d.date)).size, 10);
+  assert.equal(itinerary[9].title, "Trek concludes");
+  assert.match(itinerary[9].morning, /concludes after morning checkout/i);
+  assert.doesNotMatch(JSON.stringify(itinerary[9]), /Boston/i);
   assert.equal(JSON.stringify(itinerary).includes("Jeju"), false);
   assert.deepEqual(trek.cities, ["Seoul", "Paju", "Busan", "Gyeongju"]);
   assert.equal(trek.fee, "$1,800 USD");
