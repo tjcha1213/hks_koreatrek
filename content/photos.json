@@ -28,10 +28,10 @@
     "license": "Provided trek materials"
   },
   "park-jin": {
-    "src": "/images/trek/park-jin.jpg",
+    "src": "/images/trek/park-jin-v2.jpg",
     "alt": "Park Jin, former Minister of Foreign Affairs of the Republic of Korea",
-    "credit": "U.S. Department of State",
-    "source": "https://commons.wikimedia.org/wiki/File:Republic_of_Korea_Foreign_Minister_Park_Jin_-_2023_(52667540219)_(cropped).jpg",
+    "credit": "Ronny Przysucha / U.S. Department of State",
+    "source": "https://commons.wikimedia.org/wiki/File:Secretary_Blinken_Meets_With_Republic_of_Korea_Foreign_Minister_Park_Jin_(52667046916)_(cropped)_(cropped).jpg",
     "license": "Public domain"
   },
   "park-soo-young": {
@@ -305,10 +305,10 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/kr/deed.en"
   },
   "park-young-sun": {
-    "src": "/images/trek/park-young-sun.jpg",
+    "src": "/images/trek/park-young-sun-v2.jpg",
     "alt": "Park Young-sun",
-    "credit": "아리수",
-    "source": "https://commons.wikimedia.org/wiki/File:20210128_%EB%B0%95%EC%98%81%EC%84%A0_%EC%8B%9C%EC%82%AC%ED%83%80%ED%8C%8CMBN%EC%9D%B8%ED%84%B0%EB%B7%B0_(cropped).JPG",
+    "credit": "Park Young-sun",
+    "source": "https://commons.wikimedia.org/wiki/File:20211118_-_%EB%B0%95%EC%98%81%EC%84%A0.jpg",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
   },
