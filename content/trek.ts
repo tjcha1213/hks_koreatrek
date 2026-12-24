@@ -92,7 +92,7 @@ export const itinerary = [
     morning:
       "Meet former Foreign Minister Park Jin for a conversation about diplomacy, public service, and Korea’s role in the world.",
     afternoon:
-      "Tour Changdeokgung, following the palace’s halls and courtyards through a landscape shaped around the natural terrain.",
+      "Gather for lunch at Tosokchon Samgyetang, then tour Changdeokgung’s halls and courtyards through a landscape shaped around the natural terrain.",
     evening:
       "Share dinner at 탉 in Gangnam and exchange impressions of the day before returning to the hotel.",
   },
@@ -165,7 +165,7 @@ export const itinerary = [
     afternoon:
       "Travel from Gyeongju to Seoul and check in for the final night.",
     evening:
-      "Come together for the Korea Trek farewell party and celebrate the journey.",
+      "Come together for a wrap-up dinner at Shinheung Market in Haebangchon and celebrate the journey.",
   },
   {
     date: "2027-01-11",

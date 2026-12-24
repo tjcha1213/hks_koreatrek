@@ -293,5 +293,19 @@
     "credit": "Panstar Group",
     "source": "https://www.panstar.co.kr/en/about/ceo",
     "license": "Official corporate portrait"
+  },
+  "tosokchon": {
+    "src": "/images/trek/tosokchon.jpg",
+    "alt": "The hanok exterior of Tosokchon Samgyetang in Seoul",
+    "credit": "Seoul Tourism Organization",
+    "source": "https://korean.visitseoul.net/restaurants/TosokchonSamgyetang/KOPywjsmm",
+    "license": "Visit Seoul editorial image"
+  },
+  "shinheung-market": {
+    "src": "/images/trek/shinheung-market.jpg",
+    "alt": "Entrance to Shinheung Market in Haebangchon",
+    "credit": "Seoul Tourism Organization",
+    "source": "https://english.visitseoul.net/area/Haebangchon-Shinheung-Market/ENP037951",
+    "license": "Visit Seoul editorial image"
   }
 }

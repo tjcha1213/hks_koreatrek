@@ -67,6 +67,19 @@ const sources: Record<ExploreSlug, Array<[string, string]>> = {
   ],
   food: [
     [
+      "Tosokchon Samgyetang · NamuWiki",
+      "https://namu.wiki/w/%ED%86%A0%EC%86%8D%EC%B4%8C%EC%82%BC%EA%B3%84%ED%83%95",
+    ],
+    [
+      "Tosokchon Samgyetang · Visit Seoul",
+      "https://korean.visitseoul.net/restaurants/TosokchonSamgyetang/KOPywjsmm",
+    ],
+    ["Haebangchon · Wikipedia", "https://en.wikipedia.org/wiki/Haebangchon"],
+    [
+      "Shinheung Market · Visit Seoul",
+      "https://english.visitseoul.net/area/Haebangchon-Shinheung-Market/ENP037951",
+    ],
+    [
       "Panstar locations · Panstar",
       "https://www.panstar.co.kr/en/about/location",
     ],

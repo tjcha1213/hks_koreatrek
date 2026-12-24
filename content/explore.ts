@@ -170,6 +170,15 @@ export const activities = [
 ];
 export const foods = [
   {
+    title: "Lunch at Tosokchon Samgyetang",
+    korean: "토속촌삼계탕 점심",
+    label: "A warming Seoul lunch",
+    when: "January 4 · Seochon, Seoul",
+    description:
+      "Between the Park Jin conversation and the Changdeokgung visit, gather for lunch at Tosokchon Samgyetang near Gyeongbokgung. Operating since 1983 in a traditional hanok setting, the restaurant is known for samgyetang: a whole young chicken simmered with glutinous rice, ginseng, garlic, jujube, and other aromatics. Let the warming bowl provide a quiet pause between the day’s policy conversation and palace walk.",
+    note: "The restaurant photo shows Tosokchon itself. Ask the organizing team about the group menu, dietary accommodations, and exact meeting time.",
+  },
+  {
     title: "Dinner at 탉",
     korean: "탉 · 강남",
     label: "A shared Seoul dinner",
@@ -204,5 +213,14 @@ export const foods = [
     description:
       "Follow the aromas through Busan’s market lanes. Around Gukje, look out for hotteok, a sweet filled pancake, as well as skewered snacks, eomuk, and gimbap. The visit is an opportunity to see how food, household commerce, migration, and the harbor meet at street level. Choose a small bite if time allows, pause by a stall, and take in the pace of the city around you.",
     note: "Market suggestions are ideas for independent exploring. Let vendors know about allergies and ask what is in each dish.",
+  },
+  {
+    title: "Wrap-up dinner at Shinheung Market",
+    korean: "신흥시장 마무리 저녁식사",
+    label: "A final evening in Haebangchon",
+    when: "January 10 · Haebangchon, Seoul",
+    description:
+      "After returning from the Bulguksa temple stay, gather for the trek’s wrap-up dinner at Shinheung Market in Haebangchon. The market reflects the neighborhood’s post-liberation history while its compact lanes now bring together Korean cooking, international restaurants, cafés, and small independent businesses. Use the final meal to revisit the trek’s conversations, places, and shared experiences before morning checkout.",
+    note: "The market contains many independent businesses. Follow the organizing team’s final restaurant, menu, meeting-point, and dietary guidance.",
   },
 ];

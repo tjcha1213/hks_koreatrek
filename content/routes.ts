@@ -64,7 +64,7 @@ export const dailyRoutes: DayRoute[] = [
     date: "2027-01-04",
     title: "Policy & palace heritage",
     points: [stop("changdeokgung")],
-    note: "Park Jin conversation → Changdeokgung → dinner at 탉 in Gangnam. The palace is mapped; follow team instructions for the conversation and dinner venues.",
+    note: "Park Jin conversation → Tosokchon Samgyetang lunch → Changdeokgung → dinner at 탉 in Gangnam. The palace is mapped; follow team instructions for the conversation and meal venues.",
   },
   {
     date: "2027-01-05",
@@ -107,7 +107,7 @@ export const dailyRoutes: DayRoute[] = [
     date: "2027-01-10",
     title: "Return to Seoul & farewell",
     points: [stop("bulguksa"), gyeongju, seoul],
-    note: "Complete the temple stay, return to Seoul, and gather for the farewell party. City reference points show the direction of travel; follow the group’s pickup and venue instructions.",
+    note: "Complete the temple stay, return to Seoul, and gather for a wrap-up dinner at Shinheung Market in Haebangchon. City reference points show the direction of travel; follow the group’s pickup and venue instructions.",
   },
   {
     date: "2027-01-11",

@@ -37,7 +37,14 @@ export const activityPhotos: PhotoKey[] = [
   "bulguksa",
   "market",
 ];
-export const foodPhotos: PhotoKey[] = ["dinner", "busan", "seafood", "market"];
+export const foodPhotos: PhotoKey[] = [
+  "tosokchon",
+  "dinner",
+  "busan",
+  "seafood",
+  "market",
+  "shinheung-market",
+];
 export const peoplePhotos: Partial<Record<string, PhotoKey>> = {
   "Park Jin": "park-jin",
   "Park Young-sun": "park-young-sun",

@@ -57,6 +57,7 @@ test("card collections use distinct photos", () => {
   assertDistinctPhotos("location", Object.values(locationPhotos));
   assertDistinctPhotos("activity", activityPhotos);
   assertDistinctPhotos("food", foodPhotos);
+  assert.equal(foodPhotos.length, foods.length);
   assertDistinctPhotos("institution", Object.values(institutionPhotos));
 });
 
@@ -87,10 +88,12 @@ test("public travel copy uses finished descriptions and the revised program", ()
     /Korea, Japan, and China/,
   );
   assert.match(JSON.stringify(plannedPeople), /Park Soo-Young/);
+  assert.match(JSON.stringify(foods), /Lunch at Tosokchon Samgyetang/);
+  assert.match(JSON.stringify(foods), /Wrap-up dinner at Shinheung Market/);
   assert.doesNotMatch(copy, /HKS alumni/);
   assert.match(copy, /HKS Alumni/);
   assert.doesNotMatch(
     copy,
-    /COEX|Tosokchon|liquor gallery|Osulloc|jjimjilbang|Bupyeong Kkangtong|hanbok/i,
+    /COEX|liquor gallery|Osulloc|jjimjilbang|Bupyeong Kkangtong|hanbok/i,
   );
 });
