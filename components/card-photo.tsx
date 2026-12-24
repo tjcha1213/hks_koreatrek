@@ -28,7 +28,8 @@ export function CardPhoto({
           }
           style={{
             objectFit: "cover",
-            objectPosition: "center",
+            objectPosition:
+              photo === "panstar-company" ? "center top" : "center",
             ...(portrait ? portraitStyle(photo) : {}),
           }}
         />

@@ -124,12 +124,12 @@ export const itinerary = [
     date: "2027-01-07",
     day: "Thu, Jan 7",
     city: "Seoul → Busan",
-    title: "Busan & Panstar",
+    title: "Busan & PanStar",
     morning: "Check out and travel south to Busan.",
     afternoon:
-      "Visit Panstar in Busan and meet chairman Kim Hyun-gyeom. Explore the Panstar Acro’s 2026 Northern Sea Route trial success alongside the company’s maritime, logistics, and transportation businesses linking Korea, Japan, and China.",
+      "Visit PanStar in Busan and meet chairman Kim Hyun-gyeom. Explore the PanStar Acro’s 2026 Northern Sea Route trial success alongside the company’s maritime, logistics, and transportation businesses linking Korea, Japan, and China.",
     evening:
-      "Continue the Panstar program over dinner before settling into the group hotel.",
+      "Continue the PanStar program over dinner before settling into the group hotel.",
   },
   {
     date: "2027-01-08",

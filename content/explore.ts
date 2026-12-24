@@ -76,12 +76,12 @@ export const plannedPeople = [
   },
   {
     name: "Kim Hyun-gyeom",
-    affiliation: "Chairman, Panstar Group · Maritime leadership conversation",
+    affiliation: "Chairman, PanStar Group · Maritime leadership conversation",
     when: "January 7 · Busan",
     description:
-      "Kim Hyun-gyeom founded Panstar Enterprise in 1990 and serves as chairman of Panstar Group. His company built passenger and freight networks linking Korea, Japan, and China, then reached a new milestone in 2026 when the Panstar Acro completed a 50-day trial round trip from Busan to Europe through the Northern Sea Route—the first such round trip by a Korean carrier’s container ship. Bring questions about maritime entrepreneurship, Arctic operations, safety, sustainability, and Busan’s changing role in global logistics.",
+      "Kim Hyun-gyeom founded PanStar Enterprise in 1990 and serves as chairman of PanStar Group. His company built passenger and freight networks linking Korea, Japan, and China, then reached a new milestone in 2026 when the PanStar Acro completed a 50-day trial round trip from Busan to Europe through the Northern Sea Route—the first such round trip by a Korean carrier’s container ship. Bring questions about maritime entrepreneurship, Arctic operations, safety, sustainability, and Busan’s changing role in global logistics.",
     profileUrl: "https://www.panstar.co.kr/en/about/ceo",
-    profileLabel: "Panstar official profile",
+    profileLabel: "PanStar official profile",
   },
   {
     name: "Park Soo-Young",
@@ -116,10 +116,10 @@ export const institutions = [
     website: "https://clova.ai/en",
   },
   {
-    name: "Panstar",
+    name: "PanStar",
     date: "January 7",
     description:
-      "Begin with Panstar’s newest maritime milestone: in 2026, the Panstar Acro completed a 50-day trial round trip from Busan through the Northern Sea Route to European ports and back, the first such round trip by a Korean carrier’s container ship. Then explore the company’s established passenger, freight, cruise, and logistics businesses connecting Korea, Japan, and China, and continue the conversation over dinner.",
+      "Begin with PanStar’s newest maritime milestone: in 2026, the PanStar Acro completed a 50-day trial round trip from Busan through the Northern Sea Route to European ports and back, the first such round trip by a Korean carrier’s container ship. Then explore the company’s established passenger, freight, cruise, and logistics businesses connecting Korea, Japan, and China, and continue the conversation over dinner.",
     website: "https://www.panstar.co.kr/en",
   },
 ] as const;
@@ -297,14 +297,14 @@ export const foods = [
     links: [],
   },
   {
-    title: "Dinner with Panstar",
+    title: "Dinner with PanStar",
     korean: "팬스타 저녁식사",
     label: "Business & hospitality in Busan",
     when: "January 7 · Busan",
     description:
-      "Continue the Panstar company visit over dinner in Busan. The shared meal gives the group time to move beyond presentations and ask how maritime transportation, logistics, passenger travel, and the port shape the company’s work. It is also a first evening in Korea’s principal port city, offering a natural transition from the journey south to the following day’s coastal and historical program.",
+      "Continue the PanStar company visit over dinner in Busan. The shared meal gives the group time to move beyond presentations and ask how maritime transportation, logistics, passenger travel, and the port shape the company’s work. It is also a first evening in Korea’s principal port city, offering a natural transition from the journey south to the following day’s coastal and historical program.",
     note: "Follow the organizing team’s venue details and share dietary requirements before the trek.",
-    links: [{ label: "Panstar", url: "https://www.panstar.co.kr/en" }],
+    links: [{ label: "PanStar", url: "https://www.panstar.co.kr/en" }],
   },
   {
     title: "Jagalchi’s seafood culture",

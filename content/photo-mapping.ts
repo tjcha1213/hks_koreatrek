@@ -62,5 +62,5 @@ export const institutionPhotos: Record<string, PhotoKey> = {
   "Hanwha Aerospace": "hanwha",
   "Samsung Innovation Museum": "samsung",
   "Naver AI": "naver",
-  Panstar: "busan-port",
+  PanStar: "panstar-company",
 };

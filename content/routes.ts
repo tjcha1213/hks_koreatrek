@@ -80,9 +80,9 @@ export const dailyRoutes: DayRoute[] = [
   },
   {
     date: "2027-01-07",
-    title: "Seoul to Busan & Panstar",
+    title: "Seoul to Busan & PanStar",
     points: [seoul, stop("panstar")],
-    note: "Travel south to Busan, visit Panstar, and continue the company program over dinner. The Seoul point is a city reference, not a departure address.",
+    note: "Travel south to Busan, visit PanStar, and continue the company program over dinner. The Seoul point is a city reference, not a departure address.",
   },
   {
     date: "2027-01-08",

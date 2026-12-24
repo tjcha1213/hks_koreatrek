@@ -106,16 +106,16 @@ export const locations: TrekLocation[] = [
   },
   {
     id: "panstar",
-    name: "Panstar Busan Headquarters",
+    name: "PanStar Busan Headquarters",
     korean: "팬스타 부산 사옥",
     city: "Busan",
     coordinates: [35.10185, 129.03578],
     days: ["2027-01-07"],
     category: "Industry",
     description:
-      "Panstar’s Busan headquarters places the company’s maritime and logistics work close to the port that anchors its operations. The 2026 Panstar Acro trial completed a 50-day round trip through the Northern Sea Route to Europe and back—the first such voyage by a Korean carrier’s container ship. Set that milestone beside Panstar’s passenger, cruise, freight, and logistics networks connecting Korea, Japan, and China. Follow the host’s access and photography guidance, then continue the conversation over the scheduled company dinner.",
+      "PanStar’s Busan headquarters places the company’s maritime and logistics work close to the port that anchors its operations. The 2026 PanStar Acro trial completed a 50-day round trip through the Northern Sea Route to Europe and back—the first such voyage by a Korean carrier’s container ship. Set that milestone beside PanStar’s passenger, cruise, freight, and logistics networks connecting Korea, Japan, and China. Follow the host’s access and photography guidance, then continue the conversation over the scheduled company dinner.",
     pinNote:
-      "The pin marks Panstar’s published Busan headquarters. Follow the organizing team’s instructions if the company visit uses another Panstar facility.",
+      "The pin marks PanStar’s published Busan headquarters. Follow the organizing team’s instructions if the company visit uses another PanStar facility.",
     source: "https://www.panstar.co.kr/en/about/location",
   },
   {

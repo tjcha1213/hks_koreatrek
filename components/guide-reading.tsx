@@ -3,7 +3,7 @@ import { useT } from "@/components/language-provider";
 import type { ExploreSlug } from "@/content/explore";
 const sources: Record<ExploreSlug, Array<[string, string]>> = {
   people: [
-    ["Kim Hyun-gyeom · Panstar", "https://www.panstar.co.kr/en/about/ceo"],
+    ["Kim Hyun-gyeom · PanStar", "https://www.panstar.co.kr/en/about/ceo"],
     [
       "Park Young-sun · The Rockefeller Foundation",
       "https://www.rockefellerfoundation.org/profiles/young-sun-park/",
@@ -15,7 +15,7 @@ const sources: Record<ExploreSlug, Array<[string, string]>> = {
   ],
   places: [
     [
-      "Panstar Northern Sea Route · Korea Policy Briefing",
+      "PanStar Northern Sea Route · Korea Policy Briefing",
       "https://www.korea.kr/news/policyNewsView.do?newsId=148973697",
     ],
     [
@@ -80,7 +80,7 @@ const sources: Record<ExploreSlug, Array<[string, string]>> = {
       "https://english.visitseoul.net/area/Haebangchon-Shinheung-Market/ENP037951",
     ],
     [
-      "Panstar locations · Panstar",
+      "PanStar locations · PanStar",
       "https://www.panstar.co.kr/en/about/location",
     ],
     [
