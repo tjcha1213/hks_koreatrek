@@ -160,6 +160,70 @@
     "source": "",
     "license": "Provided trek materials"
   },
+  "bukchon": {
+    "src": "/images/trek/bukchon.jpg",
+    "alt": "Traditional hanok homes in Bukchon Hanok Village",
+    "credit": "Bgag",
+    "source": "https://commons.wikimedia.org/wiki/File:Bukchon_Hanok_Village_03.jpg",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "seodaemun-prison": {
+    "src": "/images/trek/seodaemun-prison.jpg",
+    "alt": "Seodaemun Prison History Hall",
+    "credit": "Noh Mun Duek",
+    "source": "https://commons.wikimedia.org/wiki/File:History_Exhibition_Hall_of_the_Old_Seodaemun_Prison_(%EC%84%9C%EB%8C%80%EB%AC%B8%ED%98%95%EB%AC%B4%EC%86%8C_%EC%97%AD%EC%82%AC%EC%A0%84%EC%8B%9C%EA%B4%80).jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "changdeokgung": {
+    "src": "/images/trek/changdeokgung.jpg",
+    "alt": "Palace buildings and gardens at Changdeokgung",
+    "credit": "sellyourseoul",
+    "source": "https://commons.wikimedia.org/wiki/File:Changdeokgung_(Palace).jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+  },
+  "panstar": {
+    "src": "/images/trek/panstar.jpg",
+    "alt": "Panstar Dream cruise ferry",
+    "credit": "Centrair",
+    "source": "https://commons.wikimedia.org/wiki/File:Panstar_Dream.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "busan-port": {
+    "src": "/images/trek/busan-port.jpg",
+    "alt": "Busan Port International Passenger Terminal",
+    "credit": "Christophe95",
+    "source": "https://commons.wikimedia.org/wiki/File:Busan_Port_International_Passenger_Terminal_1.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "haedong-yonggungsa": {
+    "src": "/images/trek/haedong-yonggungsa.jpg",
+    "alt": "Haedong Yonggungsa temple on the Busan coast",
+    "credit": "midnight.here",
+    "source": "https://commons.wikimedia.org/wiki/File:Haedong_Yonggungsa,_Busan.jpg",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+  },
+  "forced-mobilization": {
+    "src": "/images/trek/forced-mobilization.jpg",
+    "alt": "Photo wall at the National Memorial Museum of Forced Mobilization",
+    "credit": "Mztourist",
+    "source": "https://commons.wikimedia.org/wiki/File:Photo_wall_at_the_National_Memorial_Museum_of_Forced_Mobilization_under_Japanese_Occupation.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "gukje": {
+    "src": "/images/trek/gukje.jpg",
+    "alt": "A covered shopping aisle in Gukje Market",
+    "credit": "Christophe95",
+    "source": "https://commons.wikimedia.org/wiki/File:Gukje_Market_in_Busan.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
   "war-memorial": {
     "src": "/images/trek/war-memorial.jpg",
     "alt": "War Memorial of Korea",

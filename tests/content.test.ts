@@ -8,6 +8,24 @@ import {
   exploreSections,
 } from "../content/explore";
 import { locations } from "../content/locations";
+import {
+  activityPhotos,
+  foodPhotos,
+  institutionPhotos,
+  locationPhotos,
+  sectionPhotos,
+} from "../content/photo-mapping";
+
+function assertDistinctPhotos(
+  collection: string,
+  photoKeys: readonly string[],
+) {
+  assert.equal(
+    new Set(photoKeys).size,
+    photoKeys.length,
+    `${collection} cards should not reuse photos`,
+  );
+}
 test("current itinerary contains January 2–11, 2027 only", () => {
   assert.equal(itinerary.length, 10);
   assert.equal(itinerary[0].date, "2027-01-02");
@@ -32,6 +50,14 @@ test("canceled MBK visit and speaker are absent from public content", () => {
     JSON.stringify([itinerary, plannedPeople]),
     /MBK|Jong-Ha/i,
   );
+});
+
+test("card collections use distinct photos", () => {
+  assertDistinctPhotos("explore section", Object.values(sectionPhotos));
+  assertDistinctPhotos("location", Object.values(locationPhotos));
+  assertDistinctPhotos("activity", activityPhotos);
+  assertDistinctPhotos("food", foodPhotos);
+  assertDistinctPhotos("institution", Object.values(institutionPhotos));
 });
 
 test("public travel copy uses finished descriptions and the revised program", () => {

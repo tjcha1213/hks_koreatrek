@@ -1,8 +1,8 @@
 import type { PhotoKey } from "@/components/card-photo";
 export const sectionPhotos: Record<string, PhotoKey> = {
   people: "alumni",
-  places: "gyeongbokgung",
-  "things-to-do": "gyeongbokgung",
+  places: "bukchon",
+  "things-to-do": "haedong-yonggungsa",
   food: "dinner",
 };
 export const cityPhotos: Record<string, PhotoKey> = {
@@ -13,18 +13,18 @@ export const cityPhotos: Record<string, PhotoKey> = {
 };
 export const locationPhotos: Record<string, PhotoKey> = {
   gyeongbokgung: "gyeongbokgung",
-  bukchon: "gyeongbokgung",
-  "seodaemun-prison": "war-memorial",
-  changdeokgung: "gyeongbokgung",
+  bukchon: "bukchon",
+  "seodaemun-prison": "seodaemun-prison",
+  changdeokgung: "changdeokgung",
   "war-memorial": "war-memorial",
   imjingak: "paju",
   samsung: "samsung",
-  panstar: "busan",
-  "haedong-yonggungsa": "busan",
+  panstar: "panstar",
+  "haedong-yonggungsa": "haedong-yonggungsa",
   dongbaekseom: "dongbaekseom",
-  "forced-mobilization": "war-memorial",
+  "forced-mobilization": "forced-mobilization",
   "un-cemetery": "un-cemetery",
-  gukje: "market",
+  gukje: "gukje",
   jagalchi: "jagalchi",
   bulguksa: "bulguksa",
 };
@@ -53,5 +53,5 @@ export const institutionPhotos: Record<string, PhotoKey> = {
   "Hanwha Aerospace": "hanwha",
   "Samsung Innovation Museum": "samsung",
   "Naver AI": "naver",
-  Panstar: "busan",
+  Panstar: "busan-port",
 };
