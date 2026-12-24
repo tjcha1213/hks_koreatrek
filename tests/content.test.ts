@@ -88,6 +88,7 @@ test("public travel copy uses finished descriptions and the revised program", ()
     /Korea, Japan, and China/,
   );
   assert.match(JSON.stringify(plannedPeople), /Park Soo-Young/);
+  assert.match(JSON.stringify(plannedPeople), /HKS MPP ’96/);
   assert.match(JSON.stringify(foods), /Lunch at Tosokchon Samgyetang/);
   assert.match(JSON.stringify(foods), /Wrap-up dinner at Shinheung Market/);
   assert.doesNotMatch(copy, /HKS alumni/);

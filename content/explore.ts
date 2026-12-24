@@ -85,10 +85,11 @@ export const plannedPeople = [
   },
   {
     name: "Park Soo-Young",
-    affiliation: "National Assembly member · Public service conversation",
+    affiliation:
+      "HKS MPP ’96 · National Assembly member · Public service conversation",
     when: "January 8 · Busan",
     description:
-      "National Assembly member Park Soo-Young represents a Busan constituency and brings experience from both elected office and public administration. The conversation adds a local policy perspective to a day spanning the city’s coastline, history, memorial spaces, and markets. Bring questions about regional development, public leadership, and the relationship between Busan and national policy.",
+      "An HKS MPP ’96 alumnus, National Assembly member Park Soo-Young represents a Busan constituency and brings experience from both elected office and public administration. The conversation adds an HKS and local policy perspective to a day spanning the city’s coastline, history, memorial spaces, and markets. Bring questions about regional development, public leadership, and the relationship between Busan and national policy.",
     profileUrl: "https://www.xn--bh3b03i2td.com/user/introduction.action",
     profileLabel: "Official biography",
   },
