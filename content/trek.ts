@@ -118,7 +118,7 @@ export const itinerary = [
     afternoon:
       "Visit Naver AI, then meet former Minister Park Young-sun for a conversation linking technology, entrepreneurship, and public life.",
     evening:
-      "Tentatively join the HKS alumni community in Korea for dinner and conversation.",
+      "Tentatively join the HKS Alumni community in Korea for dinner and conversation.",
   },
   {
     date: "2027-01-07",
@@ -137,7 +137,7 @@ export const itinerary = [
     city: "Busan",
     title: "Sunrise, public service & Busan history",
     morning:
-      "Watch the sunrise at Haedong Yonggungsa, then walk Dongbaekseom’s coastal paths before meeting National Assembly member Park Soo-young.",
+      "Watch the sunrise at Haedong Yonggungsa, then walk Dongbaekseom’s coastal paths before meeting National Assembly member Park Soo-Young.",
     afternoon:
       "Visit the National Memorial Museum of Forced Mobilization under Japanese Occupation and the UN Memorial Cemetery.",
     evening:

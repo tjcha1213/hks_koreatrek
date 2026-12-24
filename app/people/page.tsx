@@ -49,7 +49,7 @@ export default function PeoplePage() {
               {peoplePhotos[p.name] && (
                 <CardPhoto
                   photo={peoplePhotos[p.name]!}
-                  portrait={p.name !== "HKS alumni in Korea"}
+                  portrait={p.name !== "HKS Alumni in Korea"}
                 />
               )}
               <div className="guide-card-meta">
@@ -70,6 +70,17 @@ export default function PeoplePage() {
                   rel="noreferrer"
                 >
                   {t("Speaker biography ")}
+                  <ArrowUpRight size={14} />
+                </a>
+              )}
+              {p.name === "Park Soo-Young" && (
+                <a
+                  className="guide-text-link"
+                  href="https://en.namu.wiki/w/%EB%B0%95%EC%88%98%EC%98%81"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  {t("Speaker profile ")}
                   <ArrowUpRight size={14} />
                 </a>
               )}

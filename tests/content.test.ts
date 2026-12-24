@@ -51,7 +51,9 @@ test("public travel copy uses finished descriptions and the revised program", ()
   for (const entry of [...activities, ...foods, ...plannedPeople, ...locations])
     assert.ok(entry.description.length > 200);
   assert.match(JSON.stringify(itinerary), /Panstar/);
-  assert.match(JSON.stringify(plannedPeople), /Park Soo-young/);
+  assert.match(JSON.stringify(plannedPeople), /Park Soo-Young/);
+  assert.doesNotMatch(copy, /HKS alumni/);
+  assert.match(copy, /HKS Alumni/);
   assert.doesNotMatch(
     copy,
     /COEX|Tosokchon|liquor gallery|Osulloc|jjimjilbang|Bupyeong Kkangtong|hanbok/i,

@@ -61,18 +61,18 @@ export const plannedPeople = [
       "A former Minister of SMEs and Startups, Park Young-sun worked as an MBC journalist and news anchor before entering public life. Her background spans the newsroom, government, and the world of entrepreneurs. The conversation adds a human perspective to our innovation day: how ideas reach the public, how businesses grow, and how policy shapes opportunity.",
   },
   {
-    name: "HKS alumni in Korea",
+    name: "HKS Alumni in Korea",
     affiliation: "Harvard Kennedy School community",
     when: "January 6 · Evening · Tentative",
     description:
       "The tentative alumni dinner offers an evening with the Harvard Kennedy School community in Korea. Around the table, classroom connections can become conversations about careers, public service, and everyday life in the country. If confirmed, it will be a chance to exchange stories from Cambridge and build relationships that extend beyond the trek.",
   },
   {
-    name: "Park Soo-young",
+    name: "Park Soo-Young",
     affiliation: "National Assembly member · Public service conversation",
     when: "January 8 · Busan",
     description:
-      "National Assembly member Park Soo-young represents a Busan constituency and brings experience from both elected office and public administration. The conversation adds a local policy perspective to a day spanning the city’s coastline, history, memorial spaces, and markets. Bring questions about regional development, public leadership, and the relationship between Busan and national policy.",
+      "National Assembly member Park Soo-Young represents a Busan constituency and brings experience from both elected office and public administration. The conversation adds a local policy perspective to a day spanning the city’s coastline, history, memorial spaces, and markets. Bring questions about regional development, public leadership, and the relationship between Busan and national policy.",
   },
 ];
 export const activities = [

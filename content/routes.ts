@@ -76,7 +76,7 @@ export const dailyRoutes: DayRoute[] = [
     date: "2027-01-06",
     title: "Innovation & HKS connections",
     points: [seoul, stop("samsung")],
-    note: "Seoul → Samsung Innovation Museum in Suwon → Naver AI → Park Young-sun → tentative HKS alumni dinner. Only the city reference and museum are plotted; follow team instructions for subsequent venues.",
+    note: "Seoul → Samsung Innovation Museum in Suwon → Naver AI → Park Young-sun → tentative HKS Alumni dinner. Only the city reference and museum are plotted; follow team instructions for subsequent venues.",
   },
   {
     date: "2027-01-07",
@@ -95,7 +95,7 @@ export const dailyRoutes: DayRoute[] = [
       stop("gukje"),
       stop("jagalchi"),
     ],
-    note: "Haedong Yonggungsa sunrise → Dongbaekseom → Park Soo-young conversation → Forced Mobilization Museum → UN Memorial Cemetery → Gukje and Jagalchi markets. Follow team instructions for the conversation venue.",
+    note: "Haedong Yonggungsa sunrise → Dongbaekseom → Park Soo-Young conversation → Forced Mobilization Museum → UN Memorial Cemetery → Gukje and Jagalchi markets. Follow team instructions for the conversation venue.",
   },
   {
     date: "2027-01-09",

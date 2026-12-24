@@ -8,8 +8,8 @@ const sources: Record<ExploreSlug, Array<[string, string]>> = {
       "https://www.rockefellerfoundation.org/profiles/young-sun-park/",
     ],
     [
-      "Park Soo-young · Busan Development Institute",
-      "https://www.bdi.re.kr/site/resource/bdi/www/images/forum/3/forum2024-03.pdf#page=9",
+      "Park Soo-Young · NamuWiki",
+      "https://en.namu.wiki/w/%EB%B0%95%EC%88%98%EC%98%81",
     ],
   ],
   places: [
