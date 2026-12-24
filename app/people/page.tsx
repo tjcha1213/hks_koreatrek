@@ -84,6 +84,17 @@ export default function PeoplePage() {
                   <ArrowUpRight size={14} />
                 </a>
               )}
+              {p.name === "Kim Hyun-gyeom" && (
+                <a
+                  className="guide-text-link"
+                  href="https://namu.wiki/w/%EA%B9%80%ED%98%84%EA%B2%B8(1961)"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  {t("Speaker profile ")}
+                  <ArrowUpRight size={14} />
+                </a>
+              )}
               <div className="guide-card-bottom">{t(p.when)}</div>
             </article>
           ))}
@@ -112,7 +123,7 @@ export default function PeoplePage() {
             [
               "Panstar",
               "January 7",
-              "Visit Panstar after arriving in Busan to learn how maritime transport, logistics, passenger services, and the port connect Korea to regional trade. Continue the company conversation over dinner that evening.",
+              "Begin with Panstar’s newest maritime milestone: in 2026, the Panstar Acro completed a 50-day trial round trip from Busan through the Northern Sea Route to European ports and back, the first such round trip by a Korean carrier’s container ship. Then explore the company’s established passenger, freight, cruise, and logistics businesses connecting Korea, Japan, and China, and continue the conversation over dinner.",
             ],
           ].map(([name, date, description]) => (
             <article key={name}>

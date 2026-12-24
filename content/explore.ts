@@ -68,6 +68,13 @@ export const plannedPeople = [
       "The tentative alumni dinner offers an evening with the Harvard Kennedy School community in Korea. Around the table, classroom connections can become conversations about careers, public service, and everyday life in the country. If confirmed, it will be a chance to exchange stories from Cambridge and build relationships that extend beyond the trek.",
   },
   {
+    name: "Kim Hyun-gyeom",
+    affiliation: "Chairman, Panstar Group · Maritime leadership conversation",
+    when: "January 7 · Busan",
+    description:
+      "Kim Hyun-gyeom founded Panstar Enterprise in 1990 and serves as chairman of Panstar Group. His company built passenger and freight networks linking Korea, Japan, and China, then reached a new milestone in 2026 when the Panstar Acro completed a 50-day trial round trip from Busan to Europe through the Northern Sea Route—the first such round trip by a Korean carrier’s container ship. Bring questions about maritime entrepreneurship, Arctic operations, safety, sustainability, and Busan’s changing role in global logistics.",
+  },
+  {
     name: "Park Soo-Young",
     affiliation: "National Assembly member · Public service conversation",
     when: "January 8 · Busan",

@@ -127,7 +127,7 @@ export const itinerary = [
     title: "Busan & Panstar",
     morning: "Check out and travel south to Busan.",
     afternoon:
-      "Visit Panstar in Busan and learn about the company’s maritime, logistics, and transportation businesses.",
+      "Visit Panstar in Busan and meet chairman Kim Hyun-gyeom. Explore the Panstar Acro’s 2026 Northern Sea Route trial success alongside the company’s maritime, logistics, and transportation businesses linking Korea, Japan, and China.",
     evening:
       "Continue the Panstar program over dinner before settling into the group hotel.",
   },

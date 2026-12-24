@@ -42,6 +42,7 @@ export const peoplePhotos: Partial<Record<string, PhotoKey>> = {
   "Park Jin": "park-jin",
   "Park Young-sun": "park-young-sun",
   "HKS Alumni in Korea": "alumni",
+  "Kim Hyun-gyeom": "kim-hyun-gyeom",
 };
 export const organizerPhotos: Record<string, PhotoKey> = {
   "Yohan Jo": "yohan",

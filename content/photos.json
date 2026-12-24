@@ -286,5 +286,12 @@
     "credit": "The Rockefeller Foundation",
     "source": "https://www.rockefellerfoundation.org/profiles/young-sun-park/",
     "license": "Profile photograph"
+  },
+  "kim-hyun-gyeom": {
+    "src": "/images/trek/kim-hyun-gyeom.png",
+    "alt": "Kim Hyun-gyeom, chairman of Panstar Group",
+    "credit": "Panstar Group",
+    "source": "https://www.panstar.co.kr/en/about/ceo",
+    "license": "Official corporate portrait"
   }
 }
