@@ -10,8 +10,8 @@ const portraitCrops: Record<string, [number, number, number, number, number]> =
     jiwon: [657, 877, 120, 390, 350],
     "park-jin": [1403, 2105, 0, 150, 1403],
     "park-soo-young": [623, 623, 0, 0, 623],
-    "park-young-sun": [371, 423, 0, 0, 371],
-    "kim-hyun-gyeom": [478, 622, 0, 0, 478],
+    "park-young-sun": [1800, 1800, 0, 0, 1800],
+    "kim-hyun-gyeom": [1800, 1800, 0, 0, 1800],
     ban: [590, 418, 172, 0, 418],
     lee: [1092, 832, 260, 0, 832],
   };

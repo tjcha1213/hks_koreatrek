@@ -305,18 +305,19 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/kr/deed.en"
   },
   "park-young-sun": {
-    "src": "/images/trek/park-young-sun.png",
+    "src": "/images/trek/park-young-sun.jpg",
     "alt": "Park Young-sun",
-    "credit": "The Rockefeller Foundation",
-    "source": "https://www.rockefellerfoundation.org/profiles/young-sun-park/",
-    "license": "Profile photograph"
+    "credit": "아리수",
+    "source": "https://commons.wikimedia.org/wiki/File:20210128_%EB%B0%95%EC%98%81%EC%84%A0_%EC%8B%9C%EC%82%AC%ED%83%80%ED%8C%8CMBN%EC%9D%B8%ED%84%B0%EB%B7%B0_(cropped).JPG",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
   },
   "kim-hyun-gyeom": {
-    "src": "/images/trek/kim-hyun-gyeom.png",
+    "src": "/images/trek/kim-hyun-gyeom.jpg",
     "alt": "Kim Hyun-gyeom, chairman of PanStar Group",
-    "credit": "PanStar Group",
-    "source": "https://www.panstar.co.kr/en/about/ceo",
-    "license": "Official corporate portrait"
+    "credit": "Pusan National University",
+    "source": "https://www.pusan.ac.kr/eng/CMS/Board/Board.do?board_seq=1512321&mCode=MN108&mgr_seq=84&mode=view&page=1",
+    "license": "Official university editorial photograph"
   },
   "tosokchon": {
     "src": "/images/trek/tosokchon.jpg",
