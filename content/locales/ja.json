@@ -1483,5 +1483,7 @@
   "panstar-company": "パンスターカンパニー",
   "center top": "中央上部",
   "January 6 · Seoul": "1月6日・ソウル",
-  "January 6 · Seoul · Evening · Tentative": "1月6日・ソウル・夕方・暫定"
+  "January 6 · Seoul · Evening · Tentative": "1月6日・ソウル・夕方・暫定",
+  "Template tracking must be enabled before completion can be saved.": "完了を保存する前に、テンプレートの追跡を有効にする必要があります。",
+  "Action": "アクション"
 }

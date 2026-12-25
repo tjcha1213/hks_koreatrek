@@ -55,9 +55,7 @@ export function PaymentLedger({
             <th>{t("Amount")}</th>
             <th>{t("Due date")}</th>
             <th>{t("Status")}</th>
-            <th>
-              <span className="sr-only">{t("Details")}</span>
-            </th>
+            <th>{t("Action")}</th>
           </tr>
         </thead>
         <tbody>
@@ -115,14 +113,12 @@ export function PaymentLedger({
                       )}
                     </span>
                   </td>
-                  <td>
+                  <td data-label={t("Action")}>
                     <div className="ledger-actions">
-                      {ready && (
-                        <QuickCompleteButton
-                          key={`${p.id}-${p.status}`}
-                          payment={p}
-                        />
-                      )}
+                      <QuickCompleteButton
+                        key={`${p.id}-${p.status}`}
+                        payment={p}
+                      />
                       <button
                         className="table-detail-button"
                         aria-expanded={open}
@@ -225,13 +221,7 @@ export function PaymentLedger({
                           </div>
                           <div className="payment-next-action">
                             <h4>{t("Next step")}</h4>
-                            {!ready ? (
-                              <p>
-                                {t(
-                                  "Enable template tracking to update this request.",
-                                )}
-                              </p>
-                            ) : p.status === "Requested" || !p.completedOn ? (
+                            {p.status === "Requested" || !p.completedOn ? (
                               <>
                                 <p>
                                   {t(
@@ -239,6 +229,13 @@ export function PaymentLedger({
                                   )}
                                 </p>
                                 <QuickCompleteButton payment={p} />
+                                {!ready && (
+                                  <p className="subtle">
+                                    {t(
+                                      "Template tracking must be enabled before completion can be saved.",
+                                    )}
+                                  </p>
+                                )}
                               </>
                             ) : (
                               <>

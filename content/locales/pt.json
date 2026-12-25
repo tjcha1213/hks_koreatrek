@@ -1483,5 +1483,7 @@
   "center top": "parte superior central",
   "panstar-company": "empresa panstar",
   "January 6 · Seoul": "6 de janeiro · Seul",
-  "January 6 · Seoul · Evening · Tentative": "6 de janeiro · Seul · Noite · Provisório"
+  "January 6 · Seoul · Evening · Tentative": "6 de janeiro · Seul · Noite · Provisório",
+  "Template tracking must be enabled before completion can be saved.": "O rastreamento do modelo deve ser ativado antes que a conclusão possa ser salva.",
+  "Action": "Ação"
 }
