@@ -58,7 +58,7 @@ export const plannedPeople = [
   {
     name: "Park Young-sun",
     affiliation: "Policy conversation",
-    when: "January 6 · Seoul area",
+    when: "January 6 · Seoul",
     description:
       "A former Minister of SMEs and Startups, Park Young-sun worked as an MBC journalist and news anchor before entering public life. Her background spans the newsroom, government, and the world of entrepreneurs. The conversation adds a human perspective to our innovation day: how ideas reach the public, how businesses grow, and how policy shapes opportunity.",
     profileUrl:
@@ -68,7 +68,7 @@ export const plannedPeople = [
   {
     name: "HKS Alumni in Korea",
     affiliation: "Harvard Kennedy School community",
-    when: "January 6 · Evening · Tentative",
+    when: "January 6 · Seoul · Evening · Tentative",
     description:
       "The tentative alumni dinner offers an evening with the Harvard Kennedy School community in Korea. Around the table, classroom connections can become conversations about careers, public service, and everyday life in the country. If confirmed, it will be a chance to exchange stories from Cambridge and build relationships that extend beyond the trek.",
     profileUrl: "https://www.hks.harvard.edu/alumni",
